@@ -79,5 +79,9 @@
   "home.stats.parts": "Parts",
   "home.stats.updated": "Last update",
   "project.onThisPage": "On this page",
-  "project.content": "Project"
+  "project.content": "Project",
+  "rss.title": "Hexionis project notes",
+  "rss.description": "Notes from software and hardware projects, newest first.",
+  "rss.project": "Project",
+  "footer.subscribe": "Subscribe"
 }

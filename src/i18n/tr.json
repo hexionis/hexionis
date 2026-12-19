@@ -79,5 +79,9 @@
   "home.stats.parts": "Parça",
   "home.stats.updated": "Son güncelleme",
   "project.onThisPage": "Bu sayfada",
-  "project.content": "Proje"
+  "project.content": "Proje",
+  "rss.title": "Hexionis proje notları",
+  "rss.description": "Yazılım ve donanım projelerinin notları, yeniden eskiye.",
+  "rss.project": "Proje",
+  "footer.subscribe": "Abone ol"
 }

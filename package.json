@@ -16,6 +16,7 @@
   "dependencies": {
     "@astrojs/mdx": "8.2.0",
     "@astrojs/preact": "6.1.7",
+    "@astrojs/rss": "4.0.20",
     "@babylonjs/core": "9.40.0",
     "@babylonjs/loaders": "9.40.0",
     "@fontsource-variable/ibm-plex-sans": "5.3.1",

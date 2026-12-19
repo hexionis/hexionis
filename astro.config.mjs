@@ -53,6 +53,8 @@ function fileSizeLimit() {
 }
 
 export default defineConfig({
+  // Mutlak adresler (RSS, ileride site haritası ve paylaşım kartları) bu alan adıyla üretilir.
+  site: 'https://hexionis.romlab.dev',
   integrations: [mdx(), preact(), oneEnginePerPage(), fileSizeLimit()],
   // <YouTube> kapak görseli build sırasında buradan indirilir ve siteden sunulur.
   image: { domains: ['i.ytimg.com'] },

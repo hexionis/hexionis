@@ -1,7 +1,9 @@
 ---
+import { feedPath } from '../../lib/feed';
 import { toLocale, useTranslations } from '../../i18n';
 
-const t = useTranslations(toLocale(Astro.currentLocale));
+const locale = toLocale(Astro.currentLocale);
+const t = useTranslations(locale);
 const year = new Date().getFullYear();
 ---
 <!-- Pafta antet bloğu gibi: hücrelere bölünmüş alt bilgi. -->
@@ -14,6 +16,10 @@ const year = new Date().getFullYear();
     <div>
       <dt>{t('footer.source')}</dt>
       <dd><a href="https://github.com/hexionis/hexionis">github.com/hexionis/hexionis</a></dd>
+    </div>
+    <div>
+      <dt>{t('footer.subscribe')}</dt>
+      <dd><a href={feedPath(locale)}>RSS</a></dd>
     </div>
     <div>
       <dt>{t('footer.rights')}</dt>
