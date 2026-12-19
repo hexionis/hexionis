@@ -63,5 +63,7 @@
   "tag.intro": "Bu etiketi taşıyan projeler.",
   "visual.loading": "Yükleniyor…",
   "visual.error": "Yüklenemedi.",
-  "visual.activate": "İncelemek için tıkla"
+  "visual.activate": "İncelemek için tıkla",
+  "youtube.play": "Videoyu oynat",
+  "youtube.notice": "Tıklayınca YouTube'dan yüklenir"
 }

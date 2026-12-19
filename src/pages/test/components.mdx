@@ -11,6 +11,8 @@ import Model from '../../components/visual/Model.astro';
 import ThreeScene from '../../components/visual/ThreeScene.astro';
 import Board from './_scenes/board-three';
 import glb from './_assets/ornek-led.glb?url';
+import Chart from '../../components/visual/Chart.astro';
+import YouTube from '../../components/visual/YouTube.astro';
 
 # Bileşen testi
 
@@ -131,3 +133,34 @@ erDiagram
 >
   <Board client:visible={{ rootMargin: '200px' }} />
 </ThreeScene>
+
+## Grafik
+
+<Chart
+  label="LED akımı ile ileri gerilim arasındaki ilişki: akım arttıkça gerilim 1,8 V'tan 2,2 V'a yükseliyor."
+  caption="ECharts çizgi grafiği (ölçüm örneği)"
+  option={{
+    xAxis: { type: 'category', data: ['1', '2', '5', '10', '15', '20'], axisLabel: { formatter: '{value} mA' } },
+    yAxis: { type: 'value', min: 1.6, axisLabel: { formatter: '{value} V' } },
+    series: [{ name: 'İleri gerilim', type: 'line', data: [1.82, 1.88, 1.96, 2.04, 2.11, 2.18] }],
+  }}
+/>
+
+<Chart
+  label="Kartın akım tüketimi, mod başına: uyku 0,2 mA, bekleme 4 mA, çalışma 18 mA."
+  caption="ECharts çubuk grafiği, iki seri"
+  height="16rem"
+  option={{
+    legend: { top: 0 },
+    xAxis: { type: 'category', data: ['Uyku', 'Bekleme', 'Çalışma'] },
+    yAxis: { type: 'value', axisLabel: { formatter: '{value} mA' } },
+    series: [
+      { name: 'Ölçülen', type: 'bar', data: [0.2, 4, 18] },
+      { name: 'Hedef', type: 'bar', data: [0.1, 3, 20] },
+    ],
+  }}
+/>
+
+## Video
+
+<YouTube id="aqz-KE-bpKQ" title="Big Buck Bunny (Blender Foundation)" caption="YouTube, tıklayınca yüklenir (youtube-nocookie)" />

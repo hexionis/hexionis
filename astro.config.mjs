@@ -32,6 +32,8 @@ function oneEnginePerPage() {
 
 export default defineConfig({
   integrations: [mdx(), preact(), oneEnginePerPage()],
+  // <YouTube> kapak görseli build sırasında buradan indirilir ve siteden sunulur.
+  image: { domains: ['i.ytimg.com'] },
   i18n: {
     locales: ['tr', 'en'],
     defaultLocale: 'tr',

@@ -109,6 +109,8 @@ hexionis/
   - `<Model src={glb} label="…" caption="…" orbit="20deg 50deg auto" />`: `<model-viewer>` ile GLB. Dosya `import glb from './assets/x.glb?url'`. Modül ekrana yaklaşınca yüklenir; kendi kendine dönme ve el sallama ipucu kapalı.
   - 3D sahneler Preact adasıdır (`@astrojs/preact`). Sahne dosyası `export default defineThreeScene(async (ctx) => { … })` (`three.tsx`) ya da `defineBabylonScene` (`babylon.tsx`); MDX'te `<ThreeScene label="…"><Board client:visible={{ rootMargin: '200px' }} /></ThreeScene>`. Çerçeve çizici, kamera, yörünge, boyut, tema rengi ve temizliği verir; kare yalnızca bir şey değişince çizilir, `ctx.animate` döngüleri yalnızca sahne etkin ve ekrandayken (azaltılmış harekette hiç) döner. Babylon içe aktarmaları derin yoldan (`@babylonjs/core/...`).
   - Three.js ve Babylon.js aynı sayfada olursa (model-viewer de Three.js sayılır) build durur (`astro.config.mjs`, `data-engine`). Three.js sürümü model-viewer'ın peer aralığına (`0.183.x`) bağlıdır; ikisi birlikte güncellenir.
+  - `<Chart option={{…}} label="…" caption="…" height="20rem" />`: ECharts (SVG çizici) adası, ekrana yaklaşınca yüklenir. Renkler ve yazı tipi token'lardan, seriler yalnızca site renkleriyle. `option` JSON olarak gömülür: işlev verilemez, `'{value} mA'` gibi dize şablonları kullanılır. Türler: line, bar, pie, scatter; başka tür ya da bileşen `ChartIsland.tsx`'te kaydedilir. Tekerlekle yakınlaştırma (dataZoom inside) bilerek yok.
+  - `<YouTube id="…" title="…" caption="…" start={0} />`: sayfa açılırken YouTube'a istek gitmez; kapak build'de indirilip siteden sunulur (`image.domains`). Tıklanınca `youtube-nocookie.com` oynatıcısı gelir; JavaScript yoksa kapak YouTube bağlantısıdır.
 
 ## Kurallar (PLAN bölüm 7)
 

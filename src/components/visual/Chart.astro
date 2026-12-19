@@ -1,0 +1,47 @@
+---
+// Grafik (Apache ECharts). Ada ve ECharts yalnızca grafik ekrana yaklaşınca yüklenir.
+// `option` ECharts seçeneğidir ve HTML'e JSON olarak gömülür: işlev (formatter vb.) verilemez,
+// yerine dize şablonları kullanılır ('{value} °C'). Renkler ve yazı tipi siteden gelir.
+import type { EChartsCoreOption } from 'echarts/core';
+import Figure from './Figure.astro';
+import ChartIsland from './ChartIsland';
+import { toLocale, useTranslations } from '../../i18n';
+
+interface Props {
+  option: EChartsCoreOption;
+  label: string;
+  caption?: string;
+  /** Çizim alanının yüksekliği (CSS), sayfa kaymasın diye sabit. */
+  height?: string;
+}
+
+const { option, label, caption, height = '20rem' } = Astro.props;
+const t = useTranslations(toLocale(Astro.currentLocale));
+---
+<Figure caption={caption}>
+  <div class="chart" role="group" aria-label={label} data-chart style={`--chart-height: ${height}`}>
+    <ChartIsland client:visible={{ rootMargin: '200px' }} option={option} label={label} />
+    <p class="chart__status" data-chart-status data-error={t('visual.error')}>{t('visual.loading')}</p>
+  </div>
+</Figure>
+
+<style>
+  .chart {
+    position: relative;
+    height: var(--chart-height);
+  }
+  .chart__status {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+    pointer-events: none;
+  }
+  .chart__status[hidden] {
+    display: none;
+  }
+</style>
