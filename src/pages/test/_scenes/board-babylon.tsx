@@ -4,7 +4,7 @@ import { DirectionalLight } from '@babylonjs/core/Lights/directionalLight';
 import { Vector3 } from '@babylonjs/core/Maths/math.vector';
 import { ImportMeshAsync } from '@babylonjs/core/Loading/sceneLoader';
 import { defineBabylonScene } from '../../../components/visual/babylon';
-import model from '../_assets/ornek-led.glb?url';
+import model from '../_assets/ornek-led.opt.glb?url';
 
 export default defineBabylonScene(async ({ scene, camera, frame, animate }) => {
   new HemisphericLight('sky', new Vector3(0, 1, 0), scene).intensity = 1.2;

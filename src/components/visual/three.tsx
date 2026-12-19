@@ -5,6 +5,8 @@
 import { useEffect, useRef } from 'preact/hooks';
 import { Box3, Color, PerspectiveCamera, Scene, Vector3, WebGLRenderer, type Object3D } from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import {
   markError,
   markReady,
@@ -38,6 +40,11 @@ export interface ThreeContext {
 
 /** Kurulum: sahneyi doldurur. Yükleme bitince (Promise) "Yükleniyor…" kalkar. İsteğe bağlı temizlik işlevi döner. */
 export type ThreeSetup = (ctx: ThreeContext) => void | (() => void) | Promise<void | (() => void)>;
+
+/** Sıkıştırılmış (.opt.glb) modelleri de açan glTF yükleyicisi; çözücü pakete gömülü, dış istek yok. */
+export function gltfLoader() {
+  return new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+}
 
 export function defineThreeScene(setup: ThreeSetup) {
   return function ThreeIsland() {

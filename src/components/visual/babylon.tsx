@@ -11,6 +11,8 @@ import { Color3, Color4 } from '@babylonjs/core/Maths/math.color';
 import { Vector3 } from '@babylonjs/core/Maths/math.vector';
 import type { AbstractMesh } from '@babylonjs/core/Meshes/abstractMesh';
 import { registerBuiltInLoaders } from '@babylonjs/loaders/dynamic';
+import { MeshoptCompression } from '@babylonjs/core/Meshes/Compression/meshoptCompression';
+import { meshoptDecoderUrl } from './meshopt';
 import {
   markError,
   markReady,
@@ -53,6 +55,8 @@ export function color3(rgb: string): Color3 {
 // yüklenir: `ImportMeshAsync(url, scene)` doğrudan kullanılabilir. `@babylonjs/loaders/glTF/2.0`
 // içe aktarılmaz; o yol bütün eklentileri (ses, etkileşim…) peşinen getirir.
 registerBuiltInLoaders();
+// Sıkıştırılmış modellerin çözücüsü: varsayılan cdn.babylonjs.com yerine sitenin kopyası.
+MeshoptCompression.Configuration.decoder.url = meshoptDecoderUrl();
 
 export function defineBabylonScene(setup: BabylonSetup) {
   return function BabylonIsland() {

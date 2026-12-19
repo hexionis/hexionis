@@ -41,6 +41,7 @@ const { src, label, caption, orbit } = Astro.props;
 
 <script>
   import { markError, markReady, viewerOf } from './viewer';
+  import { meshoptDecoderUrl } from './meshopt';
 
   let loading: Promise<unknown> | undefined;
 
@@ -51,7 +52,9 @@ const { src, label, caption, orbit } = Astro.props;
         if (!entry.isIntersecting) continue;
         const el = entry.target.querySelector<HTMLElement>('[data-model]')!;
         observer.unobserve(entry.target);
-        loading ??= import('@google/model-viewer');
+        loading ??= import('@google/model-viewer').then(({ ModelViewerElement }) => {
+          ModelViewerElement.meshoptDecoderLocation = meshoptDecoderUrl(); // CDN yerine sitenin kopyası
+        });
         loading.then(
           () => el.setAttribute('src', el.dataset.src!),
           (error) => markError(entry.target as HTMLElement, error),

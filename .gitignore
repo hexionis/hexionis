@@ -2,6 +2,8 @@
 node_modules/
 dist/
 .astro/
+# scripts/optimize-models.mjs çıktısı (ham .glb'den üretilir)
+*.opt.glb
 
 # yerel ortam
 .env
