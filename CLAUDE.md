@@ -93,7 +93,12 @@ hexionis/
 └── public/
 ```
 
-İçerik modeli (proje, not, parça şemaları) için `PLAN.md` bölüm 5'e bak.
+İçerik modeli (proje, not, parça şemaları) için `PLAN.md` bölüm 5'e bak. Şemalar `src/content.config.ts`'te:
+
+- Projenin `tr.mdx`'i bütün alanları taşır; `en.mdx`'te yalnızca `title` ve `summary` olur. Notlarda TR `title` + `date`, EN yalnızca `title`.
+- Bilinmeyen alan, geçersiz değer, var olmayan parça referansı ya da dosya adıyla uyuşmayan parça `id`'si build'i durdurur.
+- `ornek-` ile başlayan proje klasörleri ve parça dosyaları örnek içeriktir: yerelde ve branch önizlemelerinde görünür, `main` build'inde (canlı) dışarıda kalır.
+- Adresler iki dilde İngilizce: `/projects/<ad>/`, `/projects/<ad>/notes/<not>/`, `/parts/<id>/`, `/tags/<etiket>/` (EN'de `/en/` önekiyle).
 
 ## Kurallar (PLAN bölüm 7)
 

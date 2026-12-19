@@ -1,0 +1,5 @@
+id: ornek-rp2350b
+name: RP2350B
+type: mcu
+link: https://www.raspberrypi.com/products/rp2350/
+datasheet: https://datasheets.raspberrypi.com/rp2350/rp2350-datasheet.pdf

@@ -223,4 +223,7 @@ datasheet: https://...
 
 - [x] Tasarım yönü: font, renkler, hareket dili (Faz 2 başında) → Yön A "Teknik föy": IBM Plex Sans + IBM Plex Mono, soğuk griler, kobalt mavisi vurgu, yoğun düzen, 200 ms kısa hareket. Değerler `src/styles/tokens.css`'te.
 - [x] Ana sayfadaki kısa tanıtım metni (Faz 2) → "Yazılım ve donanım projeleri, yapıldıkları gibi." + "Hexionis bir proje defteri. Her proje kendi sayfasında toplanır: neden başladı, nasıl ilerledi, hangi parçalar kullanıldı. Notlar tarihe göre değil, ait oldukları projeye göre durur."
-- [ ] Malzeme fiyatları hangi para biriminde gösterilecek, iki dilde farklı mı? (Faz 3)
+- [x] Malzeme fiyatları hangi para biriminde gösterilecek, iki dilde farklı mı? (Faz 3) → Fiyat isteğe bağlı; yazıldığı gibi (ör. "₺120", "$4.50") iki dilde aynı gösterilir, kur çevirisi yok.
+- [x] Sayfa adresleri (Faz 3) → İki dilde İngilizce bölüm adları: `/projects/<ad>/`, `/en/projects/<ad>/`, `/parts/<id>/`, `/tags/<etiket>/`.
+- [x] Notların kendi sayfası (Faz 3) → Evet: `/projects/<ad>/notes/<not>/`. Proje sayfasındaki zaman çizelgesi bu sayfalara bağlanır.
+- [x] Faz 3'ün örnek (sahte) projeleri (Faz 3) → Canlıda görünmez: `ornek-` ile başlayan içerik yalnızca yerelde ve branch önizlemelerinde build'e girer.
