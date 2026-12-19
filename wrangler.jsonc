@@ -6,6 +6,13 @@
   "assets": {
     "directory": "./dist"
   },
+  // Canlı site yalnızca özel alan adında.
+  "routes": [
+    { "pattern": "hexionis.romlab.dev", "custom_domain": true }
+  ],
+  // Ana *.workers.dev adresi kapalı; branch önizleme adresleri açık kalır.
+  "workers_dev": false,
+  "preview_urls": true,
   // Worker Previews (npx wrangler preview) bu bloğu ister. Önizlemeye özel ayar yok.
   "previews": {}
 }
