@@ -1,0 +1,57 @@
+---
+// Not sayfası: projeye bağlı tek bir not. Proje sayfasıyla aynı başlık düzeni.
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Prose from '../Prose.astro';
+import Untranslated from '../Untranslated.astro';
+import { toLocale } from '../../i18n';
+import type { LocalizedNote } from '../../lib/notes';
+import { projectUrl, type LocalizedProject } from '../../lib/projects';
+
+interface Props {
+  note: LocalizedNote;
+  project: LocalizedProject;
+}
+
+const { note, project } = Astro.props;
+const locale = toLocale(Astro.currentLocale);
+// EN notunda yalnızca başlık çevrilir; içerik EN dosyasında varsa oradan gelir.
+const { Content } = await render(note.translation ?? note.entry);
+const date = note.entry.data.date.toISOString().slice(0, 10);
+---
+<Base title={`${note.title} · ${project.title} · Hexionis`}>
+  <header class="note-head">
+    <a class="back" href={projectUrl(locale, project.entry.id)} lang={project.lang}>← {project.title}</a>
+    <h1 class="note-head__title" lang={note.lang}>{note.title}</h1>
+    <time class="note-head__date" datetime={date}>{date}</time>
+  </header>
+
+  {locale === 'en' && note.lang === 'tr' && <Untranslated />}
+
+  <Prose lang={note.lang}><Content /></Prose>
+</Base>
+
+<style>
+  .note-head {
+    margin-bottom: var(--space-7);
+  }
+  .back {
+    display: inline-block;
+    margin-bottom: var(--space-5);
+    font-size: var(--text-md);
+  }
+  .note-head__title {
+    margin: 0;
+    font-size: var(--text-xl);
+    line-height: var(--leading-snug);
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--tracking-tight);
+  }
+  .note-head__date {
+    display: block;
+    margin-top: var(--space-2);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+  }
+</style>

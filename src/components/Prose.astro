@@ -1,0 +1,68 @@
+---
+// MDX içeriğinin tipografisi (proje ve not sayfaları). Değerler tokens.css'ten gelir.
+interface Props {
+  lang?: string;
+}
+const { lang } = Astro.props;
+---
+<div class="prose" lang={lang}><slot /></div>
+
+<style>
+  .prose {
+    max-width: var(--measure);
+  }
+  .prose > :global(*) {
+    margin: 0;
+  }
+  .prose > :global(* + *) {
+    margin-top: var(--space-4);
+  }
+  .prose :global(h2) {
+    margin-top: var(--space-7);
+    font-size: var(--text-lg);
+    line-height: var(--leading-snug);
+    font-weight: var(--weight-semibold);
+  }
+  .prose :global(h3) {
+    margin-top: var(--space-6);
+    font-size: var(--text-body);
+    line-height: var(--leading-snug);
+    font-weight: var(--weight-semibold);
+  }
+  .prose :global(:is(h2, h3) + *) {
+    margin-top: var(--space-2);
+  }
+  .prose :global(:is(ul, ol)) {
+    padding-left: var(--space-5);
+  }
+  .prose :global(li + li) {
+    margin-top: var(--space-1);
+  }
+  .prose :global(blockquote) {
+    padding-left: var(--space-4);
+    border-left: 2px solid var(--color-rule);
+    color: var(--color-muted);
+  }
+  .prose :global(:not(pre) > code) {
+    padding: 0.1em 0.3em;
+    font-size: 0.9em;
+    background: var(--color-surface);
+    border: var(--border);
+    border-radius: var(--radius);
+  }
+  .prose :global(pre) {
+    padding: var(--space-4);
+    overflow-x: auto;
+    font-size: var(--text-md);
+    border: var(--border);
+    border-radius: var(--radius);
+  }
+  .prose :global(img) {
+    max-width: 100%;
+    height: auto;
+  }
+  .prose :global(hr) {
+    border: 0;
+    border-top: var(--border);
+  }
+</style>

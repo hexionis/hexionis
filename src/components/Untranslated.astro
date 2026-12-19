@@ -1,0 +1,21 @@
+---
+// EN sayfasında çevirisi olmayan içerik için uyarı (PLAN 5.1). İçerik Türkçe aslıyla gösterilir.
+import { useTranslations } from '../i18n';
+const t = useTranslations('en');
+---
+<p class="untranslated" role="note">{t('notice.untranslated')}</p>
+
+<style>
+  .untranslated {
+    margin: 0 0 var(--space-6);
+    padding: var(--space-3) var(--space-4);
+    max-width: var(--measure);
+    box-sizing: border-box;
+    font-size: var(--text-md);
+    color: var(--color-muted);
+    background: var(--color-surface);
+    border: var(--border);
+    border-left: 2px solid var(--color-accent-rule);
+    border-radius: var(--radius);
+  }
+</style>

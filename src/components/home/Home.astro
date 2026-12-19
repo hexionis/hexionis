@@ -1,7 +1,7 @@
 ---
 import { getRelativeLocaleUrl } from 'astro:i18n';
 import { toLocale, useTranslations } from '../../i18n';
-import type { NoteSummary } from '../../lib/content';
+import { getNotes, toNoteSummary } from '../../lib/notes';
 import { getProjects, toSummary } from '../../lib/projects';
 import ProjectCard from '../project/ProjectCard.astro';
 import NoteList from '../project/NoteList.astro';
@@ -10,9 +10,11 @@ const locale = toLocale(Astro.currentLocale);
 const t = useTranslations(locale);
 
 // Öne çıkan projeler: en son güncellenen üç proje. Veri yokken bölümler gösterilmez.
-const featured = (await getProjects(locale)).slice(0, 3).map((p) => toSummary(locale, p));
-// Tüm projelerin son notları Faz 3 / Adım 3'te (not sayfalarıyla) bağlanacak.
-const latestNotes: NoteSummary[] = [];
+const projects = await getProjects(locale);
+const featured = projects.slice(0, 3).map((p) => toSummary(locale, p));
+// Tüm projelerin son notları birlikte akar (PLAN 5.2).
+const projectById = new Map(projects.map((p) => [p.entry.id, p]));
+const latestNotes = (await getNotes(locale)).slice(0, 5).map((n) => toNoteSummary(locale, n, projectById.get(n.projectId)));
 ---
 <section class="intro" aria-labelledby="home-title">
   <p class="label">{t('home.eyebrow')}</p>

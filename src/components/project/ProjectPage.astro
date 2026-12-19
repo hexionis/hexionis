@@ -1,0 +1,327 @@
+---
+// Tek proje şablonu (PLAN 2.3.2): her proje sayfası aynı iskelet.
+import { Image } from 'astro:assets';
+import { getEntry, render } from 'astro:content';
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import Base from '../../layouts/Base.astro';
+import Prose from '../Prose.astro';
+import Untranslated from '../Untranslated.astro';
+import NoteList from './NoteList.astro';
+import { toLocale, useTranslations } from '../../i18n';
+import { getNotes, toNoteSummary } from '../../lib/notes';
+import type { LocalizedProject } from '../../lib/projects';
+import { projectTransitionNames } from '../../lib/transitions';
+
+interface Props {
+  project: LocalizedProject;
+}
+
+const { project } = Astro.props;
+const locale = toLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+const { data, id } = project.entry;
+const names = projectTransitionNames(id);
+const { Content } = await render(project.translation ?? project.entry);
+const notes = (await getNotes(locale)).filter((n) => n.projectId === id).map((n) => toNoteSummary(locale, n));
+
+// Teknoloji ve malzeme satırları: parça kaydına referans verilmişse ad ve bağlantılar kayıttan gelir.
+interface Link {
+  href: string;
+  label: string;
+}
+interface Row {
+  name: string;
+  links: Link[];
+  qty?: number;
+  price?: string;
+}
+async function toRow(item: (typeof data.tech)[number] | (typeof data.materials)[number]): Promise<Row> {
+  const extra = { qty: 'qty' in item ? item.qty : undefined, price: 'price' in item ? item.price : undefined };
+  if ('part' in item) {
+    const part = await getEntry(item.part);
+    if (!part) throw new Error(`parts/${item.part.id}.yaml bulunamadı`);
+    const links: Link[] = [];
+    if (part.data.link) links.push({ href: part.data.link, label: t('link.site') });
+    if (part.data.datasheet) links.push({ href: part.data.datasheet, label: t('link.datasheet') });
+    return { name: part.data.name, links, ...extra };
+  }
+  return { name: item.name, links: item.link ? [{ href: item.link, label: t('link.site') }] : [], ...extra };
+}
+const tech = await Promise.all(data.tech.map(toRow));
+const materials = await Promise.all(data.materials.map(toRow));
+const hasPrice = materials.some((m) => m.price);
+// Hiçbir satırda değer yoksa sütun gösterilmez.
+const techLinks = tech.some((r) => r.links.length > 0);
+const materialLinks = materials.some((r) => r.links.length > 0);
+
+const isoDate = (d: Date) => d.toISOString().slice(0, 10);
+// Proje verisi (adlar, fiyatlar) Türkçe yazılır; EN sayfasında dili işaretlenir.
+const dataLang = locale === 'en' ? 'tr' : undefined;
+const untranslated = locale === 'en' && project.lang === 'tr';
+---
+<Base title={`${project.title} · Hexionis`} width="wide">
+  <header class="project-head">
+    <a class="back" href={getRelativeLocaleUrl(locale, 'projects/')}>← {t('projects.all')}</a>
+    <h1 class="project-head__title" lang={project.lang} transition:name={names.title}>{project.title}</h1>
+    <p class="project-head__summary" lang={project.lang}>{project.summary}</p>
+  </header>
+
+  {untranslated && <Untranslated />}
+
+  <div class="project">
+    <aside class="facts" aria-labelledby="facts-title">
+      <h2 id="facts-title" class="sr-only">{t('project.facts')}</h2>
+      <dl>
+        <div>
+          <dt>{t('project.status')}</dt>
+          <dd><span class:list={['tag', { 'tag--active': data.status === 'in-progress' }]}>{t(`status.${data.status}`)}</span></dd>
+        </div>
+        <div>
+          <dt>{t('project.kind')}</dt>
+          <dd>{t(`kind.${data.kind}`)}</dd>
+        </div>
+        <div>
+          <dt>{t('project.started')}</dt>
+          <dd><time datetime={isoDate(data.started)}>{isoDate(data.started)}</time></dd>
+        </div>
+        <div>
+          <dt>{t('project.updated')}</dt>
+          <dd><time datetime={isoDate(data.updated)}>{isoDate(data.updated)}</time></dd>
+        </div>
+        {
+          data.repo && (
+            <div>
+              <dt>{t('project.repo')}</dt>
+              <dd><a class="repo" href={data.repo}>{data.repo.replace(/^https?:\/\//, '')}</a></dd>
+            </div>
+          )
+        }
+        {
+          data.tags.length > 0 && (
+            <div>
+              <dt>{t('project.tags')}</dt>
+              <dd>{data.tags.join(' · ')}</dd>
+            </div>
+          )
+        }
+      </dl>
+    </aside>
+
+    <div class="project-main">
+      {
+        data.cover && (
+          <div class="cover" transition:name={names.cover}>
+            <Image
+              src={data.cover}
+              alt=""
+              widths={[640, 960, 1280]}
+              sizes="(min-width: 48rem) 42rem, calc(100vw - 2.5rem)"
+              loading="eager"
+            />
+          </div>
+        )
+      }
+
+      <Prose lang={project.lang}><Content /></Prose>
+
+      {
+        tech.length > 0 && (
+          <section class="block" aria-labelledby="tech-title">
+            <h2 id="tech-title" class="block__title">{t('project.tech')}</h2>
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">{t('table.name')}</th>
+                  {techLinks && <th scope="col">{t('table.links')}</th>}
+                </tr>
+              </thead>
+              <tbody>
+                {tech.map((row) => (
+                  <tr>
+                    <td lang={dataLang}>{row.name}</td>
+                    {techLinks && <td class="links">{row.links.map((l) => <a href={l.href}>{l.label}<span aria-hidden="true"> ↗</span></a>)}</td>}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </section>
+        )
+      }
+
+      {
+        materials.length > 0 && (
+          <section class="block" aria-labelledby="materials-title">
+            <h2 id="materials-title" class="block__title">{t('project.materials')}</h2>
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">{t('table.part')}</th>
+                  <th scope="col" class="num">{t('table.qty')}</th>
+                  {hasPrice && <th scope="col" class="num">{t('table.price')}</th>}
+                  {materialLinks && <th scope="col">{t('table.links')}</th>}
+                </tr>
+              </thead>
+              <tbody>
+                {materials.map((row) => (
+                  <tr>
+                    <td lang={dataLang}>{row.name}</td>
+                    <td class="num">{row.qty}</td>
+                    {hasPrice && <td class="num">{row.price ?? '—'}</td>}
+                    {materialLinks && <td class="links">{row.links.map((l) => <a href={l.href}>{l.label}<span aria-hidden="true"> ↗</span></a>)}</td>}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </section>
+        )
+      }
+
+      {
+        notes.length > 0 && (
+          <section class="block" aria-labelledby="notes-title">
+            <h2 id="notes-title" class="block__title">{t('project.notes')}</h2>
+            <NoteList notes={notes} />
+          </section>
+        )
+      }
+    </div>
+  </div>
+</Base>
+
+<style>
+  .project-head {
+    margin-bottom: var(--space-7);
+  }
+  .back {
+    display: inline-block;
+    margin-bottom: var(--space-5);
+    font-size: var(--text-md);
+  }
+  .project-head__title {
+    margin: 0;
+    max-width: 24ch;
+    font-size: var(--text-display);
+    line-height: var(--leading-tight);
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--tracking-tight);
+  }
+  .project-head__summary {
+    margin: var(--space-3) 0 0;
+    max-width: var(--measure);
+    font-size: var(--text-lg);
+    line-height: var(--leading-snug);
+    color: var(--color-muted);
+  }
+
+  .project {
+    display: grid;
+    gap: var(--space-7);
+  }
+  @media (min-width: 60rem) {
+    .project {
+      grid-template-columns: minmax(0, var(--measure)) minmax(12rem, 16rem);
+      grid-template-areas: 'main facts';
+      justify-content: space-between;
+      align-items: start;
+      column-gap: var(--space-8);
+    }
+    .facts {
+      grid-area: facts;
+    }
+    .project-main {
+      grid-area: main;
+    }
+  }
+
+  .facts dl {
+    margin: 0;
+    border-top: var(--border);
+  }
+  .facts dl > div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-1) var(--space-4);
+    padding: var(--space-2) 0;
+    border-bottom: var(--border);
+  }
+  .facts dt {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--color-muted);
+    line-height: inherit;
+  }
+  .facts dd {
+    margin: 0;
+    font-size: var(--text-md);
+    text-align: right;
+  }
+  .facts time,
+  .repo {
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+  }
+  .repo {
+    overflow-wrap: anywhere;
+  }
+  .tag {
+    padding: 0 var(--space-2);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--color-muted);
+    border: var(--border);
+    border-radius: var(--radius);
+  }
+  .tag--active {
+    color: var(--color-accent);
+    border-color: var(--color-accent-rule);
+  }
+
+  .project-main {
+    min-width: 0;
+  }
+  .cover {
+    margin-bottom: var(--space-7);
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    background: var(--color-surface);
+    border: var(--border);
+    border-radius: var(--radius);
+  }
+  .cover :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .block {
+    margin-top: var(--space-8);
+  }
+  .block__title {
+    margin: 0 0 var(--space-3);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+  .num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .links {
+    padding-right: 0;
+  }
+  .links a + a {
+    margin-left: var(--space-3);
+  }
+  td {
+    overflow-wrap: anywhere;
+  }
+</style>

@@ -13,8 +13,8 @@ const isoDate = (d: Date) => d.toISOString().slice(0, 10);
     notes.map((note) => (
       <li class="note">
         <time class="note__date" datetime={isoDate(note.date)}>{isoDate(note.date)}</time>
-        <a class="note__title" href={note.href}>{note.title}</a>
-        <span class="note__project">{note.project}</span>
+        <a class="note__title" href={note.href} lang={note.lang}>{note.title}</a>
+        {note.project && <span class="note__project" lang={note.projectLang}>{note.project}</span>}
       </li>
     ))
   }

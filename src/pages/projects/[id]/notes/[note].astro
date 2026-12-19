@@ -1,0 +1,14 @@
+---
+import NotePage from '../../../../components/project/NotePage.astro';
+import { getNotes } from '../../../../lib/notes';
+import { getProjects } from '../../../../lib/projects';
+
+export async function getStaticPaths() {
+  const projects = new Map((await getProjects('tr')).map((p) => [p.entry.id, p]));
+  return (await getNotes('tr')).map((note) => ({
+    params: { id: note.projectId, note: note.slug },
+    props: { note, project: projects.get(note.projectId)! },
+  }));
+}
+---
+<NotePage note={Astro.props.note} project={Astro.props.project} />

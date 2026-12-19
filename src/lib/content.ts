@@ -22,6 +22,10 @@ export interface ProjectSummary {
 export interface NoteSummary {
   href: string;
   title: string;
+  // Başlığın dili (EN sayfasında çeviri yoksa 'tr')
+  lang?: Locale;
   date: Date;
-  project: string;
+  // Proje adı: proje sayfasının kendi not listesinde gösterilmez
+  project?: string;
+  projectLang?: Locale;
 }
