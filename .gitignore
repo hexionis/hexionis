@@ -1,0 +1,12 @@
+# bağımlılıklar ve çıktı
+node_modules/
+dist/
+.astro/
+
+# yerel ortam
+.env
+.env.*
+mise.local.toml
+
+# editör / sistem
+.DS_Store
