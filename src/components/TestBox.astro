@@ -1,0 +1,19 @@
+---
+interface Props {
+  label: string;
+}
+
+const { label } = Astro.props;
+---
+<aside class="test-box">
+  <strong>{label}</strong>
+  <slot />
+</aside>
+
+<style>
+  .test-box {
+    border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+    border-radius: 0.5rem;
+    padding: 0.75rem 1rem;
+  }
+</style>

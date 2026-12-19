@@ -1,0 +1,48 @@
+---
+layout: ../layouts/Base.astro
+title: Test
+---
+import TestBox from '../components/TestBox.astro';
+
+# Test sayfası
+
+Bu sayfa Markdown, GFM ve MDX desteğini doğrulamak için var.
+
+## Tablo
+
+| Parça   | Adet | Not            |
+|---------|-----:|----------------|
+| RP2350B |    1 | mikrodenetleyici |
+| 18650   |    2 | pil            |
+
+## Görev listesi
+
+- [x] Astro kurulumu
+- [x] i18n yönlendirmesi
+- [ ] Cloudflare yayını
+
+## Üstü çizili yazı
+
+Bu cümlede ~~yanlış bilgi~~ doğru bilgi var.
+
+## Dipnot
+
+Bu cümlenin bir dipnotu var.[^1]
+
+## Kod bloğu
+
+```ts
+type Status = 'idea' | 'planned' | 'in-progress' | 'done' | 'abandoned';
+
+function isActive(status: Status): boolean {
+  return status === 'in-progress';
+}
+```
+
+## Astro bileşeni
+
+<TestBox label="TestBox">
+  Bu kutu MDX içinden çağrılan bir Astro bileşenidir.
+</TestBox>
+
+[^1]: Bu, dipnot metnidir.

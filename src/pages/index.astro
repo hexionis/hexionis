@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import { toLocale, useTranslations } from '../i18n';
+
+const t = useTranslations(toLocale(Astro.currentLocale));
+---
+<Base title={t('site.title')}>
+  <h1>{t('site.title')}</h1>
+  <p>{t('status.underConstruction')}</p>
+</Base>

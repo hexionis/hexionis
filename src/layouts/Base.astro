@@ -1,0 +1,41 @@
+---
+import { toLocale } from '../i18n';
+
+interface Props {
+  title?: string;
+  // MDX sayfaları `layout` ile kullanıldığında başlık frontmatter'dan gelir
+  frontmatter?: { title?: string };
+}
+
+const { title = Astro.props.frontmatter?.title ?? 'Hexionis' } = Astro.props;
+const lang = toLocale(Astro.currentLocale);
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
+
+<style is:global>
+  /* Geçici temel stil (Faz 1). Faz 2'de tokens.css ile değiştirilecek.
+     Saf siyah/beyaz yok (PLAN 2.1); tema sistem tercihine uyar. */
+  html {
+    color-scheme: light dark;
+    background: light-dark(#f4f3ef, #1b1c1f);
+    color: light-dark(#26262a, #e2e1dc);
+    font-family: system-ui, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  body {
+    max-width: 70ch;
+    margin: 0 auto;
+    padding: 2rem 1.25rem;
+  }
+</style>
