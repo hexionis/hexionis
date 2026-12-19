@@ -16,6 +16,7 @@ Ana plan `PLAN.md`'dedir. Bu dosya onun özeti ve çalışma kurallarıdır; çe
 | Dil | Türkçe kökte (`/`), İngilizce `/en/` altında |
 | Tasarım | Bu siteye özel (efe-clk/design-system kullanılmaz). Yön A "Teknik föy": IBM Plex Sans + Mono (Fontsource ile kendi sunucumuzdan), kobalt vurgu, 200 ms hareket. Tüm değerler `src/styles/tokens.css` |
 | Ekstralar | Cloudflare Web Analytics, RSS (iki dil), Giscus yorumları |
+| Logo | `src/assets/brand/logo.svg` (rozet, kendi renkleriyle). Yalnızca site simgesi ve paylaşım görsellerinde kullanılır; arayüzde yer almaz, sitenin renklerini değiştirmez. Simgeler `node scripts/icons.mjs` ile üretilir |
 
 ## Ortam ve komutlar
 
