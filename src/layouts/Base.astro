@@ -1,4 +1,11 @@
 ---
+import '@fontsource-variable/ibm-plex-sans';
+// Mono: yalnızca Türkçe ve İngilizce için gereken alt kümeler (latin, latin-ext).
+import '@fontsource/ibm-plex-mono/latin-400.css';
+import '@fontsource/ibm-plex-mono/latin-ext-400.css';
+import '@fontsource/ibm-plex-mono/latin-500.css';
+import '@fontsource/ibm-plex-mono/latin-ext-500.css';
+import '../styles/tokens.css';
 import { toLocale } from '../i18n';
 
 interface Props {
@@ -23,19 +30,26 @@ const lang = toLocale(Astro.currentLocale);
 </html>
 
 <style is:global>
-  /* Geçici temel stil (Faz 1). Faz 2'de tokens.css ile değiştirilecek.
-     Saf siyah/beyaz yok (PLAN 2.1); tema sistem tercihine uyar. */
+  /* Temel stil: değerler tokens.css'ten gelir. Sayfa düzeni (menü, alt bilgi) Faz 2 / Adım 3'te. */
   html {
-    color-scheme: light dark;
-    background: light-dark(#f4f3ef, #1b1c1f);
-    color: light-dark(#26262a, #e2e1dc);
-    font-family: system-ui, sans-serif;
-    font-size: 1.0625rem;
-    line-height: 1.6;
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    font-size: 100%;
+    line-height: var(--leading-body);
   }
   body {
-    max-width: 70ch;
+    max-width: var(--measure);
     margin: 0 auto;
-    padding: 2rem 1.25rem;
+    padding: var(--space-6) var(--gutter);
+    font-size: var(--text-body);
+  }
+  a {
+    color: var(--color-accent);
+  }
+  code,
+  kbd,
+  pre {
+    font-family: var(--font-mono);
   }
 </style>

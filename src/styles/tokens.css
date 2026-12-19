@@ -1,0 +1,96 @@
+/*
+  Hexionis tasarım sistemi: Yön A, "Teknik föy" (Faz 2 / Adım 1'de seçildi).
+  Tüm renk, yazı, boşluk, köşe ve hareket değerleri burada tanımlanır (PLAN 2.3.1).
+  Bileşenler sabit değer yazmaz, buradaki değişkenleri kullanır.
+
+  Tema: varsayılan olarak sistem tercihine uyar (PLAN 2.1.2).
+  <html data-theme="light|dark"> verilirse sistem tercihini geçersiz kılar.
+*/
+
+:root {
+  color-scheme: light dark;
+
+  /* ── Renk ─────────────────────────────────────────────
+     light-dark(açık, koyu). Saf siyah ve beyaz yok (PLAN 2.1.1).
+     Kontrast (zemine göre), açık / koyu:
+       metin 13.9 / 13.1 · ikincil 5.9 / 6.9 · vurgu 5.7 / 7.5  (WCAG AA ≥ 4.5) */
+  --color-bg: light-dark(#eceef1, #15181c);
+  --color-surface: light-dark(#f5f6f8, #1c2026);
+  --color-text: light-dark(#1d2127, #d9dde3);
+  --color-muted: light-dark(#545b66, #9aa2ad);
+  --color-rule: light-dark(#d3d7dd, #2c323a);
+  /* Tek vurgu rengi: yalnızca bağlantılar ve önemli durumlar (PLAN 2.1.4). */
+  --color-accent: light-dark(#2b5ca6, #86a9e3);
+  --color-accent-rule: light-dark(#a9bddc, #3d5070);
+
+  /* ── Yazı ───────────────────────────────────────────── */
+  --font-sans: 'IBM Plex Sans Variable', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  /* Gövde 17 px (PLAN 2.1.3: 17–19 px). */
+  --text-xs: 0.75rem; /* 12 px: etiket */
+  --text-sm: 0.8125rem; /* 13 px: tarih, bölüm başlığı (mono) */
+  --text-md: 0.9375rem; /* 15 px: menü, ikincil metin */
+  --text-body: 1.0625rem; /* 17 px */
+  --text-lg: 1.25rem; /* 20 px: kart başlığı */
+  --text-xl: 1.75rem; /* 28 px */
+  --text-display: clamp(2rem, 1.5rem + 2vw, 2.5rem); /* 32 → 40 px: sayfa başlığı */
+
+  --leading-body: 1.6;
+  --leading-snug: 1.3;
+  --leading-tight: 1.15;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  --tracking-tight: -0.01em;
+  --tracking-label: 0.06em; /* büyük harfli mono etiketler */
+
+  /* Satır uzunluğu 60–75 karakter (PLAN 2.1.3). */
+  --measure: 65ch;
+
+  /* ── Boşluk: 4 px tabanlı, düzen 8 px ızgarada ─────── */
+  --space-1: 0.25rem; /* 4 */
+  --space-2: 0.5rem; /* 8 */
+  --space-3: 0.75rem; /* 12 */
+  --space-4: 1rem; /* 16 */
+  --space-5: 1.5rem; /* 24 */
+  --space-6: 2rem; /* 32 */
+  --space-7: 2.5rem; /* 40 */
+  --space-8: 3.5rem; /* 56 */
+  --space-9: 4rem; /* 64 */
+
+  /* ── Düzen ──────────────────────────────────────────── */
+  --content-max: 70rem; /* 1120 px */
+  --gutter: clamp(1.25rem, 4vw, 2rem); /* 20 → 32 px */
+  --tap-min: 2.75rem; /* 44 px: en küçük dokunma alanı */
+
+  /* ── Köşe ve çizgi ──────────────────────────────────── */
+  --radius: 2px;
+  --border: 1px solid var(--color-rule);
+
+  /* ── Hareket: tek dil (PLAN 2.3.5) ─────────────────────
+     Kısa ve kesin. Giriş kalıbı: opaklık + küçük kayma.
+     Üzerine gelme: yalnızca renk değişir. */
+  --motion-duration: 200ms;
+  --motion-duration-page: 300ms; /* sayfa geçişi (View Transitions) */
+  --motion-ease: cubic-bezier(0.2, 0, 0, 1);
+  --motion-shift: 4px;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+/* Hareketi azalt açıksa kayma kalkar, yalnızca kısa solma kalır (PLAN 2.2.5). */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-shift: 0px;
+    --motion-duration-page: var(--motion-duration);
+  }
+}

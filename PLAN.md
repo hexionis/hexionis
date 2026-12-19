@@ -221,6 +221,6 @@ datasheet: https://...
 
 ## 8. Açık kararlar
 
-- [ ] Tasarım yönü: font, renkler, hareket dili (Faz 2 başında)
-- [ ] Ana sayfadaki kısa tanıtım metni (Faz 2)
+- [x] Tasarım yönü: font, renkler, hareket dili (Faz 2 başında) → Yön A "Teknik föy": IBM Plex Sans + IBM Plex Mono, soğuk griler, kobalt mavisi vurgu, yoğun düzen, 200 ms kısa hareket. Değerler `src/styles/tokens.css`'te.
+- [x] Ana sayfadaki kısa tanıtım metni (Faz 2) → "Yazılım ve donanım projeleri, yapıldıkları gibi." + "Hexionis bir proje defteri. Her proje kendi sayfasında toplanır: neden başladı, nasıl ilerledi, hangi parçalar kullanıldı. Notlar tarihe göre değil, ait oldukları projeye göre durur."
 - [ ] Malzeme fiyatları hangi para biriminde gösterilecek, iki dilde farklı mı? (Faz 3)
