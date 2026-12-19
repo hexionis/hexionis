@@ -111,6 +111,16 @@ const pageMotion = {
     margin: 0;
     font-size: var(--text-body);
   }
+  /* Pafta çerçevesi: geniş ekranda içerik alanının iki kenarında boydan boya ince çizgi.
+     Üst menü, sayfa ve alt bilgi aynı çerçevenin içinde durur. */
+  @media (min-width: 76rem) {
+    body {
+      --frame-x: calc(50% - var(--content-max) / 2 - var(--gutter));
+      background:
+        linear-gradient(var(--color-rule-strong), var(--color-rule-strong)) var(--frame-x) 0 / 1px 100% no-repeat,
+        linear-gradient(var(--color-rule-strong), var(--color-rule-strong)) calc(100% - var(--frame-x)) 0 / 1px 100% no-repeat;
+    }
+  }
   a {
     color: var(--color-accent);
   }
@@ -135,6 +145,9 @@ const pageMotion = {
     text-align: left;
     vertical-align: baseline;
     border-bottom: var(--border);
+  }
+  thead th {
+    border-bottom: var(--border-strong);
   }
   th {
     font-family: var(--font-mono);
@@ -186,6 +199,8 @@ const pageMotion = {
   /* Liste sayfalarının başlık alanı (projeler, notlar, parçalar, etiketler) */
   .page-head {
     margin-bottom: var(--space-7);
+    padding-bottom: var(--space-6);
+    border-bottom: var(--border-strong);
   }
   .page-head h1 {
     margin: 0;
@@ -204,6 +219,64 @@ const pageMotion = {
     margin: var(--space-3) 0 0;
     max-width: var(--measure);
     color: var(--color-muted);
+  }
+
+  /* Bölüm başlığı (pafta dili): numara, ad ve satırı dolduran ince çizgi; sağda isteğe bağlı bağlantı.
+     <div class="sec"><span class="sec__no">01</span><h2 class="sec__title">…</h2><a>…</a></div> */
+  .sec {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-3);
+    margin-bottom: var(--space-4);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+  .sec__no {
+    font-weight: var(--weight-medium);
+    color: var(--color-text);
+  }
+  .sec__title {
+    margin: 0;
+    font: inherit;
+    font-weight: var(--weight-medium);
+    white-space: nowrap;
+  }
+  .sec::after {
+    content: '';
+    flex: 1;
+    order: 1;
+    align-self: center;
+    border-top: var(--border);
+  }
+  .sec > a {
+    order: 2;
+    font-family: var(--font-sans);
+    font-size: var(--text-md);
+    letter-spacing: 0;
+    text-transform: none;
+    white-space: nowrap;
+  }
+
+  /* Durum ve tür etiketi: tek biçim. Etkin durum (sürüyor) vurgu renginde. */
+  .chip {
+    display: inline-block;
+    padding: 0 var(--space-2);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: 1.6;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--color-muted);
+    border: var(--border);
+    border-radius: var(--radius);
+  }
+  .chip--active {
+    color: var(--color-accent);
+    border-color: var(--color-accent-rule);
   }
 
   /* Paylaşılan öğeler (ör. proje kartı → proje sayfası) aynı süre ve eğriyle taşınır. */

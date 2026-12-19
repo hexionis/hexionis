@@ -20,7 +20,7 @@ const t = useTranslations(locale);
 const shortUrl = (url: string) => url.replace(/^https?:\/\//, '').replace(/\/$/, '');
 ---
 <Base title={`${data.name} · ${t('parts.title')} · Hexionis`} width="wide" searchable>
-  <header class="page-head">
+  <header class="part-head">
     <a class="back-link" data-pagefind-ignore href={getRelativeLocaleUrl(locale, 'parts/')}>← {t('parts.all')}</a>
     <h1>{data.name}</h1>
   </header>
@@ -50,10 +50,13 @@ const shortUrl = (url: string) => url.replace(/^https?:\/\//, '').replace(/\/$/,
     </Facts>
 
     <section class="used-in" aria-labelledby="used-in-title">
-      <h2 id="used-in-title" class="block__title">{t('part.usedIn')}</h2>
+      <div class="sec" data-pagefind-ignore>
+        <span class="sec__no">01</span>
+        <h2 id="used-in-title" class="sec__title">{t('part.usedIn')}</h2>
+      </div>
       {
         projects.length > 0 ? (
-          projects.map((p) => <ProjectCard project={toSummary(locale, p)} />)
+          projects.map((p, i) => <ProjectCard project={toSummary(locale, p)} index={i + 1} />)
         ) : (
           <p class="empty">{t('part.unused')}</p>
         )
@@ -63,8 +66,15 @@ const shortUrl = (url: string) => url.replace(/^https?:\/\//, '').replace(/\/$/,
 </Base>
 
 <style>
-  .part {
-    max-width: var(--measure);
+  .part-head {
+    margin-bottom: var(--space-6);
+  }
+  .part-head h1 {
+    margin: 0;
+    font-size: var(--text-display);
+    line-height: var(--leading-tight);
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--tracking-tight);
   }
   .url {
     font-family: var(--font-mono);
@@ -73,15 +83,6 @@ const shortUrl = (url: string) => url.replace(/^https?:\/\//, '').replace(/\/$/,
   }
   .used-in {
     margin-top: var(--space-8);
-  }
-  .block__title {
-    margin: 0 0 var(--space-3);
-    font-family: var(--font-mono);
-    font-size: var(--text-sm);
-    font-weight: var(--weight-medium);
-    letter-spacing: var(--tracking-label);
-    text-transform: uppercase;
-    color: var(--color-muted);
   }
   .empty {
     margin: 0;

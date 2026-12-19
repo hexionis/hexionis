@@ -4,21 +4,26 @@ import { toLocale, useTranslations } from '../../i18n';
 import type { ProjectSummary } from '../../lib/content';
 import { tagUrl } from '../../lib/tags';
 import { projectTransitionNames } from '../../lib/transitions';
+import CoverPlaceholder from './CoverPlaceholder.astro';
 
 interface Props {
   project: ProjectSummary;
   // Başlık düzeyi: sayfada kartların üstünde h2 yoksa 2 (liste sayfaları)
   level?: 2 | 3;
+  // Dizindeki sıra (1'den başlar): pafta numarası olarak gösterilir
+  index?: number;
 }
 
-const { project, level = 3 } = Astro.props;
+const { project, level = 3, index } = Astro.props;
 const locale = toLocale(Astro.currentLocale);
 const t = useTranslations(locale);
 const names = projectTransitionNames(project.slug);
+const isoDate = (d: Date) => d.toISOString().slice(0, 10);
 ---
 <article class="project-card">
+  {index !== undefined && <span class="project-card__no" aria-hidden="true">{String(index).padStart(2, '0')}</span>}
   <div class="project-card__cover" transition:name={names.cover}>
-    {project.cover && <Image src={project.cover} alt="" width={320} densities={[1, 2]} />}
+    {project.cover ? <Image src={project.cover} alt="" width={352} densities={[1, 2]} /> : <CoverPlaceholder title={project.title} />}
   </div>
   <div class="project-card__body">
     {/* Dinamik etiket (<Tag>) transition:name yönergesini düşürdüğü için iki dal ayrı yazılır. */}
@@ -34,36 +39,47 @@ const names = projectTransitionNames(project.slug);
       )
     }
     <p class="project-card__summary" lang={project.lang}>{project.summary}</p>
-    <ul class="project-card__meta">
-      <li class:list={['tag', { 'tag--active': project.status === 'in-progress' }]}>{t(`status.${project.status}`)}</li>
-      <li class="tag">{t(`kind.${project.kind}`)}</li>
-      {
-        project.tags.length > 0 && (
-          <li class="project-card__tags">
-            {project.tags.map((tag, i) => (
-              <>
-                {i > 0 && <span aria-hidden="true"> · </span>}
-                <a href={tagUrl(locale, tag)}>{tag}</a>
-              </>
-            ))}
-          </li>
-        )
-      }
-    </ul>
+    {
+      project.tags.length > 0 && (
+        <p class="project-card__tags">
+          {project.tags.map((tag) => (
+            <a href={tagUrl(locale, tag)}>#{tag}</a>
+          ))}
+        </p>
+      )
+    }
   </div>
+  <ul class="project-card__meta">
+    <li class:list={['chip', { 'chip--active': project.status === 'in-progress' }]}>{t(`status.${project.status}`)}</li>
+    <li class="chip">{t(`kind.${project.kind}`)}</li>
+    <li class="project-card__date"><time datetime={isoDate(project.updated)}>{isoDate(project.updated)}</time></li>
+  </ul>
 </article>
 
 <style>
+  /* Pafta dizini satırı. Dar ekranda: kapak üstte, altında başlık, özet ve etiketler. */
   .project-card {
     position: relative;
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-4) var(--space-5);
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      'cover cover'
+      'no body'
+      'no meta';
+    gap: var(--space-3) var(--space-4);
     padding: var(--space-5) 0;
     border-top: var(--border);
   }
+  .project-card__no {
+    grid-area: no;
+    padding-top: 0.3em;
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+    color: var(--color-muted);
+  }
   .project-card__cover {
-    flex: 0 0 10rem;
+    grid-area: cover;
     aspect-ratio: 3 / 2;
     overflow: hidden;
     background: var(--color-surface);
@@ -77,7 +93,7 @@ const names = projectTransitionNames(project.slug);
     object-fit: cover;
   }
   .project-card__body {
-    flex: 1 1 17.5rem;
+    grid-area: body;
     min-width: 0;
     display: flex;
     flex-direction: column;
@@ -108,43 +124,71 @@ const names = projectTransitionNames(project.slug);
     font-size: var(--text-md);
     color: var(--color-muted);
   }
-  .project-card__meta {
+  .project-card__tags {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-2);
-    margin: var(--space-2) 0 0;
-    padding: 0;
-    list-style: none;
+    gap: 0 var(--space-3);
+    margin: var(--space-1) 0 0;
     font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    color: var(--color-muted);
-    text-transform: uppercase;
-    letter-spacing: var(--tracking-label);
-  }
-  .tag {
-    padding: 0 var(--space-2);
-    border: var(--border);
-    border-radius: var(--radius);
-  }
-  .tag--active {
-    color: var(--color-accent);
-    border-color: var(--color-accent-rule);
-  }
-  .project-card__tags {
-    text-transform: none;
-    letter-spacing: 0;
+    font-size: var(--text-sm);
   }
   /* Etiket bağlantıları kartın tamamını kaplayan başlık bağlantısının üstünde durur. */
   .project-card__tags a {
+    display: inline-block;
+    padding: 0.125rem 0; /* en az 24 px dokunma yüksekliği */
     position: relative;
     z-index: 1;
-    color: inherit;
-    text-decoration-color: var(--color-rule);
-    text-underline-offset: 0.2em;
+    color: var(--color-muted);
+    text-decoration: none;
     transition: color var(--motion-duration) var(--motion-ease);
   }
   .project-card__tags a:hover {
     color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .project-card__meta {
+    grid-area: meta;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .project-card__date {
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+  }
+  /* Geniş ekranda tek satır: numara | kapak | başlık ve özet | durum sütunu */
+  @media (min-width: 40rem) {
+    .project-card {
+      grid-template-columns: auto 10rem minmax(0, 1fr);
+      grid-template-areas:
+        'no cover body'
+        'no cover meta';
+      grid-template-rows: auto 1fr;
+      column-gap: var(--space-5);
+    }
+    .project-card__meta {
+      align-self: end;
+    }
+  }
+  @media (min-width: 60rem) {
+    .project-card {
+      grid-template-columns: 2.5rem 11rem minmax(0, 1fr) 10rem;
+      grid-template-areas: 'no cover body meta';
+      grid-template-rows: auto;
+    }
+    .project-card__meta {
+      flex-direction: column;
+      align-items: flex-end;
+      align-self: stretch;
+      justify-content: flex-start;
+      padding-left: var(--space-5);
+      border-left: var(--border);
+    }
   }
 </style>

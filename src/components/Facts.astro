@@ -1,6 +1,6 @@
 ---
-// Bilgi föyü: etiket–değer satırları (proje ve parça sayfaları).
-// İçerik <div><dt/><dd/></div> satırları olarak verilir.
+// Bilgi föyü, pafta antet bloğu gibi: hücrelere bölünmüş etiket–değer ızgarası (proje ve parça sayfaları).
+// İçerik <div><dt/><dd/></div> satırları olarak verilir. Uzun değerli hücreye class="wide" verilebilir.
 interface Props {
   label: string;
 }
@@ -12,17 +12,26 @@ const { label } = Astro.props;
 </aside>
 
 <style>
+  /* Hücre kenarları: her hücre sağ ve alt çizgisini çizer, dış çerçeve üst ve soldan kapanır. */
   dl {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
     margin: 0;
-    border-top: var(--border);
+    border-top: var(--border-strong);
+    border-left: var(--border);
+    background: var(--color-bg);
   }
   dl > :global(div) {
     display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: var(--space-1) var(--space-4);
-    padding: var(--space-2) 0;
+    flex-direction: column;
+    gap: var(--space-1);
+    min-width: 0;
+    padding: var(--space-2) var(--space-3) var(--space-3);
+    border-right: var(--border);
     border-bottom: var(--border);
+  }
+  dl > :global(div.wide) {
+    grid-column: span 2;
   }
   dl :global(dt) {
     font-family: var(--font-mono);
@@ -30,11 +39,10 @@ const { label } = Astro.props;
     letter-spacing: var(--tracking-label);
     text-transform: uppercase;
     color: var(--color-muted);
-    line-height: inherit;
   }
   dl :global(dd) {
     margin: 0;
     font-size: var(--text-md);
-    text-align: right;
+    overflow-wrap: anywhere;
   }
 </style>

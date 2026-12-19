@@ -14,7 +14,7 @@ Ana plan `PLAN.md`'dedir. Bu dosya onun özeti ve çalışma kurallarıdır; çe
 | Alan adı | `hexionis.romlab.dev` |
 | Repo | `github.com/hexionis/hexionis`, herkese açık |
 | Dil | Türkçe kökte (`/`), İngilizce `/en/` altında |
-| Tasarım | Bu siteye özel (efe-clk/design-system kullanılmaz). Yön A "Teknik föy": IBM Plex Sans + Mono (Fontsource ile kendi sunucumuzdan), kobalt vurgu, 200 ms hareket. Tüm değerler `src/styles/tokens.css` |
+| Tasarım | Bu siteye özel (efe-clk/design-system kullanılmaz). Yön A "Teknik föy", pafta düzeni: IBM Plex Sans + Mono (Fontsource ile kendi sunucumuzdan), açık temada sıcak kâğıt zemin, kobalt vurgu, ince pafta çerçevesi ve cetvel, numaralı bölümler (`.sec`), antet bloğu (`Facts`), tek etiket biçimi (`.chip`), 200 ms hareket. Tüm değerler `src/styles/tokens.css` |
 | Ekstralar | Cloudflare Web Analytics, RSS (iki dil), Giscus yorumları |
 | Logo | `src/assets/brand/logo.svg` (rozet, kendi renkleriyle). Yalnızca site simgesi ve paylaşım görsellerinde kullanılır; arayüzde yer almaz, sitenin renklerini değiştirmez. Simgeler `node scripts/icons.mjs` ile üretilir |
 

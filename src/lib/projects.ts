@@ -45,5 +45,6 @@ export function toSummary(locale: Locale, p: LocalizedProject): ProjectSummary {
     status: data.status,
     tags: data.tags,
     cover: data.cover,
+    updated: data.updated,
   };
 }

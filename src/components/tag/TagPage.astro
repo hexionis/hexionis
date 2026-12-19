@@ -23,7 +23,7 @@ const t = useTranslations(locale);
     <p>{t('tag.intro')}</p>
   </header>
   <ul class="cards">
-    {projects.map((p) => <li><ProjectCard project={toSummary(locale, p)} level={2} /></li>)}
+    {projects.map((p, i) => <li><ProjectCard project={toSummary(locale, p)} level={2} index={i + 1} /></li>)}
   </ul>
 </Base>
 

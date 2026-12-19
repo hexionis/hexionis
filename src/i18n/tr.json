@@ -70,5 +70,14 @@
   "search.title": "Arama",
   "search.intro": "Projelerde, notlarda ve parçalarda ara.",
   "search.placeholder": "Ne arıyorsun?",
-  "search.devOnly": "Arama dizini build sırasında oluşur; geliştirme sunucusunda çalışmaz (npm run build && npm run preview)."
+  "search.devOnly": "Arama dizini build sırasında oluşur; geliştirme sunucusunda çalışmaz (npm run build && npm run preview).",
+  "footer.site": "Site",
+  "footer.rights": "Telif",
+  "home.stats": "Defter özeti",
+  "home.stats.projects": "Proje",
+  "home.stats.notes": "Not",
+  "home.stats.parts": "Parça",
+  "home.stats.updated": "Son güncelleme",
+  "project.onThisPage": "Bu sayfada",
+  "project.content": "Proje"
 }

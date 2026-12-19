@@ -17,6 +17,7 @@ export interface ProjectSummary {
   status: ProjectStatus;
   tags: string[];
   cover?: ImageMetadata;
+  updated: Date;
 }
 
 export interface NoteSummary {

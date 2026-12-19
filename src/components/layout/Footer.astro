@@ -4,35 +4,69 @@ import { toLocale, useTranslations } from '../../i18n';
 const t = useTranslations(toLocale(Astro.currentLocale));
 const year = new Date().getFullYear();
 ---
+<!-- Pafta antet bloğu gibi: hücrelere bölünmüş alt bilgi. -->
 <footer class="site-footer">
-  <div class="site-footer__inner">
-    <span>© {year} hexionis</span>
-    <a href="https://github.com/hexionis/hexionis">{t('footer.source')}</a>
-  </div>
+  <dl class="site-footer__inner">
+    <div>
+      <dt>{t('footer.site')}</dt>
+      <dd>hexionis.romlab.dev</dd>
+    </div>
+    <div>
+      <dt>{t('footer.source')}</dt>
+      <dd><a href="https://github.com/hexionis/hexionis">github.com/hexionis/hexionis</a></dd>
+    </div>
+    <div>
+      <dt>{t('footer.rights')}</dt>
+      <dd>© {year} hexionis</dd>
+    </div>
+  </dl>
 </footer>
 
 <style>
   .site-footer {
-    border-top: var(--border);
+    border-top: var(--border-strong);
     font-family: var(--font-mono);
     font-size: var(--text-sm);
     color: var(--color-muted);
   }
   .site-footer__inner {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: var(--space-3);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
     max-width: var(--content-max);
     margin: 0 auto;
-    padding: var(--space-5) var(--gutter);
+    padding: 0 var(--gutter);
+  }
+  .site-footer__inner > div {
+    padding: var(--space-3) var(--space-4) var(--space-4) 0;
+  }
+  .site-footer__inner > div + div {
+    padding-left: var(--space-4);
+    border-left: var(--border);
+  }
+  dt {
+    font-size: var(--text-xs);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+  }
+  dd {
+    margin: var(--space-1) 0 0;
+    color: var(--color-text);
   }
   a {
-    color: var(--color-muted);
+    color: inherit;
+    text-decoration-color: var(--color-rule-strong);
+    text-underline-offset: 0.2em;
     transition: color var(--motion-duration) var(--motion-ease);
   }
   a:hover {
-    color: var(--color-text);
+    color: var(--color-accent);
+  }
+  /* Tek sütuna düşünce hücreler alt alta: ayırıcı çizgi üstte. */
+  @media (max-width: 36rem) {
+    .site-footer__inner > div + div {
+      padding-left: 0;
+      border-left: 0;
+      border-top: var(--border);
+    }
   }
 </style>

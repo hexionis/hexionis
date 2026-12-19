@@ -70,5 +70,14 @@
   "search.title": "Search",
   "search.intro": "Search projects, notes and parts.",
   "search.placeholder": "What are you looking for?",
-  "search.devOnly": "The search index is built at build time; it does not work on the dev server (npm run build && npm run preview)."
+  "search.devOnly": "The search index is built at build time; it does not work on the dev server (npm run build && npm run preview).",
+  "footer.site": "Site",
+  "footer.rights": "Copyright",
+  "home.stats": "Notebook summary",
+  "home.stats.projects": "Projects",
+  "home.stats.notes": "Notes",
+  "home.stats.parts": "Parts",
+  "home.stats.updated": "Last update",
+  "project.onThisPage": "On this page",
+  "project.content": "Project"
 }

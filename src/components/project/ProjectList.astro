@@ -34,9 +34,9 @@ const statuses: ProjectStatus[] = ['idea', 'planned', 'in-progress', 'done', 'ab
       </form>
       <ul class="cards">
         {
-          projects.map((p) => (
+          projects.map((p, i) => (
             <li data-kind={p.kind} data-status={p.status}>
-              <ProjectCard project={p} level={2} />
+              <ProjectCard project={p} level={2} index={i + 1} />
             </li>
           ))
         }

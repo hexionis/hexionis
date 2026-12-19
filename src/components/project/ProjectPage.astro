@@ -60,6 +60,14 @@ const techLinks = tech.some((r) => r.links.length > 0);
 const materialLinks = materials.some((r) => r.links.length > 0);
 
 const isoDate = (d: Date) => d.toISOString().slice(0, 10);
+// Numaralı bölümler (pafta dili) ve yan sütundaki "Bu sayfada" listesi aynı sıradan gelir.
+const sections = [
+  { id: 'content-title', title: t('project.content') },
+  ...(tech.length > 0 ? [{ id: 'tech', title: t('project.tech') }] : []),
+  ...(materials.length > 0 ? [{ id: 'materials', title: t('project.materials') }] : []),
+  ...(notes.length > 0 ? [{ id: 'notes', title: t('project.notes') }] : []),
+].map((sec, i) => ({ ...sec, no: String(i + 1).padStart(2, '0') }));
+const noOf = (id: string) => sections.find((sec) => sec.id === id)?.no;
 const untranslated = locale === 'en' && project.lang === 'tr';
 ---
 <Base title={`${project.title} · Hexionis`} width="wide" searchable>
@@ -71,72 +79,78 @@ const untranslated = locale === 'en' && project.lang === 'tr';
 
   {untranslated && <Untranslated />}
 
-  <div class="project">
-    <div class="project-facts">
-      <Facts label={t('project.facts')}>
-        <div>
-          <dt data-pagefind-ignore>{t('project.status')}</dt>
-          <dd><span class:list={['tag', { 'tag--active': data.status === 'in-progress' }]}>{t(`status.${data.status}`)}</span></dd>
-        </div>
-        <div>
-          <dt data-pagefind-ignore>{t('project.kind')}</dt>
-          <dd>{t(`kind.${data.kind}`)}</dd>
-        </div>
-        <div>
-          <dt data-pagefind-ignore>{t('project.started')}</dt>
-          <dd><time datetime={isoDate(data.started)}>{isoDate(data.started)}</time></dd>
-        </div>
-        <div>
-          <dt data-pagefind-ignore>{t('project.updated')}</dt>
-          <dd><time datetime={isoDate(data.updated)}>{isoDate(data.updated)}</time></dd>
-        </div>
-        {
-          data.repo && (
-            <div>
-              <dt data-pagefind-ignore>{t('project.repo')}</dt>
-              <dd><a class="repo" href={data.repo}>{data.repo.replace(/^https?:\/\//, '')}</a></dd>
-            </div>
-          )
-        }
-        {
-          data.tags.length > 0 && (
-            <div>
-              <dt data-pagefind-ignore>{t('project.tags')}</dt>
-              <dd>
-                {data.tags.map((tag, i) => (
-                  <>
-                    {i > 0 && <span aria-hidden="true"> · </span>}
-                    <a href={tagUrl(locale, tag)}>{tag}</a>
-                  </>
-                ))}
-              </dd>
-            </div>
-          )
-        }
-      </Facts>
+  <Facts label={t('project.facts')}>
+    <div>
+      <dt data-pagefind-ignore>{t('project.status')}</dt>
+      <dd><span class:list={['chip', { 'chip--active': data.status === 'in-progress' }]}>{t(`status.${data.status}`)}</span></dd>
     </div>
+    <div>
+      <dt data-pagefind-ignore>{t('project.kind')}</dt>
+      <dd>{t(`kind.${data.kind}`)}</dd>
+    </div>
+    <div>
+      <dt data-pagefind-ignore>{t('project.started')}</dt>
+      <dd><time datetime={isoDate(data.started)}>{isoDate(data.started)}</time></dd>
+    </div>
+    <div>
+      <dt data-pagefind-ignore>{t('project.updated')}</dt>
+      <dd><time datetime={isoDate(data.updated)}>{isoDate(data.updated)}</time></dd>
+    </div>
+    {
+      data.repo && (
+        <div class="wide">
+          <dt data-pagefind-ignore>{t('project.repo')}</dt>
+          <dd><a class="repo" href={data.repo}>{data.repo.replace(/^https?:\/\//, '')}</a></dd>
+        </div>
+      )
+    }
+  </Facts>
 
-    <div class="project-main">
+  {
+    data.cover && (
+      <div class="cover" transition:name={names.cover}>
+        <Image
+          src={data.cover}
+          alt=""
+          widths={[640, 960, 1280, 1920]}
+          sizes="(min-width: 76rem) 70rem, calc(100vw - 2.5rem)"
+          loading="eager"
+        />
+      </div>
+    )
+  }
+
+  <div class="project">
+    <nav class="toc" aria-labelledby="toc-title" data-pagefind-ignore>
+      <p id="toc-title" class="toc__title">{t('project.onThisPage')}</p>
+      <ol>
+        {sections.map((sec) => <li><a href={`#${sec.id}`}><span>{sec.no}</span>{sec.title}</a></li>)}
+      </ol>
       {
-        data.cover && (
-          <div class="cover" transition:name={names.cover}>
-            <Image
-              src={data.cover}
-              alt=""
-              widths={[640, 960, 1280]}
-              sizes="(min-width: 48rem) 42rem, calc(100vw - 2.5rem)"
-              loading="eager"
-            />
-          </div>
+        data.tags.length > 0 && (
+          <p class="toc__tags">
+            {data.tags.map((tag) => <a href={tagUrl(locale, tag)}>#{tag}</a>)}
+          </p>
         )
       }
+    </nav>
 
-      <Prose lang={project.lang}><Content /></Prose>
+    <div class="project-main">
+      <section aria-labelledby="content-title">
+        <div class="sec" data-pagefind-ignore>
+          <span class="sec__no">{sections[0]!.no}</span>
+          <h2 id="content-title" class="sec__title">{t('project.content')}</h2>
+        </div>
+        <Prose lang={project.lang}><Content /></Prose>
+      </section>
 
       {
         tech.length > 0 && (
-          <section class="block" aria-labelledby="tech-title">
-            <h2 id="tech-title" class="block__title">{t('project.tech')}</h2>
+          <section class="block" id="tech" aria-labelledby="tech-title">
+            <div class="sec" data-pagefind-ignore>
+              <span class="sec__no">{noOf('tech')}</span>
+              <h2 id="tech-title" class="sec__title">{t('project.tech')}</h2>
+            </div>
             <table>
               <thead data-pagefind-ignore>
                 <tr>
@@ -159,8 +173,11 @@ const untranslated = locale === 'en' && project.lang === 'tr';
 
       {
         materials.length > 0 && (
-          <section class="block" aria-labelledby="materials-title">
-            <h2 id="materials-title" class="block__title">{t('project.materials')}</h2>
+          <section class="block" id="materials" aria-labelledby="materials-title">
+            <div class="sec" data-pagefind-ignore>
+              <span class="sec__no">{noOf('materials')}</span>
+              <h2 id="materials-title" class="sec__title">{t('project.materials')}</h2>
+            </div>
             <table>
               <thead data-pagefind-ignore>
                 <tr>
@@ -187,8 +204,11 @@ const untranslated = locale === 'en' && project.lang === 'tr';
 
       {
         notes.length > 0 && (
-          <section class="block" aria-labelledby="notes-title">
-            <h2 id="notes-title" class="block__title">{t('project.notes')}</h2>
+          <section class="block" id="notes" aria-labelledby="notes-title">
+            <div class="sec" data-pagefind-ignore>
+              <span class="sec__no">{noOf('notes')}</span>
+              <h2 id="notes-title" class="sec__title">{t('project.notes')}</h2>
+            </div>
             <NoteList notes={notes} />
           </section>
         )
@@ -199,7 +219,7 @@ const untranslated = locale === 'en' && project.lang === 'tr';
 
 <style>
   .project-head {
-    margin-bottom: var(--space-7);
+    margin-bottom: var(--space-6);
   }
   .project-head__title {
     margin: 0;
@@ -217,59 +237,25 @@ const untranslated = locale === 'en' && project.lang === 'tr';
     color: var(--color-muted);
   }
 
-  .project {
-    display: grid;
-    gap: var(--space-7);
-  }
-  @media (min-width: 60rem) {
-    .project {
-      grid-template-columns: minmax(0, var(--measure)) minmax(12rem, 16rem);
-      grid-template-areas: 'main facts';
-      justify-content: space-between;
-      align-items: start;
-      column-gap: var(--space-8);
-    }
-    .project-facts {
-      grid-area: facts;
-    }
-    .project-main {
-      grid-area: main;
-    }
-  }
-
   dd time,
   .repo {
     font-family: var(--font-mono);
     font-size: var(--text-sm);
   }
-  .repo {
-    overflow-wrap: anywhere;
-  }
-  .tag {
-    padding: 0 var(--space-2);
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    letter-spacing: var(--tracking-label);
-    text-transform: uppercase;
-    color: var(--color-muted);
-    border: var(--border);
-    border-radius: var(--radius);
-  }
-  .tag--active {
-    color: var(--color-accent);
-    border-color: var(--color-accent-rule);
-  }
 
-  .project-main {
-    min-width: 0;
-  }
+  /* Kapak: antet bloğunun altında, içerik genişliğinde; geniş ekranda yatay kesit. */
   .cover {
-    margin-bottom: var(--space-7);
+    margin-top: var(--space-6);
     aspect-ratio: 3 / 2;
     overflow: hidden;
     background: var(--color-surface);
     border: var(--border);
     border-radius: var(--radius);
+  }
+  @media (min-width: 60rem) {
+    .cover {
+      aspect-ratio: 21 / 9;
+    }
   }
   .cover :global(img) {
     display: block;
@@ -278,17 +264,92 @@ const untranslated = locale === 'en' && project.lang === 'tr';
     object-fit: cover;
   }
 
-  .block {
+  .project {
+    display: grid;
+    gap: var(--space-7);
     margin-top: var(--space-8);
   }
-  .block__title {
-    margin: 0 0 var(--space-3);
+  /* Geniş ekranda solda "Bu sayfada" (kayarken yerinde kalır), sağda okuma sütunu. */
+  @media (min-width: 60rem) {
+    .project {
+      grid-template-columns: 12rem minmax(0, 1fr);
+      column-gap: var(--space-8);
+      align-items: start;
+    }
+    .toc {
+      position: sticky;
+      top: var(--space-6);
+    }
+  }
+  /* Dar ekranda içindekiler gereksiz: etiketler içeriğin altına iner. */
+  @media (max-width: 59.99rem) {
+    .toc__title,
+    .toc ol {
+      display: none;
+    }
+    .toc {
+      order: 1;
+    }
+  }
+  .toc__title {
+    margin: 0 0 var(--space-2);
     font-family: var(--font-mono);
-    font-size: var(--text-sm);
-    font-weight: var(--weight-medium);
+    font-size: var(--text-xs);
     letter-spacing: var(--tracking-label);
     text-transform: uppercase;
     color: var(--color-muted);
+  }
+  .toc ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: var(--border);
+  }
+  .toc li a {
+    display: flex;
+    gap: var(--space-3);
+    padding: var(--space-2) 0;
+    font-size: var(--text-md);
+    color: var(--color-text);
+    text-decoration: none;
+    border-bottom: var(--border);
+    transition: color var(--motion-duration) var(--motion-ease);
+  }
+  .toc li a:hover {
+    color: var(--color-accent);
+  }
+  .toc li span {
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+  }
+  .toc__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-3);
+    margin: var(--space-4) 0 0;
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+  }
+  .toc__tags a {
+    display: inline-block;
+    padding: 0.125rem 0; /* en az 24 px dokunma yüksekliği */
+    color: var(--color-muted);
+    text-decoration: none;
+    transition: color var(--motion-duration) var(--motion-ease);
+  }
+  .toc__tags a:hover {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  /* Metin okuma genişliğinde (Prose); tablolar sütunun tamamını kullanır. */
+  .project-main {
+    min-width: 0;
+  }
+  .block {
+    margin-top: var(--space-8);
   }
   .num {
     text-align: right;
@@ -297,10 +358,22 @@ const untranslated = locale === 'en' && project.lang === 'tr';
   .links {
     padding-right: 0;
   }
+  .links a {
+    white-space: nowrap;
+  }
   .links a + a {
     margin-left: var(--space-3);
   }
   td {
     overflow-wrap: break-word;
+  }
+  /* Dar ekranda bağlantılar alt alta: tablo sıkışmaz. */
+  @media (max-width: 36rem) {
+    .links a {
+      display: block;
+    }
+    .links a + a {
+      margin-left: 0;
+    }
   }
 </style>

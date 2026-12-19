@@ -2,6 +2,7 @@
 import { getRelativeLocaleUrl } from 'astro:i18n';
 import { toLocale, useTranslations } from '../../i18n';
 import { getNotes, toNoteSummary } from '../../lib/notes';
+import { getParts } from '../../lib/parts';
 import { getProjects, toSummary } from '../../lib/projects';
 import ProjectCard from '../project/ProjectCard.astro';
 import NoteList from '../project/NoteList.astro';
@@ -14,22 +15,59 @@ const projects = await getProjects(locale);
 const featured = projects.slice(0, 3).map((p) => toSummary(locale, p));
 // Tüm projelerin son notları birlikte akar (PLAN 5.2).
 const projectById = new Map(projects.map((p) => [p.entry.id, p]));
-const latestNotes = (await getNotes(locale)).slice(0, 5).map((n) => toNoteSummary(locale, n, projectById.get(n.projectId)));
+const allNotes = await getNotes(locale);
+const latestNotes = allNotes.slice(0, 5).map((n) => toNoteSummary(locale, n, projectById.get(n.projectId)));
+const parts = await getParts(locale);
+
+// Defter özeti (pafta antet bloğu): sayılar ve son güncelleme tarihi
+const lastUpdate = projects[0]?.entry.data.updated;
+const stats = [
+  { label: t('home.stats.projects'), value: String(projects.length).padStart(2, '0'), href: getRelativeLocaleUrl(locale, 'projects/') },
+  { label: t('home.stats.notes'), value: String(allNotes.length).padStart(2, '0') },
+  { label: t('home.stats.parts'), value: String(parts.length).padStart(2, '0'), href: getRelativeLocaleUrl(locale, 'parts/') },
+];
+let section = 0;
+const no = () => String(++section).padStart(2, '0');
 ---
 <section class="intro" aria-labelledby="home-title">
-  <p class="label">{t('home.eyebrow')}</p>
-  <h1 id="home-title" class="intro__title">{t('home.title')}</h1>
-  <p class="intro__text">{t('home.intro')}</p>
+  <div class="intro__text">
+    <p class="eyebrow">{t('home.eyebrow')}</p>
+    <h1 id="home-title" class="intro__title">{t('home.title')}</h1>
+    <p class="intro__lead">{t('home.intro')}</p>
+  </div>
+  <aside class="stats" aria-label={t('home.stats')}>
+    <dl>
+      {
+        stats.map((s) => (
+          <div>
+            <dt>{s.label}</dt>
+            <dd>{s.href ? <a href={s.href}>{s.value}</a> : s.value}</dd>
+          </div>
+        ))
+      }
+      {
+        lastUpdate && (
+          <div class="stats__wide">
+            <dt>{t('home.stats.updated')}</dt>
+            <dd class="stats__date">
+              <time datetime={lastUpdate.toISOString().slice(0, 10)}>{lastUpdate.toISOString().slice(0, 10)}</time>
+            </dd>
+          </div>
+        )
+      }
+    </dl>
+  </aside>
 </section>
 
 {
   featured.length > 0 && (
     <section class="home-section" aria-labelledby="home-featured">
-      <div class="section-head">
-        <h2 id="home-featured" class="label">{t('home.featured')}</h2>
+      <div class="sec">
+        <span class="sec__no">{no()}</span>
+        <h2 id="home-featured" class="sec__title">{t('home.featured')}</h2>
         <a href={getRelativeLocaleUrl(locale, 'projects/')}>{t('projects.all')} →</a>
       </div>
-      {featured.map((project) => <ProjectCard project={project} />)}
+      {featured.map((project, i) => <ProjectCard project={project} index={i + 1} />)}
     </section>
   )
 }
@@ -37,14 +75,35 @@ const latestNotes = (await getNotes(locale)).slice(0, 5).map((n) => toNoteSummar
 {
   latestNotes.length > 0 && (
     <section class="home-section" aria-labelledby="home-notes">
-      <h2 id="home-notes" class="label">{t('home.latestNotes')}</h2>
+      <div class="sec">
+        <span class="sec__no">{no()}</span>
+        <h2 id="home-notes" class="sec__title">{t('home.latestNotes')}</h2>
+      </div>
       <NoteList notes={latestNotes} />
     </section>
   )
 }
 
 <style>
-  .label {
+  .intro {
+    display: grid;
+    gap: var(--space-7);
+    padding-bottom: var(--space-7);
+    border-bottom: var(--border-strong);
+  }
+  @media (min-width: 60rem) {
+    .intro {
+      grid-template-columns: minmax(0, 1fr) 18rem;
+      align-items: end;
+      column-gap: var(--space-8);
+    }
+  }
+  .intro__text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+  .eyebrow {
     margin: 0;
     font-family: var(--font-mono);
     font-size: var(--text-sm);
@@ -52,11 +111,6 @@ const latestNotes = (await getNotes(locale)).slice(0, 5).map((n) => toNoteSummar
     letter-spacing: var(--tracking-label);
     text-transform: uppercase;
     color: var(--color-muted);
-  }
-  .intro {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-4);
   }
   .intro__title {
     margin: 0;
@@ -66,25 +120,61 @@ const latestNotes = (await getNotes(locale)).slice(0, 5).map((n) => toNoteSummar
     font-weight: var(--weight-semibold);
     letter-spacing: var(--tracking-tight);
   }
-  .intro__text {
+  .intro__lead {
     margin: 0;
     max-width: var(--measure);
   }
-  .home-section {
-    margin-top: var(--space-8);
+
+  /* Antet bloğu: hücrelere bölünmüş özet tablo. */
+  .stats dl {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 0;
+    border: var(--border-strong);
+    border-radius: var(--radius);
   }
-  .home-section > .label,
-  .section-head {
-    padding-bottom: var(--space-3);
+  .stats dl > div {
+    padding: var(--space-3) var(--space-3) var(--space-2);
   }
-  .section-head {
+  .stats dl > div + div {
+    border-left: var(--border);
+  }
+  .stats .stats__wide {
+    grid-column: 1 / -1;
     display: flex;
-    flex-wrap: wrap;
     justify-content: space-between;
     align-items: baseline;
-    gap: var(--space-4);
+    border-left: 0;
+    border-top: var(--border);
   }
-  .section-head a {
-    font-size: var(--text-md);
+  .stats dt {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+  .stats dd {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: var(--text-xl);
+    font-weight: var(--weight-medium);
+    line-height: var(--leading-snug);
+    font-variant-numeric: tabular-nums;
+  }
+  .stats dd a {
+    color: var(--color-text);
+    text-decoration: none;
+    transition: color var(--motion-duration) var(--motion-ease);
+  }
+  .stats dd a:hover {
+    color: var(--color-accent);
+  }
+  .stats .stats__date {
+    font-size: var(--text-sm);
+  }
+
+  .home-section {
+    margin-top: var(--space-8);
   }
 </style>

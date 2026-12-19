@@ -41,25 +41,42 @@ const path = Astro.url.pathname;
 
 <style>
   .site-header {
-    border-bottom: var(--border);
+    position: relative;
     background: var(--color-bg);
+    border-bottom: var(--border-strong);
+  }
+  /* Cetvel: menünün altında boydan boya ince ölçek çizgileri (8 px, her 64 px'te uzun). Sabit, süs hareketi yok. */
+  .site-header::after {
+    content: '';
+    position: absolute;
+    inset: 100% 0 auto;
+    height: 0.4rem;
+    background:
+      repeating-linear-gradient(to right, var(--color-rule-strong) 0 1px, transparent 1px 4rem) 0 0 / 100% 100%,
+      repeating-linear-gradient(to right, var(--color-rule) 0 1px, transparent 1px 0.5rem) 0 0 / 100% 50% no-repeat;
+    pointer-events: none;
   }
   .site-header__inner {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-3) var(--space-5);
+    align-items: stretch;
+    gap: 0 var(--space-5);
     max-width: var(--content-max);
     margin: 0 auto;
-    padding: var(--space-2) var(--gutter);
+    padding: 0 var(--gutter);
   }
   .wordmark {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 3.5rem;
+    padding-right: var(--space-5);
     font-family: var(--font-mono);
     font-size: var(--text-md);
     font-weight: var(--weight-medium);
     color: var(--color-text);
     text-decoration: none;
+    border-right: var(--border);
   }
   .site-nav {
     display: flex;
@@ -73,25 +90,35 @@ const path = Astro.url.pathname;
     min-height: var(--tap-min);
     color: var(--color-muted);
     text-decoration: none;
-    transition: color var(--motion-duration) var(--motion-ease);
+    box-shadow: inset 0 -2px 0 transparent;
+    transition:
+      color var(--motion-duration) var(--motion-ease),
+      box-shadow var(--motion-duration) var(--motion-ease);
   }
-  .site-nav a:hover,
+  .site-nav a:hover {
+    color: var(--color-text);
+  }
+  /* Bulunulan bölüm: altta menü çizgisine oturan kalın çizgi. */
   .site-nav a[aria-current='page'] {
     color: var(--color-text);
+    box-shadow: inset 0 -2px 0 var(--color-text);
   }
   .site-header__tools {
     display: flex;
     align-items: center;
     gap: var(--space-2);
+    padding-left: var(--space-5);
+    border-left: var(--border);
   }
   /* Dar ekranda tek satıra sığmaz: üstte logo ve araçlar, altta menü. */
   @media (max-width: 28rem) {
-    .site-header__inner {
-      row-gap: 0;
+    .wordmark {
+      margin-right: auto;
     }
     .site-nav {
       order: 1;
       flex-basis: 100%;
+      border-top: var(--border);
     }
   }
 </style>
