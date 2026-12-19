@@ -1,0 +1,9 @@
+---
+import PartPage from '../../../../components/part/PartPage.astro';
+import { getParts } from '../../../../lib/parts';
+
+export async function getStaticPaths() {
+  return (await getParts('en')).map((part) => ({ params: { id: part.entry.id }, props: { part } }));
+}
+---
+<PartPage part={Astro.props.part} />

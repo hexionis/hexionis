@@ -1,0 +1,61 @@
+---
+// Parça listesi: ad, tür ve kullanıldığı projeler.
+import { toLocale, useTranslations } from '../../i18n';
+import { partUrl, type PartWithUsage } from '../../lib/parts';
+import { projectUrl } from '../../lib/projects';
+
+interface Props {
+  parts: PartWithUsage[];
+}
+
+const { parts } = Astro.props;
+const locale = toLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+---
+{
+  parts.length === 0 ? (
+    <p class="empty">{t('parts.empty')}</p>
+  ) : (
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">{t('table.name')}</th>
+          <th scope="col">{t('table.type')}</th>
+          <th scope="col">{t('table.projects')}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {parts.map(({ entry, projects }) => (
+          <tr>
+            <td><a href={partUrl(locale, entry.id)}>{entry.data.name}</a></td>
+            <td class="type">{entry.data.type}</td>
+            <td class="projects">
+              {projects.map((p, i) => (
+                <>
+                  {i > 0 && <span aria-hidden="true"> · </span>}
+                  <a href={projectUrl(locale, p.entry.id)} lang={p.lang}>{p.title}</a>
+                </>
+              ))}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  )
+}
+
+<style>
+  .empty {
+    margin: 0;
+    color: var(--color-muted);
+  }
+  .type {
+    color: var(--color-muted);
+  }
+  .projects span {
+    color: var(--color-muted);
+  }
+  td {
+    overflow-wrap: break-word;
+  }
+</style>

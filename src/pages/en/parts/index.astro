@@ -1,0 +1,17 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PartList from '../../../components/part/PartList.astro';
+import { toLocale, useTranslations } from '../../../i18n';
+import { getParts } from '../../../lib/parts';
+
+const locale = toLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+const parts = await getParts(locale);
+---
+<Base title={`${t('parts.title')} · Hexionis`} width="wide">
+  <header class="page-head">
+    <h1>{t('parts.title')}</h1>
+    <p>{t('parts.intro')}</p>
+  </header>
+  <PartList parts={parts} />
+</Base>

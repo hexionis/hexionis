@@ -19,9 +19,9 @@ const locale = toLocale(Astro.currentLocale);
 const { Content } = await render(note.translation ?? note.entry);
 const date = note.entry.data.date.toISOString().slice(0, 10);
 ---
-<Base title={`${note.title} · ${project.title} · Hexionis`}>
+<Base title={`${note.title} · ${project.title} · Hexionis`} width="wide">
   <header class="note-head">
-    <a class="back" href={projectUrl(locale, project.entry.id)} lang={project.lang}>← {project.title}</a>
+    <a class="back-link" href={projectUrl(locale, project.entry.id)} lang={project.lang}>← {project.title}</a>
     <h1 class="note-head__title" lang={note.lang}>{note.title}</h1>
     <time class="note-head__date" datetime={date}>{date}</time>
   </header>
@@ -35,13 +35,9 @@ const date = note.entry.data.date.toISOString().slice(0, 10);
   .note-head {
     margin-bottom: var(--space-7);
   }
-  .back {
-    display: inline-block;
-    margin-bottom: var(--space-5);
-    font-size: var(--text-md);
-  }
   .note-head__title {
     margin: 0;
+    max-width: var(--measure);
     font-size: var(--text-xl);
     line-height: var(--leading-snug);
     font-weight: var(--weight-semibold);

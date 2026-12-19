@@ -4,11 +4,13 @@ import { Image } from 'astro:assets';
 import { getEntry, render } from 'astro:content';
 import { getRelativeLocaleUrl } from 'astro:i18n';
 import Base from '../../layouts/Base.astro';
+import Facts from '../Facts.astro';
 import Prose from '../Prose.astro';
 import Untranslated from '../Untranslated.astro';
 import NoteList from './NoteList.astro';
 import { toLocale, useTranslations } from '../../i18n';
 import { getNotes, toNoteSummary } from '../../lib/notes';
+import { partUrl } from '../../lib/parts';
 import type { LocalizedProject } from '../../lib/projects';
 import { projectTransitionNames } from '../../lib/transitions';
 
@@ -31,6 +33,8 @@ interface Link {
 }
 interface Row {
   name: string;
+  // Parça kaydı varsa parça sayfası
+  href?: string;
   links: Link[];
   qty?: number;
   price?: string;
@@ -43,7 +47,7 @@ async function toRow(item: (typeof data.tech)[number] | (typeof data.materials)[
     const links: Link[] = [];
     if (part.data.link) links.push({ href: part.data.link, label: t('link.site') });
     if (part.data.datasheet) links.push({ href: part.data.datasheet, label: t('link.datasheet') });
-    return { name: part.data.name, links, ...extra };
+    return { name: part.data.name, href: partUrl(locale, part.id), links, ...extra };
   }
   return { name: item.name, links: item.link ? [{ href: item.link, label: t('link.site') }] : [], ...extra };
 }
@@ -55,13 +59,11 @@ const techLinks = tech.some((r) => r.links.length > 0);
 const materialLinks = materials.some((r) => r.links.length > 0);
 
 const isoDate = (d: Date) => d.toISOString().slice(0, 10);
-// Proje verisi (adlar, fiyatlar) Türkçe yazılır; EN sayfasında dili işaretlenir.
-const dataLang = locale === 'en' ? 'tr' : undefined;
 const untranslated = locale === 'en' && project.lang === 'tr';
 ---
 <Base title={`${project.title} · Hexionis`} width="wide">
   <header class="project-head">
-    <a class="back" href={getRelativeLocaleUrl(locale, 'projects/')}>← {t('projects.all')}</a>
+    <a class="back-link" href={getRelativeLocaleUrl(locale, 'projects/')}>← {t('projects.all')}</a>
     <h1 class="project-head__title" lang={project.lang} transition:name={names.title}>{project.title}</h1>
     <p class="project-head__summary" lang={project.lang}>{project.summary}</p>
   </header>
@@ -69,9 +71,8 @@ const untranslated = locale === 'en' && project.lang === 'tr';
   {untranslated && <Untranslated />}
 
   <div class="project">
-    <aside class="facts" aria-labelledby="facts-title">
-      <h2 id="facts-title" class="sr-only">{t('project.facts')}</h2>
-      <dl>
+    <div class="project-facts">
+      <Facts label={t('project.facts')}>
         <div>
           <dt>{t('project.status')}</dt>
           <dd><span class:list={['tag', { 'tag--active': data.status === 'in-progress' }]}>{t(`status.${data.status}`)}</span></dd>
@@ -104,8 +105,8 @@ const untranslated = locale === 'en' && project.lang === 'tr';
             </div>
           )
         }
-      </dl>
-    </aside>
+      </Facts>
+    </div>
 
     <div class="project-main">
       {
@@ -138,7 +139,7 @@ const untranslated = locale === 'en' && project.lang === 'tr';
               <tbody>
                 {tech.map((row) => (
                   <tr>
-                    <td lang={dataLang}>{row.name}</td>
+                    <td>{row.href ? <a href={row.href}>{row.name}</a> : row.name}</td>
                     {techLinks && <td class="links">{row.links.map((l) => <a href={l.href}>{l.label}<span aria-hidden="true"> ↗</span></a>)}</td>}
                   </tr>
                 ))}
@@ -164,7 +165,7 @@ const untranslated = locale === 'en' && project.lang === 'tr';
               <tbody>
                 {materials.map((row) => (
                   <tr>
-                    <td lang={dataLang}>{row.name}</td>
+                    <td>{row.href ? <a href={row.href}>{row.name}</a> : row.name}</td>
                     <td class="num">{row.qty}</td>
                     {hasPrice && <td class="num">{row.price ?? '—'}</td>}
                     {materialLinks && <td class="links">{row.links.map((l) => <a href={l.href}>{l.label}<span aria-hidden="true"> ↗</span></a>)}</td>}
@@ -191,11 +192,6 @@ const untranslated = locale === 'en' && project.lang === 'tr';
 <style>
   .project-head {
     margin-bottom: var(--space-7);
-  }
-  .back {
-    display: inline-block;
-    margin-bottom: var(--space-5);
-    font-size: var(--text-md);
   }
   .project-head__title {
     margin: 0;
@@ -225,7 +221,7 @@ const untranslated = locale === 'en' && project.lang === 'tr';
       align-items: start;
       column-gap: var(--space-8);
     }
-    .facts {
+    .project-facts {
       grid-area: facts;
     }
     .project-main {
@@ -233,32 +229,7 @@ const untranslated = locale === 'en' && project.lang === 'tr';
     }
   }
 
-  .facts dl {
-    margin: 0;
-    border-top: var(--border);
-  }
-  .facts dl > div {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: var(--space-1) var(--space-4);
-    padding: var(--space-2) 0;
-    border-bottom: var(--border);
-  }
-  .facts dt {
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    letter-spacing: var(--tracking-label);
-    text-transform: uppercase;
-    color: var(--color-muted);
-    line-height: inherit;
-  }
-  .facts dd {
-    margin: 0;
-    font-size: var(--text-md);
-    text-align: right;
-  }
-  .facts time,
+  dd time,
   .repo {
     font-family: var(--font-mono);
     font-size: var(--text-sm);
@@ -322,6 +293,6 @@ const untranslated = locale === 'en' && project.lang === 'tr';
     margin-left: var(--space-3);
   }
   td {
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
   }
 </style>

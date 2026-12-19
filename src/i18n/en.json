@@ -47,5 +47,16 @@
   "table.links": "Links",
   "link.site": "Website",
   "link.datasheet": "Datasheet",
-  "notice.untranslated": "This page hasn’t been translated yet. The Turkish original is shown below."
+  "notice.untranslated": "This page hasn’t been translated yet. The Turkish original is shown below.",
+  "nav.parts": "Parts",
+  "parts.title": "Parts",
+  "parts.intro": "Parts and tools used across projects. Each part links to the projects that use it.",
+  "parts.empty": "No parts yet.",
+  "parts.all": "All parts",
+  "part.type": "Type",
+  "part.usedIn": "Used in",
+  "part.unused": "Not used in any project yet.",
+  "table.type": "Type",
+  "table.projects": "Projects",
+  "part.facts": "Part details"
 }

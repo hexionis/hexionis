@@ -99,6 +99,7 @@ hexionis/
 - Bilinmeyen alan, geçersiz değer, var olmayan parça referansı ya da dosya adıyla uyuşmayan parça `id`'si build'i durdurur.
 - `ornek-` ile başlayan proje klasörleri ve parça dosyaları örnek içeriktir: yerelde ve branch önizlemelerinde görünür, `main` build'inde (canlı) dışarıda kalır.
 - Adresler iki dilde İngilizce: `/projects/<ad>/`, `/projects/<ad>/notes/<not>/`, `/parts/<id>/`, `/tags/<etiket>/` (EN'de `/en/` önekiyle).
+- Parça adları ve türleri (`parts/*.yaml`, malzeme ve teknoloji listelerindeki serbest adlar) İngilizce yazılır, iki dilde aynı gösterilir.
 
 ## Kurallar (PLAN bölüm 7)
 

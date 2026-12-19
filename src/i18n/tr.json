@@ -47,5 +47,16 @@
   "table.links": "Bağlantılar",
   "link.site": "Site",
   "link.datasheet": "Datasheet",
-  "notice.untranslated": "Bu sayfa henüz çevrilmedi. Türkçe aslı gösteriliyor."
+  "notice.untranslated": "Bu sayfa henüz çevrilmedi. Türkçe aslı gösteriliyor.",
+  "nav.parts": "Parçalar",
+  "parts.title": "Parçalar",
+  "parts.intro": "Projelerde kullanılan parçalar ve araçlar. Her parça, kullanıldığı projelere bağlanır.",
+  "parts.empty": "Henüz parça yok.",
+  "parts.all": "Tüm parçalar",
+  "part.type": "Tür",
+  "part.usedIn": "Kullanıldığı projeler",
+  "part.unused": "Bu parça henüz bir projede kullanılmadı.",
+  "table.type": "Tür",
+  "table.projects": "Projeler",
+  "part.facts": "Parça bilgileri"
 }

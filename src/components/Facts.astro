@@ -1,0 +1,40 @@
+---
+// Bilgi föyü: etiket–değer satırları (proje ve parça sayfaları).
+// İçerik <div><dt/><dd/></div> satırları olarak verilir.
+interface Props {
+  label: string;
+}
+const { label } = Astro.props;
+---
+<aside class="facts" aria-labelledby="facts-title">
+  <h2 id="facts-title" class="sr-only">{label}</h2>
+  <dl><slot /></dl>
+</aside>
+
+<style>
+  dl {
+    margin: 0;
+    border-top: var(--border);
+  }
+  dl > :global(div) {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-1) var(--space-4);
+    padding: var(--space-2) 0;
+    border-bottom: var(--border);
+  }
+  dl :global(dt) {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--color-muted);
+    line-height: inherit;
+  }
+  dl :global(dd) {
+    margin: 0;
+    font-size: var(--text-md);
+    text-align: right;
+  }
+</style>

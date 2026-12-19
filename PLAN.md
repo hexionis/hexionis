@@ -227,3 +227,4 @@ datasheet: https://...
 - [x] Sayfa adresleri (Faz 3) → İki dilde İngilizce bölüm adları: `/projects/<ad>/`, `/en/projects/<ad>/`, `/parts/<id>/`, `/tags/<etiket>/`.
 - [x] Notların kendi sayfası (Faz 3) → Evet: `/projects/<ad>/notes/<not>/`. Proje sayfasındaki zaman çizelgesi bu sayfalara bağlanır.
 - [x] Faz 3'ün örnek (sahte) projeleri (Faz 3) → Canlıda görünmez: `ornek-` ile başlayan içerik yalnızca yerelde ve branch önizlemelerinde build'e girer.
+- [x] Parça adları ve türleri hangi dilde? (Faz 3) → İngilizce yazılır (ör. `type: battery`, `name: 18650 Li-ion cell`) ve iki dilde aynı gösterilir. `type` serbest metindir, çevrilmez.

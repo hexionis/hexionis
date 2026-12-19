@@ -10,8 +10,11 @@ interface Props {
 
 const locale = toLocale(Astro.currentLocale);
 const t = useTranslations(locale);
-// Menü bağlantıları; Notlar ve Parçalar sayfaları gelince eklenir.
-const links = [{ href: getRelativeLocaleUrl(locale, 'projects/'), label: t('nav.projects') }];
+// Menü bağlantıları
+const links = [
+  { href: getRelativeLocaleUrl(locale, 'projects/'), label: t('nav.projects') },
+  { href: getRelativeLocaleUrl(locale, 'parts/'), label: t('nav.parts') },
+];
 const path = Astro.url.pathname;
 ---
 <!-- Sayfa geçişlerinde yerinde kalır (PLAN 2.3.3). Dil değişince yeni dildeki menü gelir. -->
@@ -79,5 +82,15 @@ const path = Astro.url.pathname;
     display: flex;
     align-items: center;
     gap: var(--space-2);
+  }
+  /* Dar ekranda tek satıra sığmaz: üstte logo ve araçlar, altta menü. */
+  @media (max-width: 28rem) {
+    .site-header__inner {
+      row-gap: 0;
+    }
+    .site-nav {
+      order: 1;
+      flex-basis: 100%;
+    }
   }
 </style>

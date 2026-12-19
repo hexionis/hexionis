@@ -1,0 +1,92 @@
+---
+// Parça sayfası: kayıt bilgileri ve parçayı kullanan projeler (PLAN 5.3).
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import Base from '../../layouts/Base.astro';
+import Facts from '../Facts.astro';
+import ProjectCard from '../project/ProjectCard.astro';
+import { toLocale, useTranslations } from '../../i18n';
+import type { PartWithUsage } from '../../lib/parts';
+import { toSummary } from '../../lib/projects';
+
+interface Props {
+  part: PartWithUsage;
+}
+
+const { entry, projects } = Astro.props.part;
+const { data } = entry;
+const locale = toLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+// Bağlantı metni: adresin alan adı ve yolu, protokolsüz
+const shortUrl = (url: string) => url.replace(/^https?:\/\//, '').replace(/\/$/, '');
+---
+<Base title={`${data.name} · ${t('parts.title')} · Hexionis`} width="wide">
+  <header class="page-head">
+    <a class="back-link" href={getRelativeLocaleUrl(locale, 'parts/')}>← {t('parts.all')}</a>
+    <h1>{data.name}</h1>
+  </header>
+
+  <div class="part">
+    <Facts label={t('part.facts')}>
+      <div>
+        <dt>{t('part.type')}</dt>
+        <dd>{data.type}</dd>
+      </div>
+      {
+        data.link && (
+          <div>
+            <dt>{t('link.site')}</dt>
+            <dd><a class="url" href={data.link}>{shortUrl(data.link)}</a></dd>
+          </div>
+        )
+      }
+      {
+        data.datasheet && (
+          <div>
+            <dt>{t('link.datasheet')}</dt>
+            <dd><a class="url" href={data.datasheet}>{shortUrl(data.datasheet)}</a></dd>
+          </div>
+        )
+      }
+    </Facts>
+
+    <section class="used-in" aria-labelledby="used-in-title">
+      <h2 id="used-in-title" class="block__title">{t('part.usedIn')}</h2>
+      {
+        projects.length > 0 ? (
+          projects.map((p) => <ProjectCard project={toSummary(locale, p)} />)
+        ) : (
+          <p class="empty">{t('part.unused')}</p>
+        )
+      }
+    </section>
+  </div>
+</Base>
+
+<style>
+  .part {
+    max-width: var(--measure);
+  }
+  .url {
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    overflow-wrap: anywhere;
+  }
+  .used-in {
+    margin-top: var(--space-8);
+  }
+  .block__title {
+    margin: 0 0 var(--space-3);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+  .empty {
+    margin: 0;
+    padding-top: var(--space-4);
+    border-top: var(--border);
+    color: var(--color-muted);
+  }
+</style>
