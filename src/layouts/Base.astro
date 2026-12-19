@@ -6,6 +6,13 @@ import '@fontsource/ibm-plex-mono/latin-ext-400.css';
 import '@fontsource/ibm-plex-mono/latin-500.css';
 import '@fontsource/ibm-plex-mono/latin-ext-500.css';
 import '../styles/tokens.css';
+// Yazı tipleri her sayfada kullanılır; önceden yüklenince geç gelip düzeni kaydırmazlar (CLS).
+import sansLatin from '@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-wght-normal.woff2?url';
+import sansLatinExt from '@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-ext-wght-normal.woff2?url';
+import monoLatin400 from '@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2?url';
+import monoLatinExt400 from '@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-ext-400-normal.woff2?url';
+import monoLatin500 from '@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2?url';
+import monoLatinExt500 from '@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-ext-500-normal.woff2?url';
 import { ClientRouter } from 'astro:transitions';
 import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
@@ -29,6 +36,7 @@ const {
 } = Astro.props;
 const locale = toLocale(Astro.currentLocale);
 const t = useTranslations(locale);
+const fonts = [sansLatin, sansLatinExt, monoLatin400, monoLatinExt400, monoLatin500, monoLatinExt500];
 
 // Tek hareket dili (PLAN 2.3.5): süre ve eğri tokens.css'ten gelir.
 const pageIn = { name: 'hx-page-in', duration: 'var(--motion-duration-page)', easing: 'var(--motion-ease)', fillMode: 'both' };
@@ -45,6 +53,7 @@ const pageMotion = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {fonts.map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
     <script is:inline>
       // Kayıtlı tema tercihi boyamadan önce uygulanır (yanıp sönme olmaz).
       (() => {

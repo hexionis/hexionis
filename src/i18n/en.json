@@ -58,5 +58,7 @@
   "part.unused": "Not used in any project yet.",
   "table.type": "Type",
   "table.projects": "Projects",
-  "part.facts": "Part details"
+  "part.facts": "Part details",
+  "tag.label": "Tag",
+  "tag.intro": "Projects with this tag."
 }

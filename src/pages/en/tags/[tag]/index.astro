@@ -1,0 +1,9 @@
+---
+import TagPage from '../../../../components/tag/TagPage.astro';
+import { getTags } from '../../../../lib/tags';
+
+export async function getStaticPaths() {
+  return [...(await getTags('en'))].map(([tag, projects]) => ({ params: { tag }, props: { tag, projects } }));
+}
+---
+<TagPage tag={Astro.props.tag} projects={Astro.props.projects} />

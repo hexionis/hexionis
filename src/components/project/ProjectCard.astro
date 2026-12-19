@@ -2,14 +2,18 @@
 import { Image } from 'astro:assets';
 import { toLocale, useTranslations } from '../../i18n';
 import type { ProjectSummary } from '../../lib/content';
+import { tagUrl } from '../../lib/tags';
 import { projectTransitionNames } from '../../lib/transitions';
 
 interface Props {
   project: ProjectSummary;
+  // Başlık düzeyi: sayfada kartların üstünde h2 yoksa 2 (liste sayfaları)
+  level?: 2 | 3;
 }
 
-const { project } = Astro.props;
-const t = useTranslations(toLocale(Astro.currentLocale));
+const { project, level = 3 } = Astro.props;
+const locale = toLocale(Astro.currentLocale);
+const t = useTranslations(locale);
 const names = projectTransitionNames(project.slug);
 ---
 <article class="project-card">
@@ -17,14 +21,34 @@ const names = projectTransitionNames(project.slug);
     {project.cover && <Image src={project.cover} alt="" width={320} densities={[1, 2]} />}
   </div>
   <div class="project-card__body">
-    <h3 class="project-card__title" lang={project.lang} transition:name={names.title}>
-      <a href={project.href}>{project.title}</a>
-    </h3>
+    {/* Dinamik etiket (<Tag>) transition:name yönergesini düşürdüğü için iki dal ayrı yazılır. */}
+    {
+      level === 2 ? (
+        <h2 class="project-card__title" lang={project.lang} transition:name={names.title}>
+          <a href={project.href}>{project.title}</a>
+        </h2>
+      ) : (
+        <h3 class="project-card__title" lang={project.lang} transition:name={names.title}>
+          <a href={project.href}>{project.title}</a>
+        </h3>
+      )
+    }
     <p class="project-card__summary" lang={project.lang}>{project.summary}</p>
     <ul class="project-card__meta">
       <li class:list={['tag', { 'tag--active': project.status === 'in-progress' }]}>{t(`status.${project.status}`)}</li>
       <li class="tag">{t(`kind.${project.kind}`)}</li>
-      {project.tags.length > 0 && <li class="project-card__tags">{project.tags.join(' · ')}</li>}
+      {
+        project.tags.length > 0 && (
+          <li class="project-card__tags">
+            {project.tags.map((tag, i) => (
+              <>
+                {i > 0 && <span aria-hidden="true"> · </span>}
+                <a href={tagUrl(locale, tag)}>{tag}</a>
+              </>
+            ))}
+          </li>
+        )
+      }
     </ul>
   </div>
 </article>
@@ -110,5 +134,17 @@ const names = projectTransitionNames(project.slug);
   .project-card__tags {
     text-transform: none;
     letter-spacing: 0;
+  }
+  /* Etiket bağlantıları kartın tamamını kaplayan başlık bağlantısının üstünde durur. */
+  .project-card__tags a {
+    position: relative;
+    z-index: 1;
+    color: inherit;
+    text-decoration-color: var(--color-rule);
+    text-underline-offset: 0.2em;
+    transition: color var(--motion-duration) var(--motion-ease);
+  }
+  .project-card__tags a:hover {
+    color: var(--color-accent);
   }
 </style>

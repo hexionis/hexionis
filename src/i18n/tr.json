@@ -58,5 +58,7 @@
   "part.unused": "Bu parça henüz bir projede kullanılmadı.",
   "table.type": "Tür",
   "table.projects": "Projeler",
-  "part.facts": "Parça bilgileri"
+  "part.facts": "Parça bilgileri",
+  "tag.label": "Etiket",
+  "tag.intro": "Bu etiketi taşıyan projeler."
 }

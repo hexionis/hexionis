@@ -1,0 +1,44 @@
+---
+// Etiket sayfası: etiketi taşıyan projeler, proje listesiyle aynı kartlarla.
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import Base from '../../layouts/Base.astro';
+import ProjectCard from '../project/ProjectCard.astro';
+import { toLocale, useTranslations } from '../../i18n';
+import { toSummary, type LocalizedProject } from '../../lib/projects';
+
+interface Props {
+  tag: string;
+  projects: LocalizedProject[];
+}
+
+const { tag, projects } = Astro.props;
+const locale = toLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+---
+<Base title={`${tag} · ${t('tag.label')} · Hexionis`} width="wide">
+  <header class="page-head">
+    <a class="back-link" href={getRelativeLocaleUrl(locale, 'projects/')}>← {t('projects.all')}</a>
+    <p class="eyebrow">{t('tag.label')}</p>
+    <h1>{tag}</h1>
+    <p>{t('tag.intro')}</p>
+  </header>
+  <ul class="cards">
+    {projects.map((p) => <li><ProjectCard project={toSummary(locale, p)} level={2} /></li>)}
+  </ul>
+</Base>
+
+<style>
+  .page-head .eyebrow {
+    margin: 0 0 var(--space-2);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+  }
+  .cards {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+</style>

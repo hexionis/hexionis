@@ -17,8 +17,10 @@ const statuses: ProjectStatus[] = ['idea', 'planned', 'in-progress', 'done', 'ab
     <p class="empty">{t('projects.empty')}</p>
   ) : (
     <div class="project-list" data-project-list>
-      <!-- Filtre JavaScript ile çalışır; JavaScript yoksa gizli kalır ve bütün projeler görünür. -->
-      <form class="filters" aria-label={t('filter.label')} hidden data-filters>
+      <!-- Filtre JavaScript ile çalışır; JavaScript yoksa gizli kalır ve bütün projeler görünür.
+           İlk boyamada yerindedir: sonradan açılıp kartları kaydırmaz (CLS). -->
+      <noscript><style is:inline>[data-filters] { display: none !important; }</style></noscript>
+      <form class="filters" aria-label={t('filter.label')} data-filters>
         <fieldset>
           <legend>{t('filter.kind')}</legend>
           <label><input type="radio" name="kind" value="" checked /><span>{t('filter.all')}</span></label>
@@ -34,7 +36,7 @@ const statuses: ProjectStatus[] = ['idea', 'planned', 'in-progress', 'done', 'ab
         {
           projects.map((p) => (
             <li data-kind={p.kind} data-status={p.status}>
-              <ProjectCard project={p} />
+              <ProjectCard project={p} level={2} />
             </li>
           ))
         }
@@ -75,7 +77,6 @@ const statuses: ProjectStatus[] = ['idea', 'planned', 'in-progress', 'done', 'ab
       history.replaceState(history.state, '', url);
     };
     form.addEventListener('change', apply);
-    form.hidden = false;
     apply();
   }
   document.addEventListener('astro:page-load', init);
@@ -87,9 +88,6 @@ const statuses: ProjectStatus[] = ['idea', 'planned', 'in-progress', 'done', 'ab
     flex-wrap: wrap;
     gap: var(--space-4) var(--space-6);
     margin-bottom: var(--space-6);
-  }
-  .filters[hidden] {
-    display: none;
   }
   fieldset {
     display: flex;

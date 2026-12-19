@@ -11,6 +11,7 @@ import NoteList from './NoteList.astro';
 import { toLocale, useTranslations } from '../../i18n';
 import { getNotes, toNoteSummary } from '../../lib/notes';
 import { partUrl } from '../../lib/parts';
+import { tagUrl } from '../../lib/tags';
 import type { LocalizedProject } from '../../lib/projects';
 import { projectTransitionNames } from '../../lib/transitions';
 
@@ -101,7 +102,14 @@ const untranslated = locale === 'en' && project.lang === 'tr';
           data.tags.length > 0 && (
             <div>
               <dt>{t('project.tags')}</dt>
-              <dd>{data.tags.join(' · ')}</dd>
+              <dd>
+                {data.tags.map((tag, i) => (
+                  <>
+                    {i > 0 && <span aria-hidden="true"> · </span>}
+                    <a href={tagUrl(locale, tag)}>{tag}</a>
+                  </>
+                ))}
+              </dd>
             </div>
           )
         }
