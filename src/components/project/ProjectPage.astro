@@ -62,9 +62,9 @@ const materialLinks = materials.some((r) => r.links.length > 0);
 const isoDate = (d: Date) => d.toISOString().slice(0, 10);
 const untranslated = locale === 'en' && project.lang === 'tr';
 ---
-<Base title={`${project.title} · Hexionis`} width="wide">
+<Base title={`${project.title} · Hexionis`} width="wide" searchable>
   <header class="project-head">
-    <a class="back-link" href={getRelativeLocaleUrl(locale, 'projects/')}>← {t('projects.all')}</a>
+    <a class="back-link" data-pagefind-ignore href={getRelativeLocaleUrl(locale, 'projects/')}>← {t('projects.all')}</a>
     <h1 class="project-head__title" lang={project.lang} transition:name={names.title}>{project.title}</h1>
     <p class="project-head__summary" lang={project.lang}>{project.summary}</p>
   </header>
@@ -75,25 +75,25 @@ const untranslated = locale === 'en' && project.lang === 'tr';
     <div class="project-facts">
       <Facts label={t('project.facts')}>
         <div>
-          <dt>{t('project.status')}</dt>
+          <dt data-pagefind-ignore>{t('project.status')}</dt>
           <dd><span class:list={['tag', { 'tag--active': data.status === 'in-progress' }]}>{t(`status.${data.status}`)}</span></dd>
         </div>
         <div>
-          <dt>{t('project.kind')}</dt>
+          <dt data-pagefind-ignore>{t('project.kind')}</dt>
           <dd>{t(`kind.${data.kind}`)}</dd>
         </div>
         <div>
-          <dt>{t('project.started')}</dt>
+          <dt data-pagefind-ignore>{t('project.started')}</dt>
           <dd><time datetime={isoDate(data.started)}>{isoDate(data.started)}</time></dd>
         </div>
         <div>
-          <dt>{t('project.updated')}</dt>
+          <dt data-pagefind-ignore>{t('project.updated')}</dt>
           <dd><time datetime={isoDate(data.updated)}>{isoDate(data.updated)}</time></dd>
         </div>
         {
           data.repo && (
             <div>
-              <dt>{t('project.repo')}</dt>
+              <dt data-pagefind-ignore>{t('project.repo')}</dt>
               <dd><a class="repo" href={data.repo}>{data.repo.replace(/^https?:\/\//, '')}</a></dd>
             </div>
           )
@@ -101,7 +101,7 @@ const untranslated = locale === 'en' && project.lang === 'tr';
         {
           data.tags.length > 0 && (
             <div>
-              <dt>{t('project.tags')}</dt>
+              <dt data-pagefind-ignore>{t('project.tags')}</dt>
               <dd>
                 {data.tags.map((tag, i) => (
                   <>
@@ -138,7 +138,7 @@ const untranslated = locale === 'en' && project.lang === 'tr';
           <section class="block" aria-labelledby="tech-title">
             <h2 id="tech-title" class="block__title">{t('project.tech')}</h2>
             <table>
-              <thead>
+              <thead data-pagefind-ignore>
                 <tr>
                   <th scope="col">{t('table.name')}</th>
                   {techLinks && <th scope="col">{t('table.links')}</th>}
@@ -162,7 +162,7 @@ const untranslated = locale === 'en' && project.lang === 'tr';
           <section class="block" aria-labelledby="materials-title">
             <h2 id="materials-title" class="block__title">{t('project.materials')}</h2>
             <table>
-              <thead>
+              <thead data-pagefind-ignore>
                 <tr>
                   <th scope="col">{t('table.part')}</th>
                   <th scope="col" class="num">{t('table.qty')}</th>

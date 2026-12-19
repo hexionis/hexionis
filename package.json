@@ -9,7 +9,7 @@
   "packageManager": "npm@11.21.3",
   "scripts": {
     "dev": "node scripts/optimize-models.mjs && astro dev",
-    "build": "node scripts/optimize-models.mjs && astro check && astro build",
+    "build": "node scripts/optimize-models.mjs && astro check && astro build && pagefind --site dist --glob \"{projects,parts,en/projects,en/parts}/**/*.html\"",
     "preview": "astro preview",
     "astro": "astro"
   },
@@ -36,6 +36,7 @@
     "@gltf-transform/functions": "4.5.1",
     "@types/three": "0.183.1",
     "draco3dgltf": "1.5.9",
+    "pagefind": "1.6.0",
     "sharp": "0.35.6",
     "typescript": "6.0.3",
     "wrangler": "4.176.0"

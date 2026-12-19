@@ -7,7 +7,7 @@ interface Props {
 const { label } = Astro.props;
 ---
 <aside class="facts" aria-labelledby="facts-title">
-  <h2 id="facts-title" class="sr-only">{label}</h2>
+  <h2 id="facts-title" class="sr-only" data-pagefind-ignore>{label}</h2>
   <dl><slot /></dl>
 </aside>
 

@@ -65,5 +65,10 @@
   "visual.error": "Couldn’t load.",
   "visual.activate": "Click to explore",
   "youtube.play": "Play video",
-  "youtube.notice": "Loads from YouTube when clicked"
+  "youtube.notice": "Loads from YouTube when clicked",
+  "nav.search": "Search",
+  "search.title": "Search",
+  "search.intro": "Search projects, notes and parts.",
+  "search.placeholder": "What are you looking for?",
+  "search.devOnly": "The search index is built at build time; it does not work on the dev server (npm run build && npm run preview)."
 }

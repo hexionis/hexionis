@@ -14,6 +14,7 @@ const t = useTranslations(locale);
 const links = [
   { href: getRelativeLocaleUrl(locale, 'projects/'), label: t('nav.projects') },
   { href: getRelativeLocaleUrl(locale, 'parts/'), label: t('nav.parts') },
+  { href: getRelativeLocaleUrl(locale, 'search/'), label: t('nav.search') },
 ];
 const path = Astro.url.pathname;
 ---

@@ -6,7 +6,7 @@ interface Props {
 const { caption } = Astro.props;
 ---
 <figure class="visual">
-  <div class="visual__body"><slot /></div>
+  <div class="visual__body" data-pagefind-ignore><slot /></div>
   {caption && <figcaption class="visual__caption">{caption}</figcaption>}
 </figure>
 

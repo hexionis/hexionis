@@ -65,5 +65,10 @@
   "visual.error": "Yüklenemedi.",
   "visual.activate": "İncelemek için tıkla",
   "youtube.play": "Videoyu oynat",
-  "youtube.notice": "Tıklayınca YouTube'dan yüklenir"
+  "youtube.notice": "Tıklayınca YouTube'dan yüklenir",
+  "nav.search": "Ara",
+  "search.title": "Arama",
+  "search.intro": "Projelerde, notlarda ve parçalarda ara.",
+  "search.placeholder": "Ne arıyorsun?",
+  "search.devOnly": "Arama dizini build sırasında oluşur; geliştirme sunucusunda çalışmaz (npm run build && npm run preview)."
 }

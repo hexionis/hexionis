@@ -24,6 +24,8 @@ interface Props {
   width?: 'prose' | 'wide';
   // Sayfanın öbür dilde karşılığı var mı? Yoksa dil değiştirici öbür dilin ana sayfasına gider.
   translated?: boolean;
+  // Arama dizinine girer mi? (Pagefind; proje, not ve parça sayfaları)
+  searchable?: boolean;
   // MDX sayfaları `layout` ile kullanıldığında değerler frontmatter'dan gelir
   frontmatter?: { title?: string; width?: 'prose' | 'wide'; translated?: boolean };
 }
@@ -33,6 +35,7 @@ const {
   title = fm?.title ?? 'Hexionis',
   width = fm?.width ?? 'prose',
   translated = fm?.translated ?? true,
+  searchable = false,
 } = Astro.props;
 const locale = toLocale(Astro.currentLocale);
 const t = useTranslations(locale);
@@ -67,7 +70,12 @@ const pageMotion = {
   <body>
     <a class="skip-link" href="#main">{t('a11y.skipToContent')}</a>
     <Header translated={translated} />
-    <main id="main" class:list={['page', `page--${width}`]} transition:animate={pageMotion}>
+    <main
+      id="main"
+      class:list={['page', `page--${width}`]}
+      transition:animate={pageMotion}
+      data-pagefind-body={searchable ? '' : undefined}
+    >
       <slot />
     </main>
     <Footer />

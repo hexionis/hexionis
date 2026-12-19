@@ -1,0 +1,122 @@
+---
+// Arama sayfası (PLAN Faz 5 / Adım 1). Pagefind dizini build'den sonra oluşur ve dile göre
+// ayrıdır (sayfanın <html lang> değeri); bileşen kendi dilinin dizinini ve arayüz metinlerini seçer.
+// Dizine yalnızca proje, not ve parça sayfalarının içeriği girer (Base `searchable`).
+// Açılır pencere yok (PLAN §2): arama kendi sayfasında. Betik yalnızca bu sayfada yüklenir.
+import Base from '../../layouts/Base.astro';
+import { toLocale, useTranslations } from '../../i18n';
+
+const t = useTranslations(toLocale(Astro.currentLocale));
+---
+<Base title={`${t('search.title')} · Hexionis`}>
+  <header class="page-head">
+    <h1>{t('search.title')}</h1>
+    <p>{t('search.intro')}</p>
+  </header>
+  <div class="search">
+    <pagefind-input placeholder={t('search.placeholder')} autofocus></pagefind-input>
+    <pagefind-summary></pagefind-summary>
+    <pagefind-results hide-sub-results></pagefind-results>
+    {import.meta.env.DEV && <p class="search__dev">{t('search.devOnly')}</p>}
+  </div>
+  {
+    !import.meta.env.DEV && (
+      <>
+        <link rel="stylesheet" href="/pagefind/pagefind-component-ui.css" />
+        <script is:inline type="module" src="/pagefind/pagefind-component-ui.js" />
+      </>
+    )
+  }
+</Base>
+
+<style>
+  /* Bileşenler yalnızca --pf-* değişkenleriyle biçimlenir; hepsi token'lardan (PLAN §2.3.1).
+     Renk değişkenleri <color> olarak kaydedilir: token'lardaki light-dark() burada, sayfanın
+     renk düzeninde çözülür. Pagefind öğeleri `all: initial` ile color-scheme'i sıfırladığı için
+     aksi hâlde koyu temada açık renk seçilirdi. */
+  @property --pf-text {
+    syntax: '<color>';
+    inherits: true;
+    initial-value: transparent;
+  }
+  @property --pf-text-secondary {
+    syntax: '<color>';
+    inherits: true;
+    initial-value: transparent;
+  }
+  @property --pf-text-muted {
+    syntax: '<color>';
+    inherits: true;
+    initial-value: transparent;
+  }
+  @property --pf-background {
+    syntax: '<color>';
+    inherits: true;
+    initial-value: transparent;
+  }
+  @property --pf-hover {
+    syntax: '<color>';
+    inherits: true;
+    initial-value: transparent;
+  }
+  @property --pf-border {
+    syntax: '<color>';
+    inherits: true;
+    initial-value: transparent;
+  }
+  @property --pf-border-focus {
+    syntax: '<color>';
+    inherits: true;
+    initial-value: transparent;
+  }
+  @property --pf-outline-focus {
+    syntax: '<color>';
+    inherits: true;
+    initial-value: transparent;
+  }
+  @property --pf-mark {
+    syntax: '<color>';
+    inherits: true;
+    initial-value: transparent;
+  }
+  @property --pf-skeleton {
+    syntax: '<color>';
+    inherits: true;
+    initial-value: transparent;
+  }
+  @property --pf-skeleton-shine {
+    syntax: '<color>';
+    inherits: true;
+    initial-value: transparent;
+  }
+  .search {
+    --pf-font: var(--font-sans);
+    --pf-text: var(--color-text);
+    --pf-text-secondary: var(--color-muted);
+    --pf-text-muted: var(--color-muted);
+    --pf-background: var(--color-bg);
+    --pf-hover: var(--color-surface);
+    --pf-border: var(--color-rule);
+    --pf-border-focus: var(--color-accent);
+    --pf-outline-focus: var(--color-accent);
+    --pf-mark: var(--color-accent); /* bulunan kelime: vurgu rengiyle yazı */
+    --pf-border-radius: var(--radius);
+    --pf-shadow-sm: none;
+    --pf-shadow-md: none;
+    --pf-shadow-lg: none;
+    --pf-scroll-shadow: none;
+    --pf-skeleton: var(--color-surface);
+    --pf-skeleton-shine: var(--color-rule);
+    --pf-input-font-size: var(--text-body); /* ≥ 16 px: iOS odakta yakınlaştırmaz */
+    --pf-result-title-font-size: var(--text-lg);
+    --pf-result-excerpt-font-size: var(--text-md);
+    --pf-summary-font-size: var(--text-sm);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr); /* uzun özetler sütunu genişletmesin */
+    gap: var(--space-4);
+  }
+  .search__dev {
+    color: var(--color-muted);
+    font-size: var(--text-md);
+  }
+</style>

@@ -19,22 +19,22 @@ const t = useTranslations(locale);
 // Bağlantı metni: adresin alan adı ve yolu, protokolsüz
 const shortUrl = (url: string) => url.replace(/^https?:\/\//, '').replace(/\/$/, '');
 ---
-<Base title={`${data.name} · ${t('parts.title')} · Hexionis`} width="wide">
+<Base title={`${data.name} · ${t('parts.title')} · Hexionis`} width="wide" searchable>
   <header class="page-head">
-    <a class="back-link" href={getRelativeLocaleUrl(locale, 'parts/')}>← {t('parts.all')}</a>
+    <a class="back-link" data-pagefind-ignore href={getRelativeLocaleUrl(locale, 'parts/')}>← {t('parts.all')}</a>
     <h1>{data.name}</h1>
   </header>
 
   <div class="part">
     <Facts label={t('part.facts')}>
       <div>
-        <dt>{t('part.type')}</dt>
+        <dt data-pagefind-ignore>{t('part.type')}</dt>
         <dd>{data.type}</dd>
       </div>
       {
         data.link && (
           <div>
-            <dt>{t('link.site')}</dt>
+            <dt data-pagefind-ignore>{t('link.site')}</dt>
             <dd><a class="url" href={data.link}>{shortUrl(data.link)}</a></dd>
           </div>
         )
@@ -42,7 +42,7 @@ const shortUrl = (url: string) => url.replace(/^https?:\/\//, '').replace(/\/$/,
       {
         data.datasheet && (
           <div>
-            <dt>{t('link.datasheet')}</dt>
+            <dt data-pagefind-ignore>{t('link.datasheet')}</dt>
             <dd><a class="url" href={data.datasheet}>{shortUrl(data.datasheet)}</a></dd>
           </div>
         )

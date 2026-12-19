@@ -19,9 +19,9 @@ const locale = toLocale(Astro.currentLocale);
 const { Content } = await render(note.translation ?? note.entry);
 const date = note.entry.data.date.toISOString().slice(0, 10);
 ---
-<Base title={`${note.title} · ${project.title} · Hexionis`} width="wide">
+<Base title={`${note.title} · ${project.title} · Hexionis`} width="wide" searchable>
   <header class="note-head">
-    <a class="back-link" href={projectUrl(locale, project.entry.id)} lang={project.lang}>← {project.title}</a>
+    <a class="back-link" data-pagefind-ignore href={projectUrl(locale, project.entry.id)} lang={project.lang}>← {project.title}</a>
     <h1 class="note-head__title" lang={note.lang}>{note.title}</h1>
     <time class="note-head__date" datetime={date}>{date}</time>
   </header>
