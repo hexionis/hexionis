@@ -1,0 +1,29 @@
+---
+// Görsel bileşenlerin ortak çerçevesi (PLAN Faz 4): diyagram, grafik, 3D, şema aynı kutuda.
+interface Props {
+  caption?: string;
+}
+const { caption } = Astro.props;
+---
+<figure class="visual">
+  <div class="visual__body"><slot /></div>
+  {caption && <figcaption class="visual__caption">{caption}</figcaption>}
+</figure>
+
+<style>
+  .visual {
+    margin: var(--space-6) 0;
+    background: var(--color-surface);
+    border: var(--border);
+    border-radius: var(--radius);
+  }
+  .visual__body {
+    padding: var(--space-5);
+  }
+  .visual__caption {
+    padding: var(--space-2) var(--space-5);
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+    border-top: var(--border);
+  }
+</style>

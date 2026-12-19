@@ -1,0 +1,61 @@
+---
+// Mermaid diyagramı: build sırasında SVG'ye çevrilir, tarayıcıya JavaScript gitmez (PLAN Faz 4).
+// Çizici beautiful-mermaid: renkler tokens.css değişkenleri, tema değişince SVG kendiliğinden uyar.
+// Desteklenen türler: flowchart, stateDiagram, sequenceDiagram, classDiagram, erDiagram, xychart.
+import { renderMermaidSVG } from 'beautiful-mermaid';
+import Figure from './Figure.astro';
+
+interface Props {
+  code: string;
+  // Ekran okuyucu için kısa açıklama (diyagram tek bir görsel olarak okunur)
+  label: string;
+  caption?: string;
+}
+
+const { code, label, caption } = Astro.props;
+
+let raw: string;
+try {
+  raw = renderMermaidSVG(code.trim(), {
+    bg: 'var(--color-surface)',
+    fg: 'var(--color-text)',
+    accent: 'var(--color-accent)',
+    // İkincil metin (kenar etiketleri, üyeler): kütüphanenin soluk karışımı yerine AA kontrastlı ton
+    muted: 'var(--color-muted)',
+    line: 'var(--color-muted)',
+    font: 'IBM Plex Sans Variable',
+    padding: 16,
+    transparent: true,
+  });
+} catch (error) {
+  throw new Error(`Mermaid diyagramı çizilemedi ("${label}"): ${(error as Error).message}`);
+}
+// Çizici SVG'ye Google Fonts @import'u yazar; yazı tipleri kendi sunucumuzdan gelir, dış istek yapılmaz.
+const svg = raw.replace(/@import url\([^)]*\);\s*/g, '');
+if (/@import|https?:\/\//.test(svg.replace(/xmlns(:\w+)?="[^"]*"/g, ''))) {
+  throw new Error(`Mermaid diyagramında dış kaynak kaldı ("${label}")`);
+}
+// Doğal genişlik: geniş ekranda diyagram çerçeveye sığacak kadar küçülür. Dar ekranda %75'in altına
+// inmez (yazı okunur kalsın); daha geniş diyagram çerçeve içinde kaydırılır.
+const width = Number(/viewBox="0 0 ([\d.]+)/.exec(svg)?.[1] ?? 0);
+// Shadow DOM: SVG'nin kendi <style> ve id'leri sayfaya sızmaz; CSS değişkenleri ve yazı tipleri içeri geçer.
+const local =
+  '<style>:host{display:block}' +
+  'svg{display:block;width:min(100%,var(--w));height:auto;margin-inline:auto;' +
+  // Kütüphanenin en soluk metin karışımı (%25) AA kontrastını geçmez
+  '--_text-faint:var(--color-muted)}' +
+  'text{font-family:var(--font-sans)}.mono{font-family:var(--font-mono)}' +
+  '@media (max-width:40rem){svg{width:max(min(100%,var(--w)),calc(var(--w)*.75))}}</style>';
+---
+<Figure caption={caption}>
+  <!-- Dar ekranda kaydırılabilir; klavyeyle kaydırmak için odaklanabilir -->
+  <div class="mermaid" role="img" aria-label={label} tabindex="0" style={`--w:${width}px`}>
+    <template shadowrootmode="open" set:html={svg + local} />
+  </div>
+</Figure>
+
+<style>
+  .mermaid {
+    overflow-x: auto;
+  }
+</style>

@@ -1,0 +1,86 @@
+---
+layout: ../../layouts/Base.astro
+title: Bileşen testi
+translated: false
+---
+import Mermaid from '../../components/visual/Mermaid.astro';
+
+# Bileşen testi
+
+Faz 4'ün görsel bileşenleri. Her bileşen aynı çerçevede, iki temada çalışmalı.
+
+## Mermaid
+
+<Mermaid
+  label="Veri kaydedicinin akışı: sensör okunur, eşik aşıldıysa microSD karta yazılır, aşılmadıysa kart uyur."
+  caption="Akış diyagramı (flowchart)"
+  code={`
+flowchart LR
+  A[Sensör okuma] --> B{Eşik aşıldı mı?}
+  B -- evet --> C[microSD'ye yaz]
+  B -- hayır --> D[Uyku]
+  C --> D
+  D -- zamanlayıcı --> A
+`}
+/>
+
+<Mermaid
+  label="Kart ile bilgisayar arasındaki USB iletişimi: bilgisayar kayıtları ister, kart parça parça gönderir."
+  caption="Sıralama diyagramı (sequenceDiagram)"
+  code={`
+sequenceDiagram
+  participant PC as Bilgisayar
+  participant K as Kart
+  PC->>K: Kayıt listesini iste
+  K-->>PC: 3 dosya
+  PC->>K: log-003.csv
+  K-->>PC: Veri (parça parça)
+`}
+/>
+
+<Mermaid
+  label="Güç durumları: çalışma, uyku ve düşük pil."
+  caption="Durum diyagramı (stateDiagram-v2)"
+  code={`
+stateDiagram-v2
+  [*] --> Calisma
+  Calisma --> Uyku: boşta
+  Uyku --> Calisma: kesme
+  Calisma --> DusukPil: V < 3.3
+  DusukPil --> [*]
+`}
+/>
+
+<Mermaid
+  label="Sürücü sınıfları: Sensor arayüzü ve onu uygulayan BME280 sınıfı."
+  caption="Sınıf diyagramı (classDiagram)"
+  code={`
+classDiagram
+  class Sensor {
+    <<interface>>
+    +read() Sample
+  }
+  class Bme280 {
+    -u8 addr
+    +read() Sample
+  }
+  Sensor <|.. Bme280
+`}
+/>
+
+<Mermaid
+  label="Kayıt yapısı: bir oturum birden çok ölçüm içerir."
+  caption="ER diyagramı (erDiagram)"
+  code={`
+erDiagram
+  SESSION ||--o{ SAMPLE : contains
+  SESSION {
+    int id PK
+    datetime started
+  }
+  SAMPLE {
+    int session_id FK
+    float value
+  }
+`}
+/>

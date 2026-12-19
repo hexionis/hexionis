@@ -100,6 +100,8 @@ hexionis/
 - `ornek-` ile başlayan proje klasörleri ve parça dosyaları örnek içeriktir: yerelde ve branch önizlemelerinde görünür, `main` build'inde (canlı) dışarıda kalır.
 - Adresler iki dilde İngilizce: `/projects/<ad>/`, `/projects/<ad>/notes/<not>/`, `/parts/<id>/`, `/tags/<etiket>/` (EN'de `/en/` önekiyle).
 - Parça adları ve türleri (`parts/*.yaml`, malzeme ve teknoloji listelerindeki serbest adlar) İngilizce yazılır, iki dilde aynı gösterilir.
+- Görsel bileşenler `src/components/visual/` altında, hepsi ortak `Figure` çerçevesinde. Test sayfası: `/test/components/`.
+  - `<Mermaid code={`...`} label="…" caption="…" />`: build sırasında SVG (beautiful-mermaid), JavaScript yok. Türler: flowchart, stateDiagram, sequenceDiagram, classDiagram, erDiagram, xychart. Mobilde okunur kalması için dar (TD) yön tercih edilir. Hatalı diyagram build'i durdurur.
 
 ## Kurallar (PLAN bölüm 7)
 
