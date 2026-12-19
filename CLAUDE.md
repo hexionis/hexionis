@@ -1,0 +1,111 @@
+# CLAUDE.md — hexionis.romlab.dev
+
+Yazılım ve donanım projelerinin paylaşıldığı site. Blog benzeri ama yazılar tarihe göre değil, **projeye göre** toplanır.
+Ana plan `PLAN.md`'dedir. Bu dosya onun özeti ve çalışma kurallarıdır; çelişki olursa `PLAN.md` geçerlidir. Planı kendi başına değiştirme, sor.
+
+## Kesin kararlar
+
+| Konu | Karar |
+|---|---|
+| Framework | Astro 7 (sürüm sabit), TypeScript strict |
+| İçerik | MDX + GFM. Varsayılan Markdown işlemcisi Sätteri (Astro 7), GFM varsayılan açık |
+| Çıktı | Tamamen statik. Veritabanı ve backend yok |
+| Yayın | Cloudflare **Workers Static Assets** (Pages değil), Workers Builds ile GitHub'dan otomatik deploy |
+| Alan adı | `hexionis.romlab.dev` |
+| Repo | `github.com/hexionis/hexionis`, herkese açık |
+| Dil | Türkçe kökte (`/`), İngilizce `/en/` altında |
+| Tasarım | Bu siteye özel, yeni tasarım (efe-clk/design-system kullanılmaz). Ayrıntılar Faz 2'de |
+| Ekstralar | Cloudflare Web Analytics, RSS (iki dil), Giscus yorumları |
+
+## Ortam ve komutlar
+
+- Node `.node-version` dosyasında sabittir (Active LTS). `engines` ve `engine-strict` başka sürümle kurulumu reddeder.
+- Paketler tam sürümle sabittir (`.npmrc`: `save-exact=true`). `latest` kullanılmaz; yeni paket eklerken son kararlı sürümü kontrol et.
+- TypeScript 6.x'te tutulur: `@astrojs/check` TypeScript 7'yi desteklemiyor. Desteklediğinde kontrollü güncellenir.
+- Yerelde mise kullanılır: gitignore'lanmış `mise.local.toml`, mise'ın `.node-version`'ı okumasını sağlar.
+
+```sh
+npm run dev       # geliştirme sunucusu
+npm run build     # astro check && astro build  → dist/
+npm run preview   # dist/ çıktısını yerelde sun
+```
+
+## i18n
+
+- Arayüz metinleri `src/i18n/tr.json` ve `en.json` içindedir. Türkçe kaynak dildir; anahtar tipleri `tr.json`'dan gelir.
+- Kullanım: `const t = useTranslations(toLocale(Astro.currentLocale)); t('status.underConstruction')`
+- Eksik EN çevirisi build'i durdurmaz: uyarı verir, Türkçe metni gösterir.
+- Bağlantılar için `astro:i18n` içindeki `getRelativeLocaleUrl` kullanılır.
+
+## Tasarım ilkeleri (PLAN bölüm 2, bağlayıcı)
+
+Hedef: Awwwards Yılın Sitesi seviyesinde kalite, ama göz yormayan ve dikkat dağıtmayan bir site. Kalite gösterişten değil işçilikten gelir. Site içeriği öne çıkarır, kendini değil.
+
+**Göz yormama**
+1. Saf siyah (`#000`) ve saf beyaz (`#fff`) zemin yok. Yumuşak koyu ve açık tonlar.
+2. Koyu ve açık tema, varsayılan sistem tercihi. Kontrast en az WCAG AA, göz alan yüksek kontrastlı vurgu yok.
+3. Gövde yazısı 17–19 px, satır aralığı ~1.6, satır uzunluğu 60–75 karakter.
+4. Az renk. Tek vurgu rengi, yalnızca bağlantılar ve önemli durumlar için.
+5. Yanıp sönen, titreyen veya sürekli hareket eden öğe yok.
+
+**Dikkat dağıtmama**
+1. Animasyon yalnızca bir şeyi anlatmak veya yön göstermek için. Süs amaçlı sürekli animasyon yok.
+2. Scroll-jacking yok.
+3. Otomatik oynayan video/ses yok. 3D sahneler etkileşime kadar sabit ya da çok yavaş.
+4. Açılır pencere, bildirim isteği, çerez bandı yok.
+5. `prefers-reduced-motion` açıksa animasyonlar kapanır veya basit geçişe iner. Süreler çoğunlukla 200–400 ms.
+
+**Sayfalar arası süreklilik**
+1. Tek tasarım sistemi: tüm değerler `src/styles/tokens.css`'te. Bileşenler sabit değer değil token kullanır.
+2. Tek proje şablonu: her proje sayfası aynı iskelet. Projeye özel düzen yok.
+3. Üst menü ve dil değiştirici sayfa geçişlerinde kalıcı (`transition:persist`).
+4. Proje kartındaki başlık ve kapak, proje sayfasına paylaşılan öğe geçişiyle büyür; geri dönüşte tersi.
+5. Tek hareket dili: aynı süre, aynı eğri, aynı giriş kalıbı. Yeni animasyondan önce mevcut kalıplara uyuyor mu kontrol et.
+
+**Kalite ölçütü**
+- Mobil ve masaüstü aynı özenle.
+- Lighthouse: performans, erişilebilirlik ve en iyi uygulamalar ≥ 95.
+- Yeni sayfa veya bileşen eklenince yukarıdaki maddeler kontrol listesi olarak gözden geçirilir.
+
+## Klasör yapısı
+
+```text
+hexionis/
+├── PLAN.md
+├── CLAUDE.md
+├── wrangler.jsonc
+├── astro.config.mjs
+├── scripts/
+│   └── optimize-models.mjs      # Faz 4: GLB sıkıştırma + 25 MiB kontrolü
+├── src/
+│   ├── content.config.ts        # içerik şemaları (Faz 3)
+│   ├── content/
+│   │   ├── projects/<proje-adi>/
+│   │   │   ├── tr.mdx, en.mdx   # projenin ana sayfası
+│   │   │   ├── notes/           # projeye bağlı notlar (<tarih>-<ad>.tr.mdx / .en.mdx)
+│   │   │   └── assets/          # görseller, GLB, KiCad dosyaları
+│   │   └── parts/               # ortak parça ve teknoloji kayıtları (*.yaml)
+│   ├── styles/tokens.css        # tek tasarım sistemi (Faz 2)
+│   ├── components/
+│   ├── layouts/                 # Base.astro şimdilik geçici (Faz 2'de yenilenir)
+│   ├── i18n/                    # tr.json, en.json, index.ts
+│   └── pages/
+└── public/
+```
+
+İçerik modeli (proje, not, parça şemaları) için `PLAN.md` bölüm 5'e bak.
+
+## Kurallar (PLAN bölüm 7)
+
+1. **Dosya sınırı:** Cloudflare'de tek dosya en fazla 25 MiB. Video siteye yüklenmez, YouTube'dan gömülür. 3D modeller sıkıştırma hattından geçer. Sığmayan nadir dosyalar VDS'te ayrı bir dosya adresinde tutulur.
+2. **JavaScript disiplini:** Etkileşimli her şey ada olur (`client:visible` ya da `client:idle`). Three.js ve Babylon.js aynı sayfada birlikte kullanılmaz.
+3. **İki dil:** Her yeni içerik ve arayüz metni iki dilde düşünülür. Eksik çeviri build'i durdurmaz, uyarı verir.
+4. **Sürümler sabit:** `latest` yok. Güncellemeler bilinçli yapılır.
+5. **Sırayla ilerleme:** Bir faz bitmeden sonrakine başlanmaz. Eksik bilgi tahmin edilmez, sorulur. Geri alınamaz adımlardan önce onay alınır.
+6. **Tasarım ilkeleri bağlayıcı:** Bölüm 2'ye aykırı bir şey (yeni renk, projeye özel düzen, süs animasyonu) eklenmez. Gerekli görülürse önce sorulur.
+
+## Çalışma şekli
+
+- Fazlar `PLAN.md` bölüm 6'daki sırayla, adım adım uygulanır. Her adım doğrulanır ve ayrı bir commit olur.
+- DNS, Cloudflare Tunnel ve Coolify ayarlarını değiştirmeden önce ne değişeceğini söyle, onay al.
+- Mevcut fazın dışında kalan fikirler uygulanmaz, not olarak bildirilir.
