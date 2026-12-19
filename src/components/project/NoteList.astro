@@ -1,0 +1,56 @@
+---
+import type { NoteSummary } from '../../lib/content';
+
+interface Props {
+  notes: NoteSummary[];
+}
+
+const { notes } = Astro.props;
+const isoDate = (d: Date) => d.toISOString().slice(0, 10);
+---
+<ol class="note-list">
+  {
+    notes.map((note) => (
+      <li class="note">
+        <time class="note__date" datetime={isoDate(note.date)}>{isoDate(note.date)}</time>
+        <a class="note__title" href={note.href}>{note.title}</a>
+        <span class="note__project">{note.project}</span>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .note-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .note {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-1) var(--space-5);
+    padding: var(--space-3) 0;
+    border-top: var(--border);
+  }
+  .note__date {
+    flex: 0 0 6.5rem;
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+  }
+  .note__title {
+    flex: 1 1 16rem;
+    color: var(--color-text);
+    text-decoration: none;
+    transition: color var(--motion-duration) var(--motion-ease);
+  }
+  .note__title:hover {
+    color: var(--color-accent);
+  }
+  .note__project {
+    font-size: var(--text-md);
+    color: var(--color-muted);
+  }
+</style>

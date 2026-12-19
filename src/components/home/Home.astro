@@ -1,0 +1,71 @@
+---
+import { toLocale, useTranslations } from '../../i18n';
+import type { NoteSummary, ProjectSummary } from '../../lib/content';
+import ProjectCard from '../project/ProjectCard.astro';
+import NoteList from '../project/NoteList.astro';
+
+const t = useTranslations(toLocale(Astro.currentLocale));
+
+// Faz 3'te içerik koleksiyonlarından gelecek (öne çıkan projeler ve tüm projelerin son notları).
+// Veri yokken bölümler gösterilmez; "Tüm projeler / Tüm notlar" bağlantıları da sayfalarıyla eklenecek.
+const featured: ProjectSummary[] = [];
+const latestNotes: NoteSummary[] = [];
+---
+<section class="intro" aria-labelledby="home-title">
+  <p class="label">{t('home.eyebrow')}</p>
+  <h1 id="home-title" class="intro__title">{t('home.title')}</h1>
+  <p class="intro__text">{t('home.intro')}</p>
+</section>
+
+{
+  featured.length > 0 && (
+    <section class="home-section" aria-labelledby="home-featured">
+      <h2 id="home-featured" class="label">{t('home.featured')}</h2>
+      {featured.map((project) => <ProjectCard project={project} />)}
+    </section>
+  )
+}
+
+{
+  latestNotes.length > 0 && (
+    <section class="home-section" aria-labelledby="home-notes">
+      <h2 id="home-notes" class="label">{t('home.latestNotes')}</h2>
+      <NoteList notes={latestNotes} />
+    </section>
+  )
+}
+
+<style>
+  .label {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+  .intro {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+  .intro__title {
+    margin: 0;
+    max-width: 22ch;
+    font-size: var(--text-display);
+    line-height: var(--leading-tight);
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--tracking-tight);
+  }
+  .intro__text {
+    margin: 0;
+    max-width: var(--measure);
+  }
+  .home-section {
+    margin-top: var(--space-8);
+  }
+  .home-section .label {
+    padding-bottom: var(--space-3);
+  }
+</style>

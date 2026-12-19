@@ -1,0 +1,114 @@
+---
+import { Image } from 'astro:assets';
+import { toLocale, useTranslations } from '../../i18n';
+import type { ProjectSummary } from '../../lib/content';
+import { projectTransitionNames } from '../../lib/transitions';
+
+interface Props {
+  project: ProjectSummary;
+}
+
+const { project } = Astro.props;
+const t = useTranslations(toLocale(Astro.currentLocale));
+const names = projectTransitionNames(project.slug);
+---
+<article class="project-card">
+  <div class="project-card__cover" transition:name={names.cover}>
+    {project.cover && <Image src={project.cover} alt="" width={320} densities={[1, 2]} />}
+  </div>
+  <div class="project-card__body">
+    <h3 class="project-card__title" transition:name={names.title}>
+      <a href={project.href}>{project.title}</a>
+    </h3>
+    <p class="project-card__summary">{project.summary}</p>
+    <ul class="project-card__meta">
+      <li class:list={['tag', { 'tag--active': project.status === 'in-progress' }]}>{t(`status.${project.status}`)}</li>
+      <li class="tag">{t(`kind.${project.kind}`)}</li>
+      {project.tags.length > 0 && <li class="project-card__tags">{project.tags.join(' · ')}</li>}
+    </ul>
+  </div>
+</article>
+
+<style>
+  .project-card {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4) var(--space-5);
+    padding: var(--space-5) 0;
+    border-top: var(--border);
+  }
+  .project-card__cover {
+    flex: 0 0 10rem;
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    background: var(--color-surface);
+    border: var(--border);
+    border-radius: var(--radius);
+  }
+  .project-card__cover :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .project-card__body {
+    flex: 1 1 17.5rem;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+  .project-card__title {
+    margin: 0;
+    font-size: var(--text-lg);
+    line-height: var(--leading-snug);
+    font-weight: var(--weight-semibold);
+  }
+  .project-card__title a {
+    color: var(--color-text);
+    text-decoration: none;
+    transition: color var(--motion-duration) var(--motion-ease);
+  }
+  /* Kartın tamamı tıklanır; bağlantı tek (başlık). */
+  .project-card__title a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .project-card:hover .project-card__title a {
+    color: var(--color-accent);
+  }
+  .project-card__summary {
+    margin: 0;
+    font-size: var(--text-md);
+    color: var(--color-muted);
+  }
+  .project-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    margin: var(--space-2) 0 0;
+    padding: 0;
+    list-style: none;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--color-muted);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-label);
+  }
+  .tag {
+    padding: 0 var(--space-2);
+    border: var(--border);
+    border-radius: var(--radius);
+  }
+  .tag--active {
+    color: var(--color-accent);
+    border-color: var(--color-accent-rule);
+  }
+  .project-card__tags {
+    text-transform: none;
+    letter-spacing: 0;
+  }
+</style>

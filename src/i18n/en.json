@@ -1,11 +1,23 @@
 {
   "site.title": "Hexionis",
-  "status.underConstruction": "Under construction",
   "a11y.skipToContent": "Skip to content",
   "nav.label": "Site menu",
   "lang.label": "Language",
   "lang.tr": "Türkçe",
   "lang.en": "English",
   "theme.toggle": "Toggle theme",
-  "footer.source": "Source code"
+  "footer.source": "Source code",
+  "home.eyebrow": "PROJECT NOTEBOOK",
+  "home.title": "Software and hardware projects, as they were built.",
+  "home.intro": "Hexionis is a project notebook. Each project is gathered on its own page: why it started, how it progressed, which parts were used. Notes are filed under the project they belong to, not by date.",
+  "home.featured": "Featured projects",
+  "home.latestNotes": "Latest notes",
+  "kind.software": "Software",
+  "kind.hardware": "Hardware",
+  "kind.both": "Software + hardware",
+  "status.idea": "Idea",
+  "status.planned": "Planned",
+  "status.in-progress": "In progress",
+  "status.done": "Done",
+  "status.abandoned": "Abandoned"
 }

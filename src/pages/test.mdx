@@ -4,6 +4,9 @@ title: Test
 translated: false
 ---
 import TestBox from '../components/TestBox.astro';
+import ProjectCard from '../components/project/ProjectCard.astro';
+import NoteList from '../components/project/NoteList.astro';
+import ornekKapak from '../assets/test/ornek-kapak.png';
 
 # Test sayfası
 
@@ -45,5 +48,19 @@ function isActive(status: Status): boolean {
 <TestBox label="TestBox">
   Bu kutu MDX içinden çağrılan bir Astro bileşenidir.
 </TestBox>
+
+## Proje kartı
+
+Örnek veriyle (içerik koleksiyonları Faz 3'te). Kapaklı, kapaksız ve süren / biten durum.
+
+<ProjectCard project={{ slug: 'ornek-veri-kaydedici', href: '/test/', title: 'Örnek veri kaydedici', summary: 'RP2350B tabanlı, pille çalışan bir veri kaydedici kartı.', kind: 'hardware', status: 'in-progress', tags: ['rp2350b', 'kicad'], cover: ornekKapak }} />
+<ProjectCard project={{ slug: 'ornek-pil-yonetimi', href: '/test/', title: 'Örnek pil yönetimi', summary: 'Tek hücreli 18650 için şarj ve koruma devresi.', kind: 'both', status: 'done', tags: ['18650'] }} />
+
+## Not listesi
+
+<NoteList notes={[
+  { href: '/test/', title: 'İlk PCB revizyonu: güç hattı notları', date: new Date('2026-12-14'), project: 'Örnek veri kaydedici' },
+  { href: '/test/', title: 'Koruma devresinde ölçüm sonuçları', date: new Date('2026-12-02'), project: 'Örnek pil yönetimi' },
+]} />
 
 [^1]: Bu, dipnot metnidir.

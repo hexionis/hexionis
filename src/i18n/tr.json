@@ -1,11 +1,23 @@
 {
   "site.title": "Hexionis",
-  "status.underConstruction": "Yapım aşamasında",
   "a11y.skipToContent": "İçeriğe geç",
   "nav.label": "Site menüsü",
   "lang.label": "Dil",
   "lang.tr": "Türkçe",
   "lang.en": "English",
   "theme.toggle": "Temayı değiştir",
-  "footer.source": "Kaynak kodu"
+  "footer.source": "Kaynak kodu",
+  "home.eyebrow": "PROJE DEFTERİ",
+  "home.title": "Yazılım ve donanım projeleri, yapıldıkları gibi.",
+  "home.intro": "Hexionis bir proje defteri. Her proje kendi sayfasında toplanır: neden başladı, nasıl ilerledi, hangi parçalar kullanıldı. Notlar tarihe göre değil, ait oldukları projeye göre durur.",
+  "home.featured": "Öne çıkan projeler",
+  "home.latestNotes": "Son notlar",
+  "kind.software": "Yazılım",
+  "kind.hardware": "Donanım",
+  "kind.both": "Yazılım + donanım",
+  "status.idea": "Fikir",
+  "status.planned": "Planlandı",
+  "status.in-progress": "Sürüyor",
+  "status.done": "Tamamlandı",
+  "status.abandoned": "Bırakıldı"
 }

@@ -1,10 +1,10 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Home from '../../components/home/Home.astro';
 import { toLocale, useTranslations } from '../../i18n';
 
 const t = useTranslations(toLocale(Astro.currentLocale));
 ---
-<Base title={t('site.title')}>
-  <h1>{t('site.title')}</h1>
-  <p>{t('status.underConstruction')}</p>
+<Base title={t('site.title')} width="wide">
+  <Home />
 </Base>

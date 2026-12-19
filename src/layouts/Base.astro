@@ -144,6 +144,12 @@ const pageMotion = {
     margin-top: 0;
   }
 
+  /* Paylaşılan öğeler (ör. proje kartı → proje sayfası) aynı süre ve eğriyle taşınır. */
+  ::view-transition-group(*) {
+    animation-duration: var(--motion-duration-page);
+    animation-timing-function: var(--motion-ease);
+  }
+
   /* Sayfa geçişi: eski içerik solar, yeni içerik kısa bir kaymayla gelir. */
   @keyframes hx-page-out {
     to {
