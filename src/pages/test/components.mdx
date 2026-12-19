@@ -7,10 +7,14 @@ import Mermaid from '../../components/visual/Mermaid.astro';
 import KiCad from '../../components/visual/KiCad.astro';
 import sch from './_assets/ornek-led.kicad_sch?url&no-inline';
 import pcb from './_assets/ornek-led.kicad_pcb?url&no-inline';
+import Model from '../../components/visual/Model.astro';
+import ThreeScene from '../../components/visual/ThreeScene.astro';
+import Board from './_scenes/board-three';
+import glb from './_assets/ornek-led.glb?url';
 
 # Bileşen testi
 
-Faz 4'ün görsel bileşenleri. Her bileşen aynı çerçevede, iki temada çalışmalı.
+Faz 4'ün görsel bileşenleri. Her bileşen aynı çerçevede, iki temada çalışmalı. Babylon.js, Three.js ile aynı sayfada kullanılmadığı için [ayrı sayfada](/test/babylon/).
 
 ## Mermaid
 
@@ -109,3 +113,21 @@ erDiagram
   label="Örnek LED devresi: şema ve PCB tek görüntüleyicide."
   caption="Şema ve PCB birlikte"
 />
+
+## 3D model
+
+<Model
+  src={glb}
+  orbit="20deg 50deg auto"
+  label="Örnek LED kartının 3D modeli: üstte direnç, LED, kondansatör ve iki pinli başlık."
+  caption="GLB (<model-viewer>), KiCad'den dışa aktarıldı"
+/>
+
+## Three.js
+
+<ThreeScene
+  label="Örnek LED kartı, Three.js sahnesinde."
+  caption="Three.js sahnesi (Preact adası, client:visible)"
+>
+  <Board client:visible={{ rootMargin: '200px' }} />
+</ThreeScene>

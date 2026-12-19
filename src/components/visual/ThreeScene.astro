@@ -1,0 +1,17 @@
+---
+// Three.js sahnesinin çerçevesi. Sahnenin kendisi defineThreeScene (three.tsx) ile yazılmış bir Preact adası:
+//   import Board from './scenes/board';
+//   <ThreeScene label="…" caption="…"><Board client:visible={{ rootMargin: '200px' }} /></ThreeScene>
+// Ada ve Three.js yalnızca sahne ekrana yaklaşınca yüklenir.
+import Viewer from './Viewer.astro';
+
+interface Props {
+  label: string;
+  caption?: string;
+}
+
+const { label, caption } = Astro.props;
+---
+<Viewer label={label} caption={caption} engine="three">
+  <slot />
+</Viewer>

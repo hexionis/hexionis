@@ -1,0 +1,18 @@
+---
+layout: ../../layouts/Base.astro
+title: Babylon.js testi
+translated: false
+---
+import BabylonScene from '../../components/visual/BabylonScene.astro';
+import Board from './_scenes/board-babylon';
+
+# Babylon.js testi
+
+Babylon.js, Three.js ile aynı sayfada kullanılmaz; bu yüzden [bileşen testinden](/test/components/) ayrı.
+
+<BabylonScene
+  label="Örnek LED kartı, Babylon.js sahnesinde. Etkinken yavaşça döner."
+  caption="Babylon.js sahnesi (Preact adası, client:visible)"
+>
+  <Board client:visible={{ rootMargin: '200px' }} />
+</BabylonScene>

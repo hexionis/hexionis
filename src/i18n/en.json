@@ -63,5 +63,5 @@
   "tag.intro": "Projects with this tag.",
   "visual.loading": "Loading…",
   "visual.error": "Couldn’t load.",
-  "kicad.activate": "Click to explore"
+  "visual.activate": "Click to explore"
 }

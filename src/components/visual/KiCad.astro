@@ -1,12 +1,10 @@
 ---
 // KiCad şema ve PCB görüntüleyici (KiCanvas). Kopya dosyalar scripts/vendor-kicanvas.mjs ile gelir.
 // Betik yalnızca bu bileşeni içeren sayfalarda ve görüntüleyici ekrana yaklaşınca yüklenir.
-// KiCanvas tekerleği ve dokunmayı yakaladığı için üstte bir katman durur: tıklanana kadar
-// sayfa normal kayar (scroll-jacking yok); dışarı tıklayınca ya da Esc ile katman geri gelir.
+// Tıklanana kadar sayfanın kaymasını engellemeyen katman ve yükleniyor durumu Viewer'dan gelir.
 // KiCanvas'ın kendi (İngilizce, yalnızca basic'te çıkan) katmanı nooverlay ile kapalı.
 // Renk teması `theme` niteliğiyle seçilemiyor; kopyada varsayılan kicad'a çekildi.
-import Figure from './Figure.astro';
-import { toLocale, useTranslations } from '../../i18n';
+import Viewer from './Viewer.astro';
 
 interface Props {
   /** .kicad_sch / .kicad_pcb adresi: `import sch from './assets/x.kicad_sch?url&no-inline'`. Birden çoksa KiCanvas aralarında geçiş verir. */
@@ -18,19 +16,12 @@ interface Props {
 }
 
 const { src, label, caption, controls = 'basic' } = Astro.props;
-const t = useTranslations(toLocale(Astro.currentLocale));
 ---
-<Figure caption={caption}>
-  <div class="kicad" role="group" aria-label={label} tabindex="-1" data-kicad>
-    <kicanvas-embed controls={controls} controlslist="nooverlay">
-      {[src].flat().map((s) => <kicanvas-source src={s} />)}
-    </kicanvas-embed>
-    <p class="kicad__status" data-kicad-status data-error={t('visual.error')}>{t('visual.loading')}</p>
-    <button type="button" class="kicad__activate" data-kicad-activate>
-      <span class="kicad__hint">{t('kicad.activate')}</span>
-    </button>
-  </div>
-</Figure>
+<Viewer label={label} caption={caption} class="kicad">
+  <kicanvas-embed controls={controls} controlslist="nooverlay">
+    {[src].flat().map((s) => <kicanvas-source src={s} />)}
+  </kicanvas-embed>
+</Viewer>
 
 <style is:global>
   /* KiCanvas arayüz ikonları: yalnızca kullanılan ikonları içeren alt küme. */
@@ -44,15 +35,9 @@ const t = useTranslations(toLocale(Astro.currentLocale));
 </style>
 
 <style>
-  .kicad {
-    position: relative;
-    outline: none;
-    aspect-ratio: 3 / 2;
-    min-height: 24rem; /* tam kontrollerde yan çubuğun bütün düğmeleri sığsın */
-    max-height: 80vh;
-    width: 100%;
-    overflow: hidden;
-    border-radius: var(--radius);
+  /* Tam kontrollerde yan çubuğun bütün düğmeleri sığsın. */
+  :global(.viewer.kicad) {
+    min-height: 24rem;
   }
   kicanvas-embed {
     display: block;
@@ -142,60 +127,11 @@ const t = useTranslations(toLocale(Astro.currentLocale));
     --list-item-disabled-fg: var(--color-muted);
     --grid-outline: var(--color-rule);
   }
-  .kicad__status {
-    position: absolute;
-    inset: 0;
-    display: grid;
-    place-items: center;
-    margin: 0;
-    font-family: var(--font-mono);
-    font-size: var(--text-sm);
-    color: var(--color-muted);
-    background: var(--color-surface);
-    pointer-events: none;
-  }
-  .kicad__status[hidden] {
-    display: none;
-  }
-  .kicad__activate {
-    position: absolute;
-    inset: 0;
-    /* Ortada: KiCanvas'ın alt ve üst araç çubuklarıyla çakışmaz. */
-    display: grid;
-    place-items: center;
-    border: 0;
-    background: transparent;
-    cursor: pointer;
-    font: inherit;
-  }
-  .kicad__activate[hidden] {
-    display: none;
-  }
-  .kicad__hint {
-    padding: var(--space-1) var(--space-3);
-    font-size: var(--text-sm);
-    color: var(--color-text);
-    background: var(--color-surface);
-    border: var(--border);
-    border-radius: var(--radius);
-    transition: border-color var(--motion-duration) var(--motion-ease);
-  }
-  /* Yüklenirken ortada yalnızca durum yazısı görünür (opacity: düğmenin erişilebilir adı kalır). */
-  .kicad__status:not([hidden]) ~ .kicad__activate .kicad__hint {
-    opacity: 0;
-  }
-  .kicad__activate:hover .kicad__hint,
-  .kicad__activate:focus-visible .kicad__hint {
-    border-color: var(--color-accent);
-  }
-  .kicad__activate:focus-visible {
-    outline: 2px solid var(--color-accent);
-    outline-offset: -2px;
-    border-radius: var(--radius);
-  }
 </style>
 
 <script>
+  import { markError, markReady, viewerOf } from './viewer';
+
   const SCRIPT = '/vendor/kicanvas/kicanvas-b031159e.js';
   let loading: Promise<void> | undefined;
 
@@ -211,33 +147,25 @@ const t = useTranslations(toLocale(Astro.currentLocale));
     return loading;
   }
 
-  function setActive(root: HTMLElement, active: boolean) {
-    root.dataset.active = String(active);
-    root.querySelector<HTMLElement>('[data-kicad-activate]')!.hidden = active;
-  }
-
   // Betik bir kez yüklenince sayfadaki bütün görüntüleyiciler dosyalarını okur.
   const observer = new IntersectionObserver(
     (entries) => {
       if (!entries.some((e) => e.isIntersecting)) return;
       observer.disconnect();
-      loadKiCanvas().catch(() => {
-        for (const status of document.querySelectorAll<HTMLElement>('[data-kicad-status]')) {
-          status.textContent = status.dataset.error ?? '';
-        }
+      loadKiCanvas().catch((error) => {
+        for (const embed of document.querySelectorAll('kicanvas-embed')) markError(viewerOf(embed)!, error);
       });
     },
     { rootMargin: '200px' },
   );
 
   function init() {
-    for (const root of document.querySelectorAll<HTMLElement>('[data-kicad]')) {
-      if (root.dataset.ready) continue;
-      root.dataset.ready = 'true';
-      const embed = root.querySelector('kicanvas-embed')!;
-      const status = root.querySelector<HTMLElement>('[data-kicad-status]')!;
+    for (const embed of document.querySelectorAll<HTMLElement>('kicanvas-embed')) {
+      if (embed.dataset.ready) continue;
+      embed.dataset.ready = 'true';
+      const root = viewerOf(embed)!;
       // KiCanvas dosyayı okuyup çizince `loaded` niteliğini koyar.
-      const done = () => embed.hasAttribute('loaded') && (status.hidden = true);
+      const done = () => embed.hasAttribute('loaded') && (markReady(root), true);
       if (!done()) {
         new MutationObserver((_, mo) => done() && mo.disconnect()).observe(embed, {
           attributes: true,
@@ -245,26 +173,8 @@ const t = useTranslations(toLocale(Astro.currentLocale));
         });
       }
       observer.observe(root);
-      root.querySelector('[data-kicad-activate]')!.addEventListener('click', () => {
-        setActive(root, true);
-        root.focus();
-      });
     }
   }
-
-  // Dışarı tıklama ya da Esc etkileşimi kapatır, sayfa yeniden serbestçe kayar.
-  document.addEventListener('pointerdown', (e) => {
-    for (const root of document.querySelectorAll<HTMLElement>('[data-kicad][data-active="true"]')) {
-      if (!root.contains(e.target as Node)) setActive(root, false);
-    }
-  });
-  document.addEventListener('keydown', (e) => {
-    if (e.key !== 'Escape') return;
-    for (const root of document.querySelectorAll<HTMLElement>('[data-kicad][data-active="true"]')) {
-      setActive(root, false);
-      root.querySelector<HTMLElement>('[data-kicad-activate]')!.focus();
-    }
-  });
 
   document.addEventListener('astro:page-load', init);
 </script>

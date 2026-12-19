@@ -1,0 +1,95 @@
+---
+// Etkileşimli görüntüleyicilerin ortak sahnesi (KiCad, Model, ThreeScene, BabylonScene):
+// Figure çerçevesi, "Yükleniyor…" durumu ve tıklayınca etkinleşen katman. Davranış viewer.ts'de.
+import Figure from './Figure.astro';
+import { toLocale, useTranslations } from '../../i18n';
+
+interface Props {
+  label: string;
+  caption?: string;
+  /** Sayfada hangi 3D motorunun yüklendiği; Three.js ve Babylon.js aynı sayfada olursa build durur. */
+  engine?: 'three' | 'babylon';
+  class?: string;
+}
+
+const { label, caption, engine, class: className } = Astro.props;
+const t = useTranslations(toLocale(Astro.currentLocale));
+---
+<Figure caption={caption}>
+  <div class:list={['viewer', className]} role="group" aria-label={label} tabindex="-1" data-viewer data-engine={engine}>
+    <slot />
+    <p class="viewer__status" data-viewer-status data-error={t('visual.error')}>{t('visual.loading')}</p>
+    <button type="button" class="viewer__activate" data-viewer-activate>
+      <span class="viewer__hint">{t('visual.activate')}</span>
+    </button>
+  </div>
+</Figure>
+
+<style>
+  .viewer {
+    position: relative;
+    outline: none;
+    aspect-ratio: 3 / 2;
+    min-height: 18rem;
+    max-height: 80vh;
+    width: 100%;
+    overflow: hidden;
+    border-radius: var(--radius);
+  }
+  .viewer__status {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+    background: var(--color-surface);
+    pointer-events: none;
+  }
+  .viewer__status[hidden] {
+    display: none;
+  }
+  .viewer__activate {
+    position: absolute;
+    inset: 0;
+    /* Ortada: görüntüleyicilerin alt ve üst araç çubuklarıyla çakışmaz. */
+    display: grid;
+    place-items: center;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    font: inherit;
+  }
+  .viewer__activate[hidden] {
+    display: none;
+  }
+  .viewer__hint {
+    padding: var(--space-1) var(--space-3);
+    font-size: var(--text-sm);
+    color: var(--color-text);
+    background: var(--color-surface);
+    border: var(--border);
+    border-radius: var(--radius);
+    transition: border-color var(--motion-duration) var(--motion-ease);
+  }
+  /* Yüklenirken ortada yalnızca durum yazısı görünür (opacity: düğmenin erişilebilir adı kalır). */
+  .viewer__status:not([hidden]) ~ .viewer__activate .viewer__hint {
+    opacity: 0;
+  }
+  .viewer__activate:hover .viewer__hint,
+  .viewer__activate:focus-visible .viewer__hint {
+    border-color: var(--color-accent);
+  }
+  .viewer__activate:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: -2px;
+    border-radius: var(--radius);
+  }
+</style>
+
+<script>
+  import { initViewers } from './viewer';
+  document.addEventListener('astro:page-load', initViewers);
+</script>
