@@ -1,0 +1,106 @@
+---
+title: Example LED board
+summary: A small LED board where every visual component is tried together.
+---
+
+import Mermaid from '../../../components/visual/Mermaid.astro';
+import KiCad from '../../../components/visual/KiCad.astro';
+import Model from '../../../components/visual/Model.astro';
+import ThreeScene from '../../../components/visual/ThreeScene.astro';
+import Chart from '../../../components/visual/Chart.astro';
+import YouTube from '../../../components/visual/YouTube.astro';
+import Board from './scenes/board';
+import sch from './assets/ornek-led.kicad_sch?url&no-inline';
+import pcb from './assets/ornek-led.kicad_pcb?url&no-inline';
+import glb from './assets/ornek-led.opt.glb?url';
+
+This is an **example project**: it shows every visual component of the site on a real project page and does not appear on the live site. Babylon.js is not here: it is never used on the same page as Three.js.
+
+## Goal
+
+A 30 × 14 mm board with a single LED, powered from 5 V. The circuit is simple; the point is to show how a hardware project is told on the site, from schematic to 3D model.
+
+## Flow
+
+<Mermaid
+  label="How the board works: current from the 5 V input passes through the resistor and lights the LED; the capacitor filters input ripple."
+  caption="Current path (Mermaid, flowchart)"
+  code={`
+flowchart TD
+  A[5 V input] --> B[100 nF capacitor]
+  A --> C[330 Ω resistor]
+  C --> D[Green LED]
+  D --> E[Ground]
+  B --> E
+`}
+/>
+
+<Mermaid
+  label="Board states: off without power, LED lit when powered, fault on short circuit."
+  caption="States (Mermaid, state diagram)"
+  code={`
+stateDiagram-v2
+  [*] --> Off
+  Off --> Lit: 5 V applied
+  Lit --> Off: power removed
+  Lit --> Fault: short circuit
+  Fault --> [*]
+`}
+/>
+
+## Schematic and PCB
+
+The schematic and board were drawn in KiCad. Click a viewer to zoom; press Esc to return to the page.
+
+<KiCad src={sch} label="Schematic: 5 V input, 330 Ω resistor, green LED and 100 nF capacitor." caption="Schematic (KiCad)" />
+
+<KiCad src={pcb} controls="full" label="PCB: 30 × 14 mm board with a ground pour on the bottom layer." caption="PCB (KiCad), full controls" />
+
+## 3D model
+
+<Model src={glb} orbit="20deg 50deg auto" label="3D model of the board: resistor, LED, capacitor and a two-pin header on top." caption="3D model (GLB from KiCad)" />
+
+<ThreeScene label="The board in a Three.js scene." caption="The same model in a Three.js scene">
+  <Board client:visible={{ rootMargin: '200px' }} />
+</ThreeScene>
+
+## Measurements
+
+Forward voltage was measured while the LED current was varied from 5 mA to 20 mA.
+
+<Chart
+  label="LED current against forward voltage: voltage rises from 1.8 V to 2.2 V as current increases."
+  caption="Forward voltage (ECharts)"
+  option={{
+    xAxis: { type: 'category', data: ['5', '10', '15', '20'], axisLabel: { formatter: '{value} mA' } },
+    yAxis: { type: 'value', min: 1.6, axisLabel: { formatter: '{value} V' } },
+    series: [{ name: 'Forward voltage', type: 'line', data: [1.96, 2.04, 2.11, 2.18] }],
+  }}
+/>
+
+<Chart
+  label="Current by resistor value: 220 Ω 13 mA, 330 Ω 9 mA, 470 Ω 6 mA."
+  caption="Resistor choice (ECharts)"
+  height="16rem"
+  option={{
+    xAxis: { type: 'category', data: ['220 Ω', '330 Ω', '470 Ω'] },
+    yAxis: { type: 'value', axisLabel: { formatter: '{value} mA' } },
+    series: [{ name: 'Current', type: 'bar', data: [13, 9, 6] }],
+  }}
+/>
+
+| Resistor | Current | Brightness |
+|---|---:|---|
+| 220 Ω | 13 mA | Glaring |
+| 330 Ω | 9 mA | Enough |
+| 470 Ω | 6 mA | Dim |
+
+Resistor calculation:
+
+```text
+R = (5 V − 2.0 V) / 9 mA ≈ 330 Ω
+```
+
+## Video
+
+<YouTube id="aqz-KE-bpKQ" title="Big Buck Bunny (Blender Foundation)" caption="Example video: loads on click" />

@@ -1,0 +1,122 @@
+---
+title: Örnek LED kartı
+summary: Bütün görsel bileşenlerin bir arada denendiği küçük bir LED kartı.
+kind: hardware
+status: done
+started: 2026-12-01
+updated: 2026-12-18
+cover: ./assets/cover.webp
+tags: [led, kicad, bilesenler]
+repo: https://example.com/hexionis/ornek-led-karti
+tech:
+  - { part: ornek-kicad }
+  - { name: Three.js, link: https://threejs.org }
+  - { name: Apache ECharts, link: https://echarts.apache.org }
+materials:
+  - { name: Green LED 0805, qty: 1, price: "₺2" }
+  - { name: 330 Ω resistor 0805, qty: 1, price: "₺0.50" }
+  - { name: 100 nF capacitor 0805, qty: 1, price: "₺0.50" }
+  - { name: 2-pin header, qty: 1 }
+---
+
+import Mermaid from '../../../components/visual/Mermaid.astro';
+import KiCad from '../../../components/visual/KiCad.astro';
+import Model from '../../../components/visual/Model.astro';
+import ThreeScene from '../../../components/visual/ThreeScene.astro';
+import Chart from '../../../components/visual/Chart.astro';
+import YouTube from '../../../components/visual/YouTube.astro';
+import Board from './scenes/board';
+import sch from './assets/ornek-led.kicad_sch?url&no-inline';
+import pcb from './assets/ornek-led.kicad_pcb?url&no-inline';
+import glb from './assets/ornek-led.opt.glb?url';
+
+Bu bir **örnek projedir**: sitenin bütün görsel bileşenlerini gerçek bir proje sayfasında görmek için var, canlı sitede görünmez. Babylon.js burada yok: Three.js ile aynı sayfada kullanılmaz.
+
+## Amaç
+
+5 V ile çalışan, tek LED'li, 30 × 14 mm'lik bir kart. Devre basit; asıl amaç şemadan 3D modele kadar bir donanım projesinin sitede nasıl anlatılacağını göstermek.
+
+## Akış
+
+<Mermaid
+  label="Kartın çalışması: 5 V girişten akım dirençten geçip LED'i yakar; kondansatör girişteki dalgalanmayı süzer."
+  caption="Akım yolu (Mermaid, akış diyagramı)"
+  code={`
+flowchart TD
+  A[5 V giriş] --> B[100 nF kondansatör]
+  A --> C[330 Ω direnç]
+  C --> D[Yeşil LED]
+  D --> E[Toprak]
+  B --> E
+`}
+/>
+
+<Mermaid
+  label="Kartın durumları: güç yokken kapalı, güç gelince LED yanar, kısa devrede sigorta atar."
+  caption="Durumlar (Mermaid, durum diyagramı)"
+  code={`
+stateDiagram-v2
+  [*] --> Kapalı
+  Kapalı --> Yanıyor: 5 V geldi
+  Yanıyor --> Kapalı: güç kesildi
+  Yanıyor --> Arıza: kısa devre
+  Arıza --> [*]
+`}
+/>
+
+## Şema ve PCB
+
+Şema ve kart KiCad'de çizildi. Görüntüleyiciye tıklayınca yakınlaştırılabilir; Esc ile sayfaya dönülür.
+
+<KiCad src={sch} label="Şema: 5 V girişi, 330 Ω direnç, yeşil LED ve 100 nF kondansatör." caption="Şema (KiCad)" />
+
+<KiCad src={pcb} controls="full" label="PCB: 30 × 14 mm kart, alt katmanda toprak dolgusu." caption="PCB (KiCad), tam kontroller" />
+
+## 3D model
+
+<Model src={glb} orbit="20deg 50deg auto" label="Kartın 3D modeli: üstte direnç, LED, kondansatör ve iki pinli başlık." caption="3D model (KiCad'den GLB)" />
+
+<ThreeScene label="Kart, Three.js sahnesinde." caption="Aynı model, Three.js sahnesinde">
+  <Board client:visible={{ rootMargin: '200px' }} />
+</ThreeScene>
+
+## Ölçümler
+
+LED akımı 5 mA ile 20 mA arasında değiştirilerek ileri gerilim ölçüldü.
+
+<Chart
+  label="LED akımı ile ileri gerilim: akım arttıkça gerilim 1,8 V'tan 2,2 V'a çıkıyor."
+  caption="İleri gerilim (ECharts)"
+  option={{
+    xAxis: { type: 'category', data: ['5', '10', '15', '20'], axisLabel: { formatter: '{value} mA' } },
+    yAxis: { type: 'value', min: 1.6, axisLabel: { formatter: '{value} V' } },
+    series: [{ name: 'İleri gerilim', type: 'line', data: [1.96, 2.04, 2.11, 2.18] }],
+  }}
+/>
+
+<Chart
+  label="Direnç değerine göre akım: 220 Ω 13 mA, 330 Ω 9 mA, 470 Ω 6 mA."
+  caption="Direnç seçimi (ECharts)"
+  height="16rem"
+  option={{
+    xAxis: { type: 'category', data: ['220 Ω', '330 Ω', '470 Ω'] },
+    yAxis: { type: 'value', axisLabel: { formatter: '{value} mA' } },
+    series: [{ name: 'Akım', type: 'bar', data: [13, 9, 6] }],
+  }}
+/>
+
+| Direnç | Akım | Parlaklık |
+|---|---:|---|
+| 220 Ω | 13 mA | Göz alıyor |
+| 330 Ω | 9 mA | Yeterli |
+| 470 Ω | 6 mA | Soluk |
+
+Direnç hesabı:
+
+```text
+R = (5 V − 2,0 V) / 9 mA ≈ 330 Ω
+```
+
+## Video
+
+<YouTube id="aqz-KE-bpKQ" title="Big Buck Bunny (Blender Foundation)" caption="Örnek video: tıklayınca yüklenir" />
