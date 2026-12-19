@@ -4,6 +4,9 @@ title: Bileşen testi
 translated: false
 ---
 import Mermaid from '../../components/visual/Mermaid.astro';
+import KiCad from '../../components/visual/KiCad.astro';
+import sch from './_assets/ornek-led.kicad_sch?url&no-inline';
+import pcb from './_assets/ornek-led.kicad_pcb?url&no-inline';
 
 # Bileşen testi
 
@@ -83,4 +86,26 @@ erDiagram
     float value
   }
 `}
+/>
+
+## KiCad
+
+<KiCad
+  src={sch}
+  label="Örnek LED devresinin şeması: 5 V girişi, 330 Ω direnç, yeşil LED ve 100 nF kondansatör."
+  caption="Şema (.kicad_sch), temel kontroller"
+/>
+
+<KiCad
+  src={pcb}
+  controls="full"
+  label="Örnek LED devresinin PCB'si: 30 × 14 mm kart, alt katmanda toprak dolgusu."
+  caption="PCB (.kicad_pcb), tam kontroller"
+/>
+
+<KiCad
+  src={[sch, pcb]}
+  controls="full"
+  label="Örnek LED devresi: şema ve PCB tek görüntüleyicide."
+  caption="Şema ve PCB birlikte"
 />

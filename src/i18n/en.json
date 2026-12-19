@@ -60,5 +60,8 @@
   "table.projects": "Projects",
   "part.facts": "Part details",
   "tag.label": "Tag",
-  "tag.intro": "Projects with this tag."
+  "tag.intro": "Projects with this tag.",
+  "visual.loading": "Loading…",
+  "visual.error": "Couldn’t load.",
+  "kicad.activate": "Click to explore"
 }

@@ -1,0 +1,270 @@
+---
+// KiCad şema ve PCB görüntüleyici (KiCanvas). Kopya dosyalar scripts/vendor-kicanvas.mjs ile gelir.
+// Betik yalnızca bu bileşeni içeren sayfalarda ve görüntüleyici ekrana yaklaşınca yüklenir.
+// KiCanvas tekerleği ve dokunmayı yakaladığı için üstte bir katman durur: tıklanana kadar
+// sayfa normal kayar (scroll-jacking yok); dışarı tıklayınca ya da Esc ile katman geri gelir.
+// KiCanvas'ın kendi (İngilizce, yalnızca basic'te çıkan) katmanı nooverlay ile kapalı.
+// Renk teması `theme` niteliğiyle seçilemiyor; kopyada varsayılan kicad'a çekildi.
+import Figure from './Figure.astro';
+import { toLocale, useTranslations } from '../../i18n';
+
+interface Props {
+  /** .kicad_sch / .kicad_pcb adresi: `import sch from './assets/x.kicad_sch?url&no-inline'`. Birden çoksa KiCanvas aralarında geçiş verir. */
+  src: string | string[];
+  label: string;
+  caption?: string;
+  /** basic: yakınlaştırma ve tam ekran düğmeleri; full: katman, parça ve ağ panelleri de. */
+  controls?: 'basic' | 'full';
+}
+
+const { src, label, caption, controls = 'basic' } = Astro.props;
+const t = useTranslations(toLocale(Astro.currentLocale));
+---
+<Figure caption={caption}>
+  <div class="kicad" role="group" aria-label={label} tabindex="-1" data-kicad>
+    <kicanvas-embed controls={controls} controlslist="nooverlay">
+      {[src].flat().map((s) => <kicanvas-source src={s} />)}
+    </kicanvas-embed>
+    <p class="kicad__status" data-kicad-status data-error={t('visual.error')}>{t('visual.loading')}</p>
+    <button type="button" class="kicad__activate" data-kicad-activate>
+      <span class="kicad__hint">{t('kicad.activate')}</span>
+    </button>
+  </div>
+</Figure>
+
+<style is:global>
+  /* KiCanvas arayüz ikonları: yalnızca kullanılan ikonları içeren alt küme. */
+  @font-face {
+    font-family: 'Material Symbols Outlined';
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    src: url('/vendor/kicanvas/material-symbols-b031159e.woff2') format('woff2');
+  }
+</style>
+
+<style>
+  .kicad {
+    position: relative;
+    outline: none;
+    aspect-ratio: 3 / 2;
+    min-height: 24rem; /* tam kontrollerde yan çubuğun bütün düğmeleri sığsın */
+    max-height: 80vh;
+    width: 100%;
+    overflow: hidden;
+    border-radius: var(--radius);
+  }
+  kicanvas-embed {
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    /* KiCanvas arayüzü (çizim değil) site token'larıyla: varsayılanı mor-turkuaz gradyanlar.
+       Değişkenler embed'in :host'unda tanımlı; dışarıdan verilen değer onları geçersiz kılar. */
+    --transition-time-very-short: var(--motion-duration);
+    --transition-time-short: var(--motion-duration);
+    --transition-time-medium: var(--motion-duration-page);
+    --bg: var(--color-surface);
+    --fg: var(--color-text);
+    --tooltip-bg: var(--color-text);
+    --tooltip-fg: var(--color-surface);
+    --tooltip-border: var(--border);
+    --scrollbar-bg: var(--color-surface);
+    --scrollbar-fg: var(--color-rule);
+    --scrollbar-hover-bg: var(--color-surface);
+    --scrollbar-hover-fg: var(--color-muted);
+    --scrollbar-active-fg: var(--color-muted);
+    --activity-bar-bg: var(--color-surface);
+    --activity-bar-fg: var(--color-muted);
+    --activity-bar-active-bg: var(--color-bg);
+    --activity-bar-active-fg: var(--color-accent);
+    --resizer-bg: var(--color-rule);
+    --resizer-active-bg: var(--color-accent);
+    --panel-bg: var(--color-surface);
+    --panel-fg: var(--color-text);
+    --panel-border: var(--border);
+    --panel-title-bg: var(--color-bg);
+    --panel-title-fg: var(--color-text);
+    --panel-title-border: var(--border);
+    --panel-title-button-bg: transparent;
+    --panel-title-button-fg: var(--color-muted);
+    --panel-title-button-hover-bg: transparent;
+    --panel-title-button-hover-fg: var(--color-accent);
+    --panel-title-button-disabled-fg: var(--color-rule);
+    --panel-subtitle-bg: var(--color-bg);
+    --panel-subtitle-fg: var(--color-muted);
+    --dropdown-bg: var(--color-surface);
+    --dropdown-fg: var(--color-text);
+    --dropdown-hover-bg: var(--color-bg);
+    --dropdown-hover-fg: var(--color-accent);
+    --dropdown-active-bg: var(--color-bg);
+    --dropdown-active-fg: var(--color-accent);
+    --button-bg: var(--color-accent);
+    --button-fg: var(--color-surface);
+    --button-hover-bg: var(--color-accent);
+    --button-hover-fg: var(--color-surface);
+    --button-focus-outline: 2px solid var(--color-accent);
+    --button-selected-bg: var(--color-accent);
+    --button-selected-fg: var(--color-surface);
+    --button-disabled-bg: var(--color-surface);
+    --button-disabled-fg: var(--color-muted);
+    --button-outline-bg: var(--color-surface);
+    --button-outline-fg: var(--color-text);
+    --button-outline-hover-bg: var(--color-surface);
+    --button-outline-hover-fg: var(--color-accent);
+    --button-toolbar-bg: var(--color-surface);
+    --button-toolbar-fg: var(--color-text);
+    --button-toolbar-hover-bg: var(--color-surface);
+    --button-toolbar-hover-fg: var(--color-accent);
+    --button-toolbar-disabled-bg: var(--color-surface);
+    --button-toolbar-disabled-fg: var(--color-muted);
+    --button-toolbar-alt-bg: var(--color-surface);
+    --button-toolbar-alt-hover-bg: var(--color-surface);
+    --button-toolbar-alt-hover-fg: var(--color-accent);
+    --button-menu-fg: var(--color-text);
+    --button-menu-hover-fg: var(--color-accent);
+    --button-menu-disabled-fg: var(--color-muted);
+    --input-bg: var(--color-surface);
+    --input-fg: var(--color-text);
+    --input-border: var(--border);
+    --input-accent: var(--color-accent);
+    --input-focus-outline: 2px solid var(--color-accent);
+    --input-placeholder: var(--color-muted);
+    --input-range-bg: var(--color-rule);
+    --input-range-fg: var(--color-text);
+    --input-range-hover-bg: var(--color-accent);
+    --list-item-bg: transparent;
+    --list-item-fg: var(--color-text);
+    --list-item-hover-bg: var(--color-bg);
+    --list-item-hover-fg: var(--color-accent);
+    --list-item-active-bg: var(--color-bg);
+    --list-item-active-fg: var(--color-accent);
+    --list-item-disabled-fg: var(--color-muted);
+    --grid-outline: var(--color-rule);
+  }
+  .kicad__status {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+    background: var(--color-surface);
+    pointer-events: none;
+  }
+  .kicad__status[hidden] {
+    display: none;
+  }
+  .kicad__activate {
+    position: absolute;
+    inset: 0;
+    /* Ortada: KiCanvas'ın alt ve üst araç çubuklarıyla çakışmaz. */
+    display: grid;
+    place-items: center;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    font: inherit;
+  }
+  .kicad__activate[hidden] {
+    display: none;
+  }
+  .kicad__hint {
+    padding: var(--space-1) var(--space-3);
+    font-size: var(--text-sm);
+    color: var(--color-text);
+    background: var(--color-surface);
+    border: var(--border);
+    border-radius: var(--radius);
+    transition: border-color var(--motion-duration) var(--motion-ease);
+  }
+  /* Yüklenirken ortada yalnızca durum yazısı görünür (opacity: düğmenin erişilebilir adı kalır). */
+  .kicad__status:not([hidden]) ~ .kicad__activate .kicad__hint {
+    opacity: 0;
+  }
+  .kicad__activate:hover .kicad__hint,
+  .kicad__activate:focus-visible .kicad__hint {
+    border-color: var(--color-accent);
+  }
+  .kicad__activate:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: -2px;
+    border-radius: var(--radius);
+  }
+</style>
+
+<script>
+  const SCRIPT = '/vendor/kicanvas/kicanvas-b031159e.js';
+  let loading: Promise<void> | undefined;
+
+  function loadKiCanvas(): Promise<void> {
+    loading ??= new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.type = 'module';
+      s.src = SCRIPT;
+      s.onload = () => resolve();
+      s.onerror = () => reject(new Error('KiCanvas yüklenemedi'));
+      document.head.append(s);
+    });
+    return loading;
+  }
+
+  function setActive(root: HTMLElement, active: boolean) {
+    root.dataset.active = String(active);
+    root.querySelector<HTMLElement>('[data-kicad-activate]')!.hidden = active;
+  }
+
+  // Betik bir kez yüklenince sayfadaki bütün görüntüleyiciler dosyalarını okur.
+  const observer = new IntersectionObserver(
+    (entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      observer.disconnect();
+      loadKiCanvas().catch(() => {
+        for (const status of document.querySelectorAll<HTMLElement>('[data-kicad-status]')) {
+          status.textContent = status.dataset.error ?? '';
+        }
+      });
+    },
+    { rootMargin: '200px' },
+  );
+
+  function init() {
+    for (const root of document.querySelectorAll<HTMLElement>('[data-kicad]')) {
+      if (root.dataset.ready) continue;
+      root.dataset.ready = 'true';
+      const embed = root.querySelector('kicanvas-embed')!;
+      const status = root.querySelector<HTMLElement>('[data-kicad-status]')!;
+      // KiCanvas dosyayı okuyup çizince `loaded` niteliğini koyar.
+      const done = () => embed.hasAttribute('loaded') && (status.hidden = true);
+      if (!done()) {
+        new MutationObserver((_, mo) => done() && mo.disconnect()).observe(embed, {
+          attributes: true,
+          attributeFilter: ['loaded'],
+        });
+      }
+      observer.observe(root);
+      root.querySelector('[data-kicad-activate]')!.addEventListener('click', () => {
+        setActive(root, true);
+        root.focus();
+      });
+    }
+  }
+
+  // Dışarı tıklama ya da Esc etkileşimi kapatır, sayfa yeniden serbestçe kayar.
+  document.addEventListener('pointerdown', (e) => {
+    for (const root of document.querySelectorAll<HTMLElement>('[data-kicad][data-active="true"]')) {
+      if (!root.contains(e.target as Node)) setActive(root, false);
+    }
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    for (const root of document.querySelectorAll<HTMLElement>('[data-kicad][data-active="true"]')) {
+      setActive(root, false);
+      root.querySelector<HTMLElement>('[data-kicad-activate]')!.focus();
+    }
+  });
+
+  document.addEventListener('astro:page-load', init);
+</script>

@@ -60,5 +60,8 @@
   "table.projects": "Projeler",
   "part.facts": "Parça bilgileri",
   "tag.label": "Etiket",
-  "tag.intro": "Bu etiketi taşıyan projeler."
+  "tag.intro": "Bu etiketi taşıyan projeler.",
+  "visual.loading": "Yükleniyor…",
+  "visual.error": "Yüklenemedi.",
+  "kicad.activate": "İncelemek için tıkla"
 }

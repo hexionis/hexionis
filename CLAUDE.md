@@ -76,6 +76,7 @@ hexionis/
 ├── wrangler.jsonc
 ├── astro.config.mjs
 ├── scripts/
+│   ├── vendor-kicanvas.mjs      # KiCanvas kopyasını sabit sürümden üretir (build'de çalışmaz)
 │   └── optimize-models.mjs      # Faz 4: GLB sıkıştırma + 25 MiB kontrolü
 ├── src/
 │   ├── content.config.ts        # içerik şemaları (Faz 3)
@@ -102,6 +103,8 @@ hexionis/
 - Parça adları ve türleri (`parts/*.yaml`, malzeme ve teknoloji listelerindeki serbest adlar) İngilizce yazılır, iki dilde aynı gösterilir.
 - Görsel bileşenler `src/components/visual/` altında, hepsi ortak `Figure` çerçevesinde. Test sayfası: `/test/components/`.
   - `<Mermaid code={`...`} label="…" caption="…" />`: build sırasında SVG (beautiful-mermaid), JavaScript yok. Türler: flowchart, stateDiagram, sequenceDiagram, classDiagram, erDiagram, xychart. Mobilde okunur kalması için dar (TD) yön tercih edilir. Hatalı diyagram build'i durdurur.
+  - `<KiCad src={sch} label="…" caption="…" controls="basic|full" />`: KiCanvas ile şema/PCB. Dosya `import sch from './assets/x.kicad_sch?url&no-inline'` ile alınır; `src` dizi olursa dosyalar arasında geçilir. Betik yalnızca görüntüleyici ekrana yaklaşınca yüklenir; tıklanana kadar sayfa kayar (Esc ya da dışarı tıklama bırakır).
+  - KiCanvas npm'de yok: `public/vendor/kicanvas/` kopyası `node scripts/vendor-kicanvas.mjs` ile sabit commit + sha256'dan üretilir ve yamalanır (Google Fonts yok, kicad teması, PCB arka planı ve ilk yakınlaştırma, düğme adları; ayrıntı `SOURCES.md`). Elle düzenlenmez; güncelleme bilinçli yapılır.
 
 ## Kurallar (PLAN bölüm 7)
 
