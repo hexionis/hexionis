@@ -5,5 +5,7 @@
   // Yalnızca statik dosyalar: Worker script (main) yok.
   "assets": {
     "directory": "./dist"
-  }
+  },
+  // Worker Previews (npx wrangler preview) bu bloğu ister. Önizlemeye özel ayar yok.
+  "previews": {}
 }
