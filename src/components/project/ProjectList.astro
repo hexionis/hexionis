@@ -5,16 +5,19 @@ import ProjectCard from './ProjectCard.astro';
 
 interface Props {
   projects: ProjectSummary[];
+  // Filtrede gösterilecek durumlar (Fikirler sayfası yalnızca fikir ve planlananları gösterir)
+  statuses?: ProjectStatus[];
+  // Liste boşken gösterilecek metin
+  empty?: string;
 }
 
-const { projects } = Astro.props;
 const t = useTranslations(toLocale(Astro.currentLocale));
+const { projects, statuses = ['idea', 'planned', 'in-progress', 'done', 'abandoned'], empty = t('projects.empty') } = Astro.props;
 const kinds: ProjectKind[] = ['software', 'hardware'];
-const statuses: ProjectStatus[] = ['idea', 'planned', 'in-progress', 'done', 'abandoned'];
 ---
 {
   projects.length === 0 ? (
-    <p class="empty">{t('projects.empty')}</p>
+    <p class="empty">{empty}</p>
   ) : (
     <div class="project-list" data-project-list>
       <!-- Filtre JavaScript ile çalışır; JavaScript yoksa gizli kalır ve bütün projeler görünür.

@@ -83,5 +83,9 @@
   "rss.title": "Hexionis project notes",
   "rss.description": "Notes from software and hardware projects, newest first.",
   "rss.project": "Project",
-  "footer.subscribe": "Subscribe"
+  "footer.subscribe": "Subscribe",
+  "nav.ideas": "Ideas",
+  "ideas.title": "Ideas",
+  "ideas.intro": "Projects not started yet: things on my mind and things waiting their turn. Once started, they move to Projects.",
+  "ideas.empty": "No ideas waiting right now."
 }

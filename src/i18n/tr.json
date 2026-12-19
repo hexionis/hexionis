@@ -83,5 +83,9 @@
   "rss.title": "Hexionis proje notları",
   "rss.description": "Yazılım ve donanım projelerinin notları, yeniden eskiye.",
   "rss.project": "Proje",
-  "footer.subscribe": "Abone ol"
+  "footer.subscribe": "Abone ol",
+  "nav.ideas": "Fikirler",
+  "ideas.title": "Fikirler",
+  "ideas.intro": "Henüz başlamamış projeler: aklımdakiler ve sırada bekleyenler. Başlayınca Projeler'e geçerler.",
+  "ideas.empty": "Şu an bekleyen fikir yok."
 }

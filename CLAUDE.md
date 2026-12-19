@@ -100,6 +100,7 @@ hexionis/
 - Projenin `tr.mdx`'i bütün alanları taşır; `en.mdx`'te yalnızca `title` ve `summary` olur. Notlarda TR `title` + `date`, EN yalnızca `title`.
 - Bilinmeyen alan, geçersiz değer, var olmayan parça referansı ya da dosya adıyla uyuşmayan parça `id`'si build'i durdurur.
 - `ornek-` ile başlayan proje klasörleri ve parça dosyaları örnek içeriktir: yerelde ve branch önizlemelerinde görünür, `main` build'inde (canlı) dışarıda kalır.
+- Fikirler: `/ideas/` (EN `/en/ideas/`), üst menüde. Ayrı içerik türü yok: durumu `idea` ya da `planned` olan projeleri listeler; proje başlayınca durumu değişir ve buradan çıkar.
 - Adresler iki dilde İngilizce: `/projects/<ad>/`, `/projects/<ad>/notes/<not>/`, `/parts/<id>/`, `/tags/<etiket>/` (EN'de `/en/` önekiyle).
 - Parça adları ve türleri (`parts/*.yaml`, malzeme ve teknoloji listelerindeki serbest adlar) İngilizce yazılır, iki dilde aynı gösterilir.
 - Arama: Pagefind, `/search/` ve `/en/search/` (açılır pencere yok). Dizin `npm run build`'in sonunda oluşur ve dile göre ayrıdır (`<html lang>`); `npm run dev`'de arama çalışmaz, `npm run build && npm run preview` ile denenir. Dizine yalnızca `Base`'e `searchable` verilen sayfalar (proje, not, parça) girer; gezinme ve etiket metinleri `data-pagefind-ignore` ile dışarıda (geri bağlantıları, bilgi föyü etiketleri, tablo başlıkları, görsel bileşenlerin içi). Arayüz yalnızca `--pf-*` değişkenleriyle, token'lardan biçimlenir.

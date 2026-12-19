@@ -1,0 +1,21 @@
+---
+import Base from '../../../layouts/Base.astro';
+import ProjectList from '../../../components/project/ProjectList.astro';
+import { toLocale, useTranslations } from '../../../i18n';
+import { getProjects, toSummary } from '../../../lib/projects';
+
+// Fikirler: henüz başlamamış projeler (durumu "fikir" ya da "planlandı").
+// Ayrı içerik türü yok; başlayınca durumu değişir ve buradan çıkar.
+const locale = toLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+const projects = (await getProjects(locale))
+  .filter((p) => p.entry.data.status === 'idea' || p.entry.data.status === 'planned')
+  .map((p) => toSummary(locale, p));
+---
+<Base title={`${t('ideas.title')} · Hexionis`} width="wide">
+  <header class="page-head">
+    <h1>{t('ideas.title')}</h1>
+    <p>{t('ideas.intro')}</p>
+  </header>
+  <ProjectList projects={projects} statuses={['idea', 'planned']} empty={t('ideas.empty')} />
+</Base>
