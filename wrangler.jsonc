@@ -1,0 +1,9 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "hexionis",
+  "compatibility_date": "2026-12-19",
+  // Yalnızca statik dosyalar: Worker script (main) yok.
+  "assets": {
+    "directory": "./dist"
+  }
+}
