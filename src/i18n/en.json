@@ -1,4 +1,11 @@
 {
   "site.title": "Hexionis",
-  "status.underConstruction": "Under construction"
+  "status.underConstruction": "Under construction",
+  "a11y.skipToContent": "Skip to content",
+  "nav.label": "Site menu",
+  "lang.label": "Language",
+  "lang.tr": "Türkçe",
+  "lang.en": "English",
+  "theme.toggle": "Toggle theme",
+  "footer.source": "Source code"
 }

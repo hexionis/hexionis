@@ -87,7 +87,7 @@ hexionis/
 │   │   └── parts/               # ortak parça ve teknoloji kayıtları (*.yaml)
 │   ├── styles/tokens.css        # tek tasarım sistemi (Faz 2)
 │   ├── components/
-│   ├── layouts/                 # Base.astro şimdilik geçici (Faz 2'de yenilenir)
+│   ├── layouts/                 # Base.astro: sayfa iskeleti (menü, alt bilgi, geçişler)
 │   ├── i18n/                    # tr.json, en.json, index.ts
 │   └── pages/
 └── public/

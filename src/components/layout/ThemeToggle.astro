@@ -1,0 +1,50 @@
+---
+import { toLocale, useTranslations } from '../../i18n';
+
+const t = useTranslations(toLocale(Astro.currentLocale));
+---
+<button class="theme-toggle" type="button" aria-label={t('theme.toggle')} data-theme-toggle>
+  <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+    <circle cx="12" cy="12" r="8"></circle>
+    <path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"></path>
+  </svg>
+</button>
+
+<script>
+  // Tıklama belgeye bağlanır: üst menü sayfa geçişlerinde değişse de çalışır.
+  document.addEventListener('click', (event) => {
+    if (!(event.target instanceof Element) || !event.target.closest('[data-theme-toggle]')) return;
+    const root = document.documentElement;
+    const system = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    const current = root.dataset.theme ?? system;
+    const next = current === 'dark' ? 'light' : 'dark';
+    if (next === system) {
+      // Sistemle aynıysa kayıt silinir, site yeniden sistem tercihini izler.
+      delete root.dataset.theme;
+      localStorage.removeItem('theme');
+    } else {
+      root.dataset.theme = next;
+      localStorage.setItem('theme', next);
+    }
+  });
+</script>
+
+<style>
+  .theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--tap-min);
+    height: var(--tap-min);
+    padding: 0;
+    background: transparent;
+    border: var(--border);
+    border-radius: var(--radius);
+    color: var(--color-text);
+    cursor: pointer;
+    transition: border-color var(--motion-duration) var(--motion-ease);
+  }
+  .theme-toggle:hover {
+    border-color: var(--color-muted);
+  }
+</style>

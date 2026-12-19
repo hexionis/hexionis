@@ -6,31 +6,78 @@ import '@fontsource/ibm-plex-mono/latin-ext-400.css';
 import '@fontsource/ibm-plex-mono/latin-500.css';
 import '@fontsource/ibm-plex-mono/latin-ext-500.css';
 import '../styles/tokens.css';
-import { toLocale } from '../i18n';
+import { ClientRouter } from 'astro:transitions';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+import { toLocale, useTranslations } from '../i18n';
 
 interface Props {
   title?: string;
-  // MDX sayfaları `layout` ile kullanıldığında başlık frontmatter'dan gelir
-  frontmatter?: { title?: string };
+  // prose: okuma genişliği (60–75 karakter); wide: içerik genişliği (ana sayfa, listeler)
+  width?: 'prose' | 'wide';
+  // Sayfanın öbür dilde karşılığı var mı? Yoksa dil değiştirici öbür dilin ana sayfasına gider.
+  translated?: boolean;
+  // MDX sayfaları `layout` ile kullanıldığında değerler frontmatter'dan gelir
+  frontmatter?: { title?: string; width?: 'prose' | 'wide'; translated?: boolean };
 }
 
-const { title = Astro.props.frontmatter?.title ?? 'Hexionis' } = Astro.props;
-const lang = toLocale(Astro.currentLocale);
+const fm = Astro.props.frontmatter;
+const {
+  title = fm?.title ?? 'Hexionis',
+  width = fm?.width ?? 'prose',
+  translated = fm?.translated ?? true,
+} = Astro.props;
+const locale = toLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+
+// Tek hareket dili (PLAN 2.3.5): süre ve eğri tokens.css'ten gelir.
+const pageIn = { name: 'hx-page-in', duration: 'var(--motion-duration-page)', easing: 'var(--motion-ease)', fillMode: 'both' };
+const pageOut = { name: 'hx-page-out', duration: 'var(--motion-duration)', easing: 'var(--motion-ease)', fillMode: 'both' };
+const pageMotion = {
+  forwards: { old: pageOut, new: pageIn },
+  backwards: { old: pageOut, new: pageIn },
+};
 ---
 <!doctype html>
-<html lang={lang}>
+<html lang={locale}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
+    <script is:inline>
+      // Kayıtlı tema tercihi boyamadan önce uygulanır (yanıp sönme olmaz).
+      (() => {
+        const theme = localStorage.getItem('theme');
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+      })();
+    </script>
+    <ClientRouter />
   </head>
   <body>
-    <slot />
+    <a class="skip-link" href="#main">{t('a11y.skipToContent')}</a>
+    <Header translated={translated} />
+    <main id="main" class:list={['page', `page--${width}`]} transition:animate={pageMotion}>
+      <slot />
+    </main>
+    <Footer />
   </body>
 </html>
 
+<script>
+  // Sayfa geçişinde: tema seçimi yeni sayfaya taşınır; kalıcı üst menüdeki
+  // sayfaya bağlı parçalar (dil bağlantıları) yeni sayfadakiyle güncellenir.
+  document.addEventListener('astro:before-swap', (event) => {
+    const theme = document.documentElement.dataset.theme;
+    if (theme) event.newDocument.documentElement.dataset.theme = theme;
+    for (const el of document.querySelectorAll<HTMLElement>('[data-swap-content]')) {
+      const next = event.newDocument.querySelector(`[data-swap-content="${el.dataset.swapContent}"]`);
+      if (next) el.innerHTML = next.innerHTML;
+    }
+  });
+</script>
+
 <style is:global>
-  /* Temel stil: değerler tokens.css'ten gelir. Sayfa düzeni (menü, alt bilgi) Faz 2 / Adım 3'te. */
+  /* Temel stil: değerler tokens.css'ten gelir. */
   html {
     background: var(--color-bg);
     color: var(--color-text);
@@ -39,17 +86,74 @@ const lang = toLocale(Astro.currentLocale);
     line-height: var(--leading-body);
   }
   body {
-    max-width: var(--measure);
-    margin: 0 auto;
-    padding: var(--space-6) var(--gutter);
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+    margin: 0;
     font-size: var(--text-body);
   }
   a {
     color: var(--color-accent);
   }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
   code,
   kbd,
   pre {
     font-family: var(--font-mono);
+  }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .skip-link {
+    position: absolute;
+    top: var(--space-2);
+    left: var(--space-2);
+    z-index: 10;
+    padding: var(--space-2) var(--space-3);
+    background: var(--color-surface);
+    border: var(--border);
+    border-radius: var(--radius);
+    transform: translateY(-200%);
+  }
+  .skip-link:focus {
+    transform: none;
+  }
+
+  .page {
+    flex: 1;
+    box-sizing: border-box;
+    width: 100%;
+    margin: 0 auto;
+    padding: var(--space-8) var(--gutter) var(--space-9);
+  }
+  .page--prose {
+    max-width: calc(var(--measure) + 2 * var(--gutter));
+  }
+  .page--wide {
+    max-width: calc(var(--content-max) + 2 * var(--gutter));
+  }
+  .page > :first-child {
+    margin-top: 0;
+  }
+
+  /* Sayfa geçişi: eski içerik solar, yeni içerik kısa bir kaymayla gelir. */
+  @keyframes hx-page-out {
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes hx-page-in {
+    from {
+      opacity: 0;
+      transform: translateY(var(--motion-shift));
+    }
   }
 </style>

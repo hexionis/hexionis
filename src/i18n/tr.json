@@ -1,4 +1,11 @@
 {
   "site.title": "Hexionis",
-  "status.underConstruction": "Yapım aşamasında"
+  "status.underConstruction": "Yapım aşamasında",
+  "a11y.skipToContent": "İçeriğe geç",
+  "nav.label": "Site menüsü",
+  "lang.label": "Dil",
+  "lang.tr": "Türkçe",
+  "lang.en": "English",
+  "theme.toggle": "Temayı değiştir",
+  "footer.source": "Kaynak kodu"
 }

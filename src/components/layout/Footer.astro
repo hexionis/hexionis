@@ -1,0 +1,38 @@
+---
+import { toLocale, useTranslations } from '../../i18n';
+
+const t = useTranslations(toLocale(Astro.currentLocale));
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© {year} hexionis</span>
+    <a href="https://github.com/hexionis/hexionis">{t('footer.source')}</a>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: var(--border);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+  }
+  .site-footer__inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-3);
+    max-width: var(--content-max);
+    margin: 0 auto;
+    padding: var(--space-5) var(--gutter);
+  }
+  a {
+    color: var(--color-muted);
+    transition: color var(--motion-duration) var(--motion-ease);
+  }
+  a:hover {
+    color: var(--color-text);
+  }
+</style>

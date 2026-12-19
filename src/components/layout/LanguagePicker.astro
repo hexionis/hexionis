@@ -1,0 +1,61 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { toLocale, useTranslations, type Locale } from '../../i18n';
+
+interface Props {
+  // Sayfanın öbür dilde karşılığı yoksa öbür dilin ana sayfasına gidilir.
+  translated: boolean;
+}
+
+const { translated } = Astro.props;
+const locale = toLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+const locales: Locale[] = ['tr', 'en'];
+
+// Dil önekini atılmış yol: "/en/test/" → "test/"
+const path = Astro.url.pathname.replace(/^\/en(\/|$)/, '/').replace(/^\//, '');
+const hrefFor = (target: Locale) => getRelativeLocaleUrl(target, translated ? path : '');
+---
+<!-- Üst menü sayfalar arasında kalıcıdır; bu blok her geçişte yeni sayfadakiyle güncellenir. -->
+<div class="lang" role="group" aria-label={t('lang.label')} data-swap-content="lang-picker">
+  {
+    locales.map((l) =>
+      l === locale ? (
+        <span class="lang__item lang__item--current" aria-current="true">
+          {l.toUpperCase()}
+          <span class="sr-only"> — {t(`lang.${l}`)}</span>
+        </span>
+      ) : (
+        <a class="lang__item" href={hrefFor(l)} hreflang={l} lang={l}>
+          {l.toUpperCase()}
+          <span class="sr-only"> — {t(`lang.${l}`)}</span>
+        </a>
+      ),
+    )
+  }
+</div>
+
+<style>
+  .lang {
+    display: flex;
+    align-items: center;
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+  }
+  .lang__item {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-min);
+    padding: 0 var(--space-2);
+    color: var(--color-muted);
+    text-decoration: none;
+    transition: color var(--motion-duration) var(--motion-ease);
+  }
+  a.lang__item:hover {
+    color: var(--color-text);
+  }
+  .lang__item--current {
+    color: var(--color-text);
+    font-weight: var(--weight-medium);
+  }
+</style>

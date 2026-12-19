@@ -1,0 +1,52 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { toLocale } from '../../i18n';
+import LanguagePicker from './LanguagePicker.astro';
+import ThemeToggle from './ThemeToggle.astro';
+
+interface Props {
+  translated: boolean;
+}
+
+const locale = toLocale(Astro.currentLocale);
+---
+<!-- Sayfa geçişlerinde yerinde kalır (PLAN 2.3.3). Dil değişince yeni dildeki menü gelir. -->
+<header class="site-header" transition:persist={`header-${locale}`}>
+  <div class="site-header__inner">
+    <a class="wordmark" href={getRelativeLocaleUrl(locale, '')}>hexionis</a>
+    <!-- Menü bağlantıları (Projeler, Notlar, Parçalar) sayfaları gelince Faz 3'te eklenir. -->
+    <div class="site-header__tools">
+      <LanguagePicker translated={Astro.props.translated} />
+      <ThemeToggle />
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    border-bottom: var(--border);
+    background: var(--color-bg);
+  }
+  .site-header__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3) var(--space-5);
+    max-width: var(--content-max);
+    margin: 0 auto;
+    padding: var(--space-2) var(--gutter);
+  }
+  .wordmark {
+    font-family: var(--font-mono);
+    font-size: var(--text-md);
+    font-weight: var(--weight-medium);
+    color: var(--color-text);
+    text-decoration: none;
+  }
+  .site-header__tools {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+</style>
