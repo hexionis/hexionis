@@ -1,0 +1,161 @@
+---
+import { toLocale, useTranslations } from '../../i18n';
+import type { ProjectKind, ProjectStatus, ProjectSummary } from '../../lib/content';
+import ProjectCard from './ProjectCard.astro';
+
+interface Props {
+  projects: ProjectSummary[];
+}
+
+const { projects } = Astro.props;
+const t = useTranslations(toLocale(Astro.currentLocale));
+const kinds: ProjectKind[] = ['software', 'hardware'];
+const statuses: ProjectStatus[] = ['idea', 'planned', 'in-progress', 'done', 'abandoned'];
+---
+{
+  projects.length === 0 ? (
+    <p class="empty">{t('projects.empty')}</p>
+  ) : (
+    <div class="project-list" data-project-list>
+      <!-- Filtre JavaScript ile çalışır; JavaScript yoksa gizli kalır ve bütün projeler görünür. -->
+      <form class="filters" aria-label={t('filter.label')} hidden data-filters>
+        <fieldset>
+          <legend>{t('filter.kind')}</legend>
+          <label><input type="radio" name="kind" value="" checked /><span>{t('filter.all')}</span></label>
+          {kinds.map((k) => <label><input type="radio" name="kind" value={k} /><span>{t(`kind.${k}`)}</span></label>)}
+        </fieldset>
+        <fieldset>
+          <legend>{t('filter.status')}</legend>
+          <label><input type="radio" name="status" value="" checked /><span>{t('filter.all')}</span></label>
+          {statuses.map((s) => <label><input type="radio" name="status" value={s} /><span>{t(`status.${s}`)}</span></label>)}
+        </fieldset>
+      </form>
+      <ul class="cards">
+        {
+          projects.map((p) => (
+            <li data-kind={p.kind} data-status={p.status}>
+              <ProjectCard project={p} />
+            </li>
+          ))
+        }
+      </ul>
+      <p class="empty" role="status" hidden data-no-match>{t('projects.noMatch')}</p>
+    </div>
+  )
+}
+
+<script>
+  // Seçim adrese yazılır (?kind=hardware&status=done): filtrelenmiş görünüm paylaşılabilir.
+  function init() {
+    const root = document.querySelector<HTMLElement>('[data-project-list]');
+    const form = root?.querySelector<HTMLFormElement>('[data-filters]');
+    if (!root || !form) return;
+    const items = [...root.querySelectorAll<HTMLElement>('li[data-kind]')];
+    const noMatch = root.querySelector<HTMLElement>('[data-no-match]')!;
+    const params = new URLSearchParams(location.search);
+    for (const name of ['kind', 'status']) {
+      const input = form.querySelector<HTMLInputElement>(`input[name="${name}"][value="${params.get(name) ?? ''}"]`);
+      if (input) input.checked = true;
+    }
+    const apply = () => {
+      const data = new FormData(form);
+      const kind = String(data.get('kind') ?? '');
+      const status = String(data.get('status') ?? '');
+      let shown = 0;
+      for (const li of items) {
+        // "Donanım" ve "Yazılım" seçimleri ikisini birden (both) içeren projeleri de gösterir.
+        const kindOk = !kind || li.dataset.kind === kind || li.dataset.kind === 'both';
+        const visible = kindOk && (!status || li.dataset.status === status);
+        li.hidden = !visible;
+        if (visible) shown++;
+      }
+      noMatch.hidden = shown > 0;
+      const url = new URL(location.href);
+      for (const [k, v] of [['kind', kind], ['status', status]]) v ? url.searchParams.set(k, v) : url.searchParams.delete(k);
+      history.replaceState(history.state, '', url);
+    };
+    form.addEventListener('change', apply);
+    form.hidden = false;
+    apply();
+  }
+  document.addEventListener('astro:page-load', init);
+</script>
+
+<style>
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4) var(--space-6);
+    margin-bottom: var(--space-6);
+  }
+  .filters[hidden] {
+    display: none;
+  }
+  fieldset {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  legend {
+    float: left;
+    margin-right: var(--space-2);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+  label {
+    position: relative;
+    display: inline-flex;
+    cursor: pointer;
+  }
+  /* Radyo düğmesi görünmez ama klavye ve ekran okuyucu için yerinde. */
+  input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  label span {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-min);
+    padding: 0 var(--space-3);
+    border: var(--border);
+    border-radius: var(--radius);
+    font-size: var(--text-md);
+    color: var(--color-muted);
+    transition:
+      color var(--motion-duration) var(--motion-ease),
+      border-color var(--motion-duration) var(--motion-ease);
+  }
+  label:hover span {
+    color: var(--color-text);
+  }
+  input:checked + span {
+    color: var(--color-text);
+    border-color: var(--color-text);
+    background: var(--color-surface);
+  }
+  input:focus-visible + span {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+  .cards {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .cards li[hidden] {
+    display: none;
+  }
+  .empty {
+    color: var(--color-muted);
+  }
+</style>

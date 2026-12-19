@@ -17,10 +17,10 @@ const names = projectTransitionNames(project.slug);
     {project.cover && <Image src={project.cover} alt="" width={320} densities={[1, 2]} />}
   </div>
   <div class="project-card__body">
-    <h3 class="project-card__title" transition:name={names.title}>
+    <h3 class="project-card__title" lang={project.lang} transition:name={names.title}>
       <a href={project.href}>{project.title}</a>
     </h3>
-    <p class="project-card__summary">{project.summary}</p>
+    <p class="project-card__summary" lang={project.lang}>{project.summary}</p>
     <ul class="project-card__meta">
       <li class:list={['tag', { 'tag--active': project.status === 'in-progress' }]}>{t(`status.${project.status}`)}</li>
       <li class="tag">{t(`kind.${project.kind}`)}</li>

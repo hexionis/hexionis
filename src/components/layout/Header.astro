@@ -1,6 +1,6 @@
 ---
 import { getRelativeLocaleUrl } from 'astro:i18n';
-import { toLocale } from '../../i18n';
+import { toLocale, useTranslations } from '../../i18n';
 import LanguagePicker from './LanguagePicker.astro';
 import ThemeToggle from './ThemeToggle.astro';
 
@@ -9,12 +9,25 @@ interface Props {
 }
 
 const locale = toLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+// Menü bağlantıları; Notlar ve Parçalar sayfaları gelince eklenir.
+const links = [{ href: getRelativeLocaleUrl(locale, 'projects/'), label: t('nav.projects') }];
+const path = Astro.url.pathname;
 ---
 <!-- Sayfa geçişlerinde yerinde kalır (PLAN 2.3.3). Dil değişince yeni dildeki menü gelir. -->
 <header class="site-header" transition:persist={`header-${locale}`}>
   <div class="site-header__inner">
     <a class="wordmark" href={getRelativeLocaleUrl(locale, '')}>hexionis</a>
-    <!-- Menü bağlantıları (Projeler, Notlar, Parçalar) sayfaları gelince Faz 3'te eklenir. -->
+    <!-- Kalıcı menüde etkin bağlantı işareti her geçişte yeni sayfadakiyle güncellenir. -->
+    <nav class="site-nav" aria-label={t('nav.label')} data-swap-content="site-nav">
+      {
+        links.map((l) => (
+          <a href={l.href} aria-current={path.startsWith(l.href) ? 'page' : undefined}>
+            {l.label}
+          </a>
+        ))
+      }
+    </nav>
     <div class="site-header__tools">
       <LanguagePicker translated={Astro.props.translated} />
       <ThemeToggle />
@@ -43,6 +56,24 @@ const locale = toLocale(Astro.currentLocale);
     font-weight: var(--weight-medium);
     color: var(--color-text);
     text-decoration: none;
+  }
+  .site-nav {
+    display: flex;
+    gap: var(--space-5);
+    margin-right: auto;
+    font-size: var(--text-md);
+  }
+  .site-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-min);
+    color: var(--color-muted);
+    text-decoration: none;
+    transition: color var(--motion-duration) var(--motion-ease);
+  }
+  .site-nav a:hover,
+  .site-nav a[aria-current='page'] {
+    color: var(--color-text);
   }
   .site-header__tools {
     display: flex;

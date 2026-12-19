@@ -144,6 +144,22 @@ const pageMotion = {
   .page > :first-child {
     margin-top: 0;
   }
+  /* Liste sayfalarının başlık alanı (projeler, notlar, parçalar, etiketler) */
+  .page-head {
+    margin-bottom: var(--space-7);
+  }
+  .page-head h1 {
+    margin: 0;
+    font-size: var(--text-display);
+    line-height: var(--leading-tight);
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--tracking-tight);
+  }
+  .page-head p {
+    margin: var(--space-3) 0 0;
+    max-width: var(--measure);
+    color: var(--color-muted);
+  }
 
   /* Paylaşılan öğeler (ör. proje kartı → proje sayfası) aynı süre ve eğriyle taşınır. */
   ::view-transition-group(*) {

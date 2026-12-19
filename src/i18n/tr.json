@@ -19,5 +19,15 @@
   "status.planned": "Planlandı",
   "status.in-progress": "Sürüyor",
   "status.done": "Tamamlandı",
-  "status.abandoned": "Bırakıldı"
+  "status.abandoned": "Bırakıldı",
+  "nav.projects": "Projeler",
+  "projects.title": "Projeler",
+  "projects.intro": "Bütün yazılım ve donanım projeleri, son güncellenene göre sıralı.",
+  "projects.empty": "Henüz proje yok.",
+  "projects.noMatch": "Bu filtreye uyan proje yok.",
+  "projects.all": "Tüm projeler",
+  "filter.label": "Projeleri süz",
+  "filter.kind": "Tür",
+  "filter.status": "Durum",
+  "filter.all": "Tümü"
 }

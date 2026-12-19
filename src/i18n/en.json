@@ -19,5 +19,15 @@
   "status.planned": "Planned",
   "status.in-progress": "In progress",
   "status.done": "Done",
-  "status.abandoned": "Abandoned"
+  "status.abandoned": "Abandoned",
+  "nav.projects": "Projects",
+  "projects.title": "Projects",
+  "projects.intro": "All software and hardware projects, most recently updated first.",
+  "projects.empty": "No projects yet.",
+  "projects.noMatch": "No projects match this filter.",
+  "projects.all": "All projects",
+  "filter.label": "Filter projects",
+  "filter.kind": "Type",
+  "filter.status": "Status",
+  "filter.all": "All"
 }

@@ -1,14 +1,17 @@
 ---
+import { getRelativeLocaleUrl } from 'astro:i18n';
 import { toLocale, useTranslations } from '../../i18n';
-import type { NoteSummary, ProjectSummary } from '../../lib/content';
+import type { NoteSummary } from '../../lib/content';
+import { getProjects, toSummary } from '../../lib/projects';
 import ProjectCard from '../project/ProjectCard.astro';
 import NoteList from '../project/NoteList.astro';
 
-const t = useTranslations(toLocale(Astro.currentLocale));
+const locale = toLocale(Astro.currentLocale);
+const t = useTranslations(locale);
 
-// Faz 3'te içerik koleksiyonlarından gelecek (öne çıkan projeler ve tüm projelerin son notları).
-// Veri yokken bölümler gösterilmez; "Tüm projeler / Tüm notlar" bağlantıları da sayfalarıyla eklenecek.
-const featured: ProjectSummary[] = [];
+// Öne çıkan projeler: en son güncellenen üç proje. Veri yokken bölümler gösterilmez.
+const featured = (await getProjects(locale)).slice(0, 3).map((p) => toSummary(locale, p));
+// Tüm projelerin son notları Faz 3 / Adım 3'te (not sayfalarıyla) bağlanacak.
 const latestNotes: NoteSummary[] = [];
 ---
 <section class="intro" aria-labelledby="home-title">
@@ -20,7 +23,10 @@ const latestNotes: NoteSummary[] = [];
 {
   featured.length > 0 && (
     <section class="home-section" aria-labelledby="home-featured">
-      <h2 id="home-featured" class="label">{t('home.featured')}</h2>
+      <div class="section-head">
+        <h2 id="home-featured" class="label">{t('home.featured')}</h2>
+        <a href={getRelativeLocaleUrl(locale, 'projects/')}>{t('projects.all')} →</a>
+      </div>
       {featured.map((project) => <ProjectCard project={project} />)}
     </section>
   )
@@ -65,7 +71,18 @@ const latestNotes: NoteSummary[] = [];
   .home-section {
     margin-top: var(--space-8);
   }
-  .home-section .label {
+  .home-section > .label,
+  .section-head {
     padding-bottom: var(--space-3);
+  }
+  .section-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-4);
+  }
+  .section-head a {
+    font-size: var(--text-md);
   }
 </style>
