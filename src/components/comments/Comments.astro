@@ -1,0 +1,122 @@
+---
+// Giscus yorumları (PLAN Faz 5 / Adım 3): GitHub Discussions'tan gelir.
+// TR ve EN sayfaları aynı tartışmayı gösterir (term iki dilde aynı).
+// giscus betiği yalnızca bölüm ekrana yaklaşınca yüklenir; o zamana kadar giscus.app'e istek gitmez.
+import { toLocale, useTranslations } from '../../i18n';
+
+interface Props {
+  // Tartışmanın kimliği, ör. "projects/ornek-led-karti" ya da "projects/ornek-led-karti/notes/2026-12-18-olcumler"
+  term: string;
+  // Numaralı bölüm başlığı için (proje sayfası); verilmezse numarasız
+  no?: string;
+}
+
+const { term, no } = Astro.props;
+const locale = toLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+---
+<section class="comments" id="comments" aria-labelledby="comments-title" data-pagefind-ignore>
+  <div class="sec">
+    {no && <span class="sec__no">{no}</span>}
+    <h2 id="comments-title" class="sec__title">{t('comments.title')}</h2>
+  </div>
+  <p class="comments__note">{t('comments.note')}</p>
+  <div class="comments__box" data-comments data-term={term} data-lang={locale}>
+    <div class="giscus"></div>
+    <noscript>
+      <p class="comments__note">
+        {t('comments.noscript')} <a href="https://github.com/hexionis/hexionis/discussions">GitHub Discussions</a>
+      </p>
+    </noscript>
+  </div>
+</section>
+
+<style>
+  .comments {
+    margin-top: var(--space-8);
+  }
+  .comments__note {
+    max-width: var(--measure);
+    margin: 0 0 var(--space-5);
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+  }
+  .comments__box {
+    min-height: 10rem;
+  }
+</style>
+
+<script>
+  import { onThemeChange } from '../visual/viewer';
+
+  // giscus ayarları: repo ve kategori kimlikleri GitHub'dan (Announcements kategorisi:
+  // yeni tartışmayı yalnızca repo sahibi ve giscus açabilir).
+  const config = {
+    repo: 'hexionis/hexionis',
+    'repo-id': 'R_kgDOWZb0sA',
+    category: 'Announcements',
+    'category-id': 'DIC_kwDOWZb0sM4DN381',
+    mapping: 'specific',
+    strict: '1',
+    'reactions-enabled': '1',
+    'emit-metadata': '0',
+    'input-position': 'top',
+    loading: 'lazy',
+  };
+
+  // Tema: tokens.css renkleriyle üretilmiş kendi dosyalarımız (scripts/giscus-themes.mjs).
+  // giscus kutusu https'te çalıştığı için dosya her zaman canlı alan adından okunur
+  // (yerel http://localhost adresini tarayıcı engeller).
+  function themeUrl(): string {
+    const root = document.documentElement;
+    const system = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    const theme = root.dataset.theme === 'dark' || root.dataset.theme === 'light' ? root.dataset.theme : system;
+    return `https://hexionis.romlab.dev/giscus/${theme}.css`;
+  }
+
+  let cleanup: (() => void) | undefined;
+
+  function init() {
+    cleanup?.();
+    cleanup = undefined;
+    const box = document.querySelector<HTMLElement>('[data-comments]');
+    if (!box) return;
+
+    let stopTheme: (() => void) | undefined;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        io.disconnect();
+        const script = document.createElement('script');
+        script.src = 'https://giscus.app/client.js';
+        script.async = true;
+        script.crossOrigin = 'anonymous';
+        const attrs: Record<string, string> = {
+          ...config,
+          term: box.dataset.term ?? '',
+          lang: box.dataset.lang ?? 'tr',
+          theme: themeUrl(),
+        };
+        for (const [key, value] of Object.entries(attrs)) script.setAttribute(`data-${key}`, value);
+        box.append(script);
+        // Tema düğmesi ya da sistem tercihi değişince yorum kutusu da değişir.
+        stopTheme = onThemeChange(() => {
+          const frame = box.querySelector<HTMLIFrameElement>('iframe.giscus-frame');
+          frame?.contentWindow?.postMessage({ giscus: { setConfig: { theme: themeUrl() } } }, 'https://giscus.app');
+        });
+      },
+      { rootMargin: '400px' },
+    );
+    io.observe(box);
+    cleanup = () => {
+      io.disconnect();
+      stopTheme?.();
+    };
+  }
+
+  document.addEventListener('astro:page-load', init);
+  document.addEventListener('astro:before-swap', () => {
+    cleanup?.();
+    cleanup = undefined;
+  });
+</script>

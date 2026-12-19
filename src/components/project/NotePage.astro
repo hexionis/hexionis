@@ -4,6 +4,7 @@ import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Prose from '../Prose.astro';
 import Untranslated from '../Untranslated.astro';
+import Comments from '../comments/Comments.astro';
 import { toLocale } from '../../i18n';
 import type { LocalizedNote } from '../../lib/notes';
 import { projectUrl, type LocalizedProject } from '../../lib/projects';
@@ -29,6 +30,8 @@ const date = note.entry.data.date.toISOString().slice(0, 10);
   {locale === 'en' && note.lang === 'tr' && <Untranslated />}
 
   <Prose lang={note.lang}><Content /></Prose>
+
+  <Comments term={`projects/${note.projectId}/notes/${note.slug}`} />
 </Base>
 
 <style>

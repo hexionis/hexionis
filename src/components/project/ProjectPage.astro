@@ -8,6 +8,7 @@ import Facts from '../Facts.astro';
 import Prose from '../Prose.astro';
 import Untranslated from '../Untranslated.astro';
 import NoteList from './NoteList.astro';
+import Comments from '../comments/Comments.astro';
 import { toLocale, useTranslations } from '../../i18n';
 import { getNotes, toNoteSummary } from '../../lib/notes';
 import { partUrl } from '../../lib/parts';
@@ -66,6 +67,7 @@ const sections = [
   ...(tech.length > 0 ? [{ id: 'tech', title: t('project.tech') }] : []),
   ...(materials.length > 0 ? [{ id: 'materials', title: t('project.materials') }] : []),
   ...(notes.length > 0 ? [{ id: 'notes', title: t('project.notes') }] : []),
+  { id: 'comments', title: t('comments.title') },
 ].map((sec, i) => ({ ...sec, no: String(i + 1).padStart(2, '0') }));
 const noOf = (id: string) => sections.find((sec) => sec.id === id)?.no;
 const untranslated = locale === 'en' && project.lang === 'tr';
@@ -213,6 +215,8 @@ const untranslated = locale === 'en' && project.lang === 'tr';
           </section>
         )
       }
+
+      <Comments term={`projects/${project.entry.id}`} no={noOf('comments')} />
     </div>
   </div>
 </Base>

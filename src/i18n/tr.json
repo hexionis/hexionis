@@ -87,5 +87,8 @@
   "nav.ideas": "Fikirler",
   "ideas.title": "Fikirler",
   "ideas.intro": "Henüz başlamamış projeler: aklımdakiler ve sırada bekleyenler. Başlayınca Projeler'e geçerler.",
-  "ideas.empty": "Şu an bekleyen fikir yok."
+  "ideas.empty": "Şu an bekleyen fikir yok.",
+  "comments.title": "Yorumlar",
+  "comments.note": "Yorumlar GitHub Discussions'ta tutulur; yazmak için GitHub hesabıyla giriş gerekir. Türkçe ve İngilizce sayfalar aynı yorumları gösterir.",
+  "comments.noscript": "Yorumlar JavaScript ile yüklenir. Tartışmalar GitHub'da da açık:"
 }

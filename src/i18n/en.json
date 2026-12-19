@@ -87,5 +87,8 @@
   "nav.ideas": "Ideas",
   "ideas.title": "Ideas",
   "ideas.intro": "Projects not started yet: things on my mind and things waiting their turn. Once started, they move to Projects.",
-  "ideas.empty": "No ideas waiting right now."
+  "ideas.empty": "No ideas waiting right now.",
+  "comments.title": "Comments",
+  "comments.note": "Comments are kept in GitHub Discussions; writing one needs a GitHub account. The Turkish and English pages show the same comments.",
+  "comments.noscript": "Comments load with JavaScript. The discussions are also open on GitHub:"
 }
