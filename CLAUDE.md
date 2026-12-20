@@ -74,6 +74,7 @@ Hedef: Awwwards Yılın Sitesi seviyesinde kalite, ama göz yormayan ve dikkat d
 hexionis/
 ├── PLAN.md
 ├── CLAUDE.md
+├── hexionis.md                  # yeni proje eklemek için şablon ve başvuru
 ├── wrangler.jsonc
 ├── astro.config.mjs
 ├── scripts/
