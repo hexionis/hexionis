@@ -95,7 +95,7 @@ const icons = [
     ...[...js.matchAll(/<kc-ui-icon[^>]*>\s*([a-z_]+)\s*<\/kc-ui-icon>/g)].map((m) => m[1]),
     ...[...js.matchAll(/icon="([a-z_]+)"/g)].map((m) => m[1]),
   ]),
-].sort();
+].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
 if (icons.length < 10) fail(`yalnızca ${icons.length} ikon bulundu; paket yapısı değişmiş olabilir`);
 
 const css = await (
