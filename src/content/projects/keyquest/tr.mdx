@@ -1,0 +1,33 @@
+---
+title: KeyQuest
+summary: Linux masaüstü için on parmak klavye alıştırması. Her karakter için hangi tuşa, hangi elin hangi parmağıyla basılacağını gösterir.
+kind: software
+status: done
+started: 2026-10-07
+updated: 2026-10-08
+tags: [rust, masaustu, linux, gtk]
+repo: https://github.com/hexionis/keyquest
+tech:
+  - { part: rust }
+  - { name: GTK 4, link: https://gtk.org }
+  - { name: libadwaita, link: https://gnome.pages.gitlab.gnome.org/libadwaita/ }
+  - { part: sqlite }
+---
+
+KeyQuest, on parmak yazmayı öğretir. Türkçe Q ve Türkçe F düzenleri birinci sınıf desteklenir; ABD düzeni ve kullanıcının kendi düzen dosyaları da çalışır.
+
+## Ne yapar?
+
+- **Parmak rehberi:** sıradaki tuş sanal klavyede, sorumlu parmak el çiziminde vurgulanır. Büyük harf ve AltGr karakterlerinde değiştirici tuş ve onu tutan parmak da gösterilir.
+- **Dersler:** sırayla açılır; "Devam et" sıradaki açık derse götürür.
+- **İstatistik:** net hız grafiği, en zayıf tuşlar ve parmaklar; zayıf tuşlara özel alıştırma modu.
+- **Rahatsız etmeyen davranış:** `Esc` duraklatır, pencere odağı kaybedince oturum kendiliğinden durur; sistem klavye düzeni seçilenden farklıysa uyarı çıkar.
+- **Terminal arayüzü:** `keyquest-cli` aynı alıştırmayı terminalde sunar ve ders dosyalarını doğrular.
+
+## Yapı
+
+Çekirdek (oturum, ölçüm, düzen, ders üretimi) arayüzden ve depolamadan bağımsızdır. Veri katmanı gömülü ve kullanıcı TOML dosyalarını ve SQLite ilerleme kaydını yönetir. Masaüstü uygulaması GTK 4 ve libadwaita ile yazıldı.
+
+## Durum
+
+Yol haritasının altı aşaması tamamlandı; v0.1.0 (2026-10-08) AppImage olarak yayımlandı.

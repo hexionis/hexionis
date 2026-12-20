@@ -1,0 +1,54 @@
+---
+title: OSIRIS
+summary: Kendi sunucunuzda çalışan açık kaynak istihbarat (OSINT) platformu. Veriyi toplar, temizler, varlıkları çıkarır ve hepsini aranabilir kılar.
+kind: software
+status: in-progress
+started: 2026-08-27
+updated: 2026-10-23
+tags: [rust, osint, kendi-sunucunda, web-uygulamasi]
+repo: https://github.com/hexionis/OSIRIS
+tech:
+  - { part: rust }
+  - { part: axum }
+  - { part: sqlx }
+  - { part: tokio }
+  - { part: postgresql }
+  - { name: pgvector, link: https://github.com/pgvector/pgvector }
+  - { name: Redis, link: https://redis.io }
+  - { part: onnx-runtime }
+  - { part: react }
+  - { part: typescript }
+  - { part: docker }
+---
+import Mermaid from '../../../components/visual/Mermaid.astro';
+
+OSIRIS (**O**pen **S**ource **I**ntelligence **R**esearch & **I**nformation **S**ystem); yüzey ağdan, RSS'ten, REST API'lerden, Shodan'dan, DNS/WHOIS'ten, blokzincirlerden, IRC'den, Matrix'ten, Tor ve I2P'den veri toplar. Metni temizler, varlıkları (e-posta, IP, alan adı, kişi, kurum…) çıkarır, anlamsal vektörlere çevirir ve hepsini aranabilir kılar. Hiçbir veri üçüncü taraf bir buluta gitmez.
+
+## Ne yapar?
+
+- **Toplama:** 11 eklenti (`rss`, `web-scraper`, `shodan`, `dns-whois`, `blockchain`, ~2 500 sitede `username-search`, `tor`, `i2p`, `irc`, `matrix`…); tek seferlik ya da zamanlanmış.
+- **İşleme:** HTML temizliği ve tekrar ayıklama, 16 dilde dil tespiti, düzenli ifade ve ONNX NER ile varlık çıkarımı, çok dilli vektörler.
+- **Arama:** tam metin, anlamsal (Türkçe bir sorgu İngilizce metni bulabilir) ve varlık tabanlı.
+- **Analiz ve rapor:** ilişki grafiği (merkezîlik, topluluk tespiti); Markdown, HTML, JSON ve STIX 2.1 raporlar.
+- **Güvenlik ve gizlilik:** TLS, roller, kota, her dış istekte SSRF denetimi, zincirlenmiş denetim günlüğü; KVKK/GDPR için kaynak başına saklama süresi ve kişi başına silme.
+
+## Mimari
+
+<Mermaid
+  label="OSIRIS akışı: tarayıcı ve CLI istekleri Nginx üzerinden API'ye gelir. Toplayıcı ve API işleri Redis kuyruğuna yazar; işleme hattı kuyruğu okuyup temizler, varlıkları çıkarır, vektöre çevirir ve PostgreSQL'e kaydeder."
+  caption="Tek imaj (`osiris-server`) her rolü bir alt komutla çalıştırır."
+  code={`
+flowchart TD
+    UI["Web arayüzü · CLI · n8n"] --> NG["Nginx (TLS)"]
+    NG --> API["API: kimlik · roller · kota"]
+    COL["Toplayıcı: zamanlayıcı"] --> Q["Redis kuyruğu"]
+    API --> Q
+    API --> DB[("PostgreSQL + pgvector")]
+    Q --> PIPE["İşleme hattı: temizle · varlık · vektör"]
+    PIPE --> DB
+`}
+/>
+
+## Durum
+
+Sürüm 1.0.0-rc. Sunucu Rust ile yazıldı (tek ikili, tek Docker imajı), web arayüzü React/TypeScript. Docker Compose ile tek komutla kurulur. Arayüz Türkçe, belgeler Türkçe ve İngilizce. Lisans: GPL-3.0.

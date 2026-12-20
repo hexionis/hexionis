@@ -1,0 +1,47 @@
+---
+title: Apeiron
+summary: A general-purpose data management engine that unifies version control, archiving, backup, sync and integrity checking in a single core.
+---
+import Mermaid from '../../../components/visual/Mermaid.astro';
+
+Apeiron treats a developer's repository, a musician's project and a family photo archive the same way: as snapshots of content-addressed, immutable objects. Backup, archive, sync and versioning are different policies over the same data.
+
+## Principles
+
+- **Generality:** Git concepts belong to a plugin, not the core; no data type is the default.
+- **Local first:** everything works offline, without an account or a cloud.
+- **Integrity:** every object is verified with a cryptographic hash; corruption is never silent.
+- **Reversibility:** destructive operations can be undone; permanent deletion is a separate step.
+- **Resource awareness:** a Raspberry Pi 4 is a real target.
+
+## Architecture
+
+<Mermaid
+  label="Apeiron layers: interfaces use the public API, the API uses services, services use the core, the core uses storage targets. WASM plugins attach to services and storage."
+  caption="Each layer uses only the layer directly below it."
+  code={`
+flowchart TD
+    UI["Interfaces: CLI · Daemon · Desktop · Web · Terminal"]
+    API["Public API: Rust · C ABI · Python"]
+    SVC["Services: Versioning · Archive · Backup · Sync · Search"]
+    CORE["Core: Object model · Storage · Integrity · Encryption"]
+    STORE["Storage: Local disk · SFTP · S3 · rclone · Another device"]
+    PLUG["Plugins (WASM)"]
+    UI --> API --> SVC --> CORE --> STORE
+    PLUG -.-> SVC
+    PLUG -.-> STORE
+`}
+/>
+
+## What works today
+
+- Snapshots, history, restore; tar, zip and 7z export.
+- Remote targets (folder, SFTP, S3, another device, rclone) and sync.
+- Import and export of Git repositories with the same commit ids.
+- Desktop, terminal and web interfaces; multiple users with roles.
+- Every snapshot mounted as a read-only folder on Linux (FUSE).
+- Keys held by Vault, AWS KMS, Google Cloud KMS or PKCS#11.
+
+## Status
+
+Early development; latest release v0.14.0 (2026-11-25). Licence: Apache-2.0.

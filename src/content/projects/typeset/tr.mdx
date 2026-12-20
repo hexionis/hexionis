@@ -1,0 +1,42 @@
+---
+title: Typeset
+summary: Typst ile yazılmış sayfalardan hızlı, erişilebilir ve arama motorlarına hazır statik siteler üreten tek dosyalık komut satırı aracı.
+kind: software
+status: in-progress
+started: 2026-12-03
+updated: 2026-12-15
+tags: [rust, typst, statik-site, cli]
+repo: https://github.com/hexionis/typeset
+tech:
+  - { part: rust }
+  - { name: Typst, link: https://typst.app }
+  - { part: axum }
+  - { part: tokio }
+  - { part: clap }
+  - { name: MiniJinja, link: https://github.com/mitsuhiko/minijinja }
+  - { name: Preact, link: https://preactjs.com }
+  - { part: typescript }
+  - { part: docker }
+---
+
+Typeset, `.typ` dosyalarından yayına hazır bir statik site üretir. Yazar Typst'in kendisini kullanır; araç sayfaları anlamlı HTML'e çevirir, gerisini (beslemeler, site haritası, paylaşım görselleri, arama) kendisi halleder.
+
+```sh
+typeset create sitem --lang tr  # yeni site
+cd sitem
+typeset dev --open              # yazarken tarayıcıda canlı önizleme
+typeset build                   # yayına hazır site: dist/
+```
+
+## Ne yapar?
+
+- **Typst'ten anlamlı HTML:** başlıklar, listeler, tablolar, şekiller, dipnotlar, kaynakça ve içindekiler HTML'in kendi öğelerine çevrilir. Matematik MathML olarak yazılır.
+- **Klasörden site düzeni:** `content/yazilar/ilk.typ` → `/yazilar/ilk/`. Koleksiyonlar sıralanır ve sayfalanır; etiketler ve kategoriler kendi sayfalarını alır.
+- **Yayına hazır çıktı:** Atom, RSS ve JSON beslemeleri, `sitemap.xml`, Open Graph ve JSON-LD, 404 sayfası, küçültülmüş görseller ve AVIF, her sayfanın Typst dizgisiyle PDF sürümü, site içi arama.
+- **Yazarken rahatlık:** `typeset dev` kaydettiğiniz anda tarayıcıyı yeniler, hataları sayfanın üstünde gösterir. Kırık bağlantılar ve erişilebilirlik sorunları her derlemede raporlanır.
+- **Temalar ve genişletme:** iki hazır tema (blog ve belge sitesi), git'ten kurulan temalar, Typst Universe paketleri, TypeScript betikleri ve Preact, React, Solid, Vue, Svelte adaları.
+- **Yayın:** hazır `Dockerfile` ve Caddy ayarıyla Coolify gibi Docker tabanlı ortamlara tek adımda.
+
+## Durum
+
+v1.0.0 2026-12-12'de yayımlandı; geliştirme sürüyor. Kurulum Linux (x86_64, ARM64) için tek satırlık betikle yapılır. Lisans: MIT veya Apache-2.0.

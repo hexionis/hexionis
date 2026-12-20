@@ -1,0 +1,34 @@
+---
+title: QuestDrop
+summary: A marketplace that turns abandoned side projects into tradeable quests. Drop yours into the pool, pick up someone else's and keep going.
+---
+import Mermaid from '../../../components/visual/Mermaid.astro';
+
+Tired of a side project? Drop it. Pick up someone else's half-finished quest and keep going with fresh novelty. QuestDrop's success criterion is simple: strangers trading in the open pool.
+
+## How it works
+
+- **Drop:** you put your project in the pool with a link and a short voice note recorded in the browser. There is no project type: code, writing or design.
+- **Match:** you get three suggestions and one surprise, based on your skills and what you are looking for.
+- **Swap:** two offers change hands in one atomic step.
+- **Revive:** the project you take comes with the giver's "freeze package" and a first two-minute task.
+
+## Architecture
+
+<Mermaid
+  label="QuestDrop architecture: the web UI uses the REST API core, the core writes to PostgreSQL. The notification bot reads the outbox table in the same database."
+  caption="Single repo, API-first modular monolith. No microservices."
+  code={`
+flowchart TD
+    WEB["Web UI (Askama + htmx)"] --> API["API core (Axum, /v1/)"]
+    API --> DB[("PostgreSQL")]
+    BOT["Notification bot"] --> OUT["outbox_events table"]
+    OUT --- DB
+`}
+/>
+
+Every page works without JavaScript; htmx only speeds it up. The UI is in English and Turkish. Login is by e-mail link.
+
+## Status
+
+The MVP is done: API, web UI, notification bot and embedding-based matching. 64 Rust tests and a Playwright end-to-end test pass. Not deployed yet; configuration for Coolify and Fly is ready.

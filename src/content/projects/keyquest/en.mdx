@@ -1,0 +1,22 @@
+---
+title: KeyQuest
+summary: Touch-typing practice for the Linux desktop. For every character it shows which key to press, with which finger of which hand.
+---
+
+KeyQuest teaches touch typing. Turkish Q and Turkish F layouts are first-class; the US layout and user-made layout files work too.
+
+## What it does
+
+- **Finger guide:** the next key is highlighted on a virtual keyboard and the responsible finger on a hand drawing. For capitals and AltGr characters the modifier key and the finger holding it are shown too.
+- **Lessons:** unlock in order; "Continue" goes to the next open lesson.
+- **Statistics:** a net speed chart, the weakest keys and fingers, and a practice mode for weak keys.
+- **Considerate behaviour:** `Esc` pauses, the session pauses itself when the window loses focus, and a warning appears if the system keyboard layout differs from the chosen one.
+- **Terminal interface:** `keyquest-cli` offers the same practice in the terminal and validates lesson files.
+
+## Structure
+
+The core (session, metrics, layout, lesson generation) is independent of the UI and storage. The data layer handles built-in and user TOML files and the SQLite progress record. The desktop app is written with GTK 4 and libadwaita.
+
+## Status
+
+All six roadmap stages are done; v0.1.0 (2026-10-08) was released as an AppImage.

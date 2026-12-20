@@ -1,0 +1,26 @@
+---
+title: Typeset
+summary: A single-binary command-line tool that builds fast, accessible, search-ready static sites from pages written in Typst.
+---
+
+Typeset turns `.typ` files into a site ready to publish. Authors write plain Typst; the tool turns pages into meaningful HTML and takes care of the rest (feeds, sitemap, share images, search).
+
+```sh
+typeset create mysite --lang en  # new site
+cd mysite
+typeset dev --open               # live preview in the browser while writing
+typeset build                    # site ready to publish: dist/
+```
+
+## What it does
+
+- **Meaningful HTML from Typst:** headings, lists, tables, figures, footnotes, bibliography and table of contents become HTML's own elements. Math is written as MathML.
+- **Site structure from folders:** `content/posts/first.typ` → `/posts/first/`. Collections are sorted and paginated; tags and categories get their own pages.
+- **Ready-to-publish output:** Atom, RSS and JSON feeds, `sitemap.xml`, Open Graph and JSON-LD, a 404 page, resized images and AVIF, a PDF of every page typeset by Typst, on-site search.
+- **Comfortable writing:** `typeset dev` reloads the browser as you save and shows errors on top of the page. Broken links and accessibility problems are reported on every build.
+- **Themes and extension:** two built-in themes (blog and docs), themes installed from git, Typst Universe packages, TypeScript scripts and Preact, React, Solid, Vue and Svelte islands.
+- **Deploy:** a ready `Dockerfile` and Caddy setup for one-step deploys to Docker-based hosts such as Coolify.
+
+## Status
+
+v1.0.0 was released on 2026-12-12; development continues. It installs on Linux (x86_64, ARM64) with a one-line script. Licence: MIT or Apache-2.0.

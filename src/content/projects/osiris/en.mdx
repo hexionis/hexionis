@@ -1,0 +1,36 @@
+---
+title: OSIRIS
+summary: A self-hosted open source intelligence (OSINT) platform. It collects data, cleans it, extracts entities and makes everything searchable.
+---
+import Mermaid from '../../../components/visual/Mermaid.astro';
+
+OSIRIS (**O**pen **S**ource **I**ntelligence **R**esearch & **I**nformation **S**ystem) collects data from the surface web, RSS, REST APIs, Shodan, DNS/WHOIS, blockchains, IRC, Matrix, Tor and I2P. It cleans the text, extracts entities (e-mail, IP, domain, person, organisation…), turns it into semantic vectors and makes everything searchable. No data leaves for a third-party cloud.
+
+## What it does
+
+- **Collection:** 11 plugins (`rss`, `web-scraper`, `shodan`, `dns-whois`, `blockchain`, `username-search` across ~2,500 sites, `tor`, `i2p`, `irc`, `matrix`…); one-off or scheduled.
+- **Processing:** HTML cleaning and deduplication, language detection in 16 languages, entity extraction with regex and ONNX NER, multilingual vectors.
+- **Search:** full-text, semantic (a Turkish query can find English text) and entity-based.
+- **Analysis and reports:** relationship graph (centrality, community detection); Markdown, HTML, JSON and STIX 2.1 reports.
+- **Security and privacy:** TLS, roles, quotas, SSRF checks on every outbound request, a hash-chained audit log; per-source retention and per-person erasure for KVKK/GDPR.
+
+## Architecture
+
+<Mermaid
+  label="OSIRIS flow: browser and CLI requests reach the API through Nginx. The collector and the API write jobs to a Redis queue; the pipeline reads the queue, cleans, extracts entities, vectorises and stores in PostgreSQL."
+  caption="One image (`osiris-server`) runs every role through a subcommand."
+  code={`
+flowchart TD
+    UI["Web UI · CLI · n8n"] --> NG["Nginx (TLS)"]
+    NG --> API["API: identity · roles · quota"]
+    COL["Collector: scheduler"] --> Q["Redis queue"]
+    API --> Q
+    API --> DB[("PostgreSQL + pgvector")]
+    Q --> PIPE["Pipeline: clean · entities · vectors"]
+    PIPE --> DB
+`}
+/>
+
+## Status
+
+Version 1.0.0-rc. The server is written in Rust (one binary, one Docker image); the web UI is React/TypeScript. It installs with a single Docker Compose command. The UI is in Turkish; the documentation is in English and Turkish. Licence: GPL-3.0.

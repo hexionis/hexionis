@@ -1,0 +1,62 @@
+---
+title: Apeiron
+summary: Sürüm denetimi, arşivleme, yedekleme, eşitleme ve bütünlük denetimini tek bir çekirdekte birleştiren genel amaçlı veri yönetim motoru.
+kind: software
+status: in-progress
+started: 2026-09-20
+updated: 2026-12-01
+tags: [rust, yedekleme, surum-denetimi, cli]
+repo: https://github.com/hexionis/apeiron
+tech:
+  - { part: rust }
+  - { part: tokio }
+  - { part: clap }
+  - { name: BLAKE3, link: https://github.com/BLAKE3-team/BLAKE3 }
+  - { name: FastCDC, link: https://docs.rs/fastcdc }
+  - { name: zstd, link: https://facebook.github.io/zstd/ }
+  - { name: gitoxide, link: https://github.com/GitoxideLabs/gitoxide }
+  - { name: Wasmtime, link: https://wasmtime.dev }
+---
+import Mermaid from '../../../components/visual/Mermaid.astro';
+
+Apeiron, bir yazılımcının deposunu, bir müzisyenin projesini ve bir aile fotoğraf arşivini aynı şekilde ele alır: içerikle adreslenen, değişmez nesnelerin anlık görüntüleri olarak. Yedekleme, arşiv, eşitleme ve sürüm denetimi aynı veri üzerindeki farklı politikalardır.
+
+## İlkeler
+
+- **Genellik:** Git kavramları çekirdekte değil, bir eklentidedir; hiçbir veri türü varsayılan değildir.
+- **Önce yerel:** her şey çevrimdışı, hesapsız ve bulutsuz çalışır.
+- **Bütünlük:** her nesne kriptografik özetle doğrulanır; bozulma asla sessiz kalmaz.
+- **Geri alınabilirlik:** yıkıcı işlemler geri alınabilir; kalıcı silme ayrı bir adımdır.
+- **Kaynak bilinci:** Raspberry Pi 4 gerçek bir hedeftir.
+
+## Mimari
+
+<Mermaid
+  label="Apeiron katmanları: arayüzler genel API'yi, API servisleri, servisler çekirdeği, çekirdek depolama hedeflerini kullanır. WASM eklentileri servislere ve depolamaya bağlanır."
+  caption="Her katman yalnızca hemen altındakini kullanır."
+  code={`
+flowchart TD
+    UI["Arayüzler: CLI · Arka plan · Masaüstü · Web · Terminal"]
+    API["Genel API: Rust · C ABI · Python"]
+    SVC["Servisler: Sürüm · Arşiv · Yedek · Eşitleme · Arama"]
+    CORE["Çekirdek: Nesne modeli · Depolama · Bütünlük · Şifreleme"]
+    STORE["Depolama: Yerel disk · SFTP · S3 · rclone · Başka cihaz"]
+    PLUG["Eklentiler (WASM)"]
+    UI --> API --> SVC --> CORE --> STORE
+    PLUG -.-> SVC
+    PLUG -.-> STORE
+`}
+/>
+
+## Neler hazır
+
+- Anlık görüntüler, geçmiş, geri yükleme; tar, zip ve 7z dışa aktarma.
+- Uzak hedefler (klasör, SFTP, S3, başka cihaz, rclone) ve eşitleme.
+- Git depolarını aynı commit kimlikleriyle içe ve dışa aktarma.
+- Masaüstü, terminal ve web arayüzleri; rollerle çok kullanıcı.
+- Linux'ta her anlık görüntüyü salt okunur klasör olarak bağlama (FUSE).
+- Anahtarları Vault, AWS KMS, Google Cloud KMS ya da PKCS#11 ile tutma.
+
+## Durum
+
+Erken geliştirme aşamasında; son sürüm v0.14.0 (2026-11-25). Lisans: Apache-2.0.

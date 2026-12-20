@@ -1,0 +1,21 @@
+---
+title: Interpres
+summary: A desktop translator for large documents without breaking their layout, typed text, on-screen text and live speech. Powered by DeepL.
+---
+
+Interpres is a general-purpose translator. It lives in the system tray and brings four jobs into one app:
+
+- **Documents:** translates large documents without breaking their layout; documents are processed in a queue.
+- **Text:** translates typed or clipboard text. `Ctrl+Alt+T` opens the clipboard text in a quick translation window.
+- **On-screen text:** reads a chosen screen area (a game's subtitles, say) with OCR and shows the translation right below it, in a click-through overlay. It never touches the app's memory; it only reads the screen.
+- **Speech:** listens to system audio or the microphone and shows the translation at the bottom of the screen after each sentence. Speech is transcribed on the computer with Whisper; audio never leaves it, only the text goes to DeepL. With a graphics card (Vulkan) a more accurate model is used.
+
+## Other interfaces
+
+- **CLI:** the same jobs from the terminal, e.g. `interpres listen --to TR --from EN`.
+- **MCP server:** `interpres-mcp` exposes text and document translation, the glossary and history to MCP clients such as Claude.
+- **Daemon:** keeps the document queue in one background process; the desktop app, CLI and MCP all add to the same queue.
+
+## Status
+
+In development; latest release v0.3.0 (2026-11-26). Packages for Linux (AppImage, .deb) and Windows are built by GitHub Actions. Licence: AGPL-3.0.

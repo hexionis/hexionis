@@ -1,0 +1,49 @@
+---
+title: QuestDrop
+summary: Yarım kalmış yan projeleri takas edilebilir görevlere çeviren pazar yeri. Bıraktığın projeyi havuza at, başkasınınkini alıp devam et.
+kind: software
+status: in-progress
+started: 2026-09-15
+updated: 2026-10-12
+tags: [rust, web-uygulamasi]
+repo: https://github.com/hexionis/QuestDrop
+tech:
+  - { part: rust }
+  - { part: axum }
+  - { part: sqlx }
+  - { part: tokio }
+  - { part: postgresql }
+  - { name: Askama, link: https://github.com/askama-rs/askama }
+  - { name: htmx, link: https://htmx.org }
+  - { part: docker }
+---
+import Mermaid from '../../../components/visual/Mermaid.astro';
+
+Bir yan projeden sıkıldın mı? Bırak. Başkasının yarım kalmış görevini al ve yeniliğin verdiği hevesle devam et. QuestDrop'un başarı ölçütü basit: birbirini tanımayan insanların açık havuzda takas yapması.
+
+## Nasıl çalışır?
+
+- **Bırak:** projeni bir bağlantı ve tarayıcıda kaydedilen kısa bir sesli notla havuza atarsın. Proje türü yok: kod, yazı ya da tasarım olabilir.
+- **Eşleş:** becerilerine ve aradığın şeye göre üç öneri ve bir sürpriz gelir.
+- **Takas et:** iki teklif tek adımda karşılıklı el değiştirir.
+- **Canlandır:** aldığın proje, bırakanın "dondurma paketi" ve ilk iki dakikalık görevle gelir.
+
+## Mimari
+
+<Mermaid
+  label="QuestDrop mimarisi: web arayüzü REST API çekirdeğini kullanır, çekirdek PostgreSQL'e yazar. Bildirim botu aynı veritabanındaki outbox tablosunu okur."
+  caption="Tek depoda, API öncelikli modüler monolit. Mikroservis yok."
+  code={`
+flowchart TD
+    WEB["Web arayüzü (Askama + htmx)"] --> API["API çekirdeği (Axum, /v1/)"]
+    API --> DB[("PostgreSQL")]
+    BOT["Bildirim botu"] --> OUT["outbox_events tablosu"]
+    OUT --- DB
+`}
+/>
+
+Her sayfa JavaScript olmadan da çalışır; htmx yalnızca hızlandırır. Arayüz İngilizce ve Türkçe. Giriş e-posta bağlantısıyla yapılır.
+
+## Durum
+
+MVP hazır: API, web arayüzü, bildirim botu ve gömme tabanlı eşleştirme. 64 Rust testi ve Playwright uçtan uca testi geçiyor. Henüz yayında değil; Coolify ve Fly için yapılandırma hazır.

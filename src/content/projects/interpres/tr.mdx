@@ -1,0 +1,37 @@
+---
+title: Interpres
+summary: Büyük belgeleri biçimi bozmadan, yazılan metni, ekrandaki yazıyı ve konuşmayı canlı çeviren masaüstü çeviri aracı. Motor DeepL.
+kind: software
+status: in-progress
+started: 2026-11-19
+updated: 2026-11-26
+tags: [rust, ceviri, masaustu, mcp]
+repo: https://github.com/hexionis/interpres
+tech:
+  - { part: rust }
+  - { name: Tauri, link: https://tauri.app }
+  - { part: react }
+  - { part: typescript }
+  - { name: DeepL API, link: https://www.deepl.com/pro-api }
+  - { name: whisper.cpp, link: https://github.com/ggml-org/whisper.cpp }
+  - { part: onnx-runtime }
+  - { part: sqlite }
+  - { part: tokio }
+---
+
+Interpres genel amaçlı bir çeviri aracı. Sistem tepsisinde çalışır ve dört işi tek uygulamada toplar:
+
+- **Belgeler:** büyük belgeleri biçimini bozmadan çevirir; belgeler bir kuyrukta sırayla işlenir.
+- **Metin:** yazılan ya da panodaki metni çevirir. `Ctrl+Alt+T` panodaki metni hızlı çeviri penceresinde açar.
+- **Ekrandaki yazı:** seçilen ekran bölgesini (ör. bir oyunun altyazısı) OCR ile okur, çeviriyi hemen altında, tıklamaları geçiren bir katmanda gösterir. Uygulamanın belleğine dokunmaz; yalnızca ekranı okur.
+- **Konuşma:** sistem sesini ya da mikrofonu dinler, her cümle bitince çevirisini ekranın altında gösterir. Konuşma bilgisayarda Whisper ile yazıya dökülür; ses dışarı gitmez, yalnızca metin DeepL'e gider. Ekran kartı varsa (Vulkan) daha doğru model kullanılır.
+
+## Diğer arayüzler
+
+- **CLI:** `interpres listen --to TR --from EN` gibi komutlarla aynı işler terminalden.
+- **MCP sunucusu:** `interpres-mcp`, metin ve belge çevirisini, sözlüğü ve geçmişi MCP istemcilerine (ör. Claude) açar.
+- **Daemon:** belge kuyruğunu tek bir arka plan sürecinde tutar; masaüstü, CLI ve MCP aynı kuyruğa ekler.
+
+## Durum
+
+Geliştirme aşamasında; son sürüm v0.3.0 (2026-11-26). Linux (AppImage, .deb) ve Windows için paketler GitHub Actions ile derlenir. Lisans: AGPL-3.0.

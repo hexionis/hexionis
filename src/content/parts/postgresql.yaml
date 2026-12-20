@@ -1,0 +1,4 @@
+id: postgresql
+name: PostgreSQL
+type: database
+link: https://www.postgresql.org
