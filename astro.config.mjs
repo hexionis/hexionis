@@ -89,6 +89,8 @@ function activateDirective() {
 export default defineConfig({
   // Mutlak adresler (RSS, ileride site haritası ve paylaşım kartları) bu alan adıyla üretilir.
   site: 'https://hexionis.romlab.dev',
+  // Kod renkleri tokens.css'ten (Prose.astro): hazır temalar kâğıt zeminde AA kontrastını geçmiyor.
+  markdown: { shikiConfig: { theme: 'css-variables' } },
   integrations: [
     mdx(),
     preact(),

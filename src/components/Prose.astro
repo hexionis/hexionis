@@ -50,6 +50,21 @@ const { lang } = Astro.props;
     border: var(--border);
     border-radius: var(--radius);
   }
+  /* Kod renkleri (Shiki css-variables teması): az renk, yalnızca token'lar; iki temada da AA. */
+  .prose :global(.astro-code) {
+    --astro-code-background: var(--color-surface);
+    --astro-code-foreground: var(--color-text);
+    --astro-code-token-comment: var(--color-muted);
+    --astro-code-token-keyword: var(--color-accent);
+    --astro-code-token-link: var(--color-accent);
+    --astro-code-token-function: var(--color-text);
+    --astro-code-token-constant: var(--color-text);
+    --astro-code-token-parameter: var(--color-text);
+    --astro-code-token-string: var(--color-text);
+    --astro-code-token-string-expression: var(--color-text);
+    --astro-code-token-punctuation: var(--color-muted);
+    background: var(--color-surface);
+  }
   .prose :global(pre) {
     padding: var(--space-4);
     overflow-x: auto;
