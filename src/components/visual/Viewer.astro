@@ -9,18 +9,20 @@ interface Props {
   caption?: string;
   /** Sayfada hangi 3D motorunun yüklendiği; Three.js ve Babylon.js aynı sayfada olursa build durur. */
   engine?: 'three' | 'babylon';
+  /** Ada tıklanınca yüklenir (`client:activate`): o zamana kadar "Yüklemek için tıkla" görünür. */
+  deferred?: boolean;
   class?: string;
 }
 
-const { label, caption, engine, class: className } = Astro.props;
+const { label, caption, engine, deferred = false, class: className } = Astro.props;
 const t = useTranslations(toLocale(Astro.currentLocale));
 ---
 <Figure caption={caption}>
-  <div class:list={['viewer', className]} role="group" aria-label={label} tabindex="-1" data-viewer data-engine={engine}>
+  <div class:list={['viewer', className]} role="group" aria-label={label} tabindex="-1" data-viewer data-engine={engine} data-deferred={deferred ? '' : undefined}>
     <slot />
     <p class="viewer__status" data-viewer-status data-error={t('visual.error')}>{t('visual.loading')}</p>
     <button type="button" class="viewer__activate" data-viewer-activate>
-      <span class="viewer__hint">{t('visual.activate')}</span>
+      <span class="viewer__hint">{t(deferred ? 'visual.load' : 'visual.activate')}</span>
     </button>
   </div>
 </Figure>
@@ -77,6 +79,13 @@ const t = useTranslations(toLocale(Astro.currentLocale));
   /* Yüklenirken ortada yalnızca durum yazısı görünür (opacity: düğmenin erişilebilir adı kalır). */
   .viewer__status:not([hidden]) ~ .viewer__activate .viewer__hint {
     opacity: 0;
+  }
+  /* Tıklayınca yüklenen sahne: yükleme başlayana kadar durum yazısı yerine düğme görünür. */
+  .viewer[data-deferred] .viewer__status {
+    color: transparent;
+  }
+  .viewer[data-deferred] .viewer__activate .viewer__hint {
+    opacity: 1;
   }
   .viewer__activate:hover .viewer__hint,
   .viewer__activate:focus-visible .viewer__hint {

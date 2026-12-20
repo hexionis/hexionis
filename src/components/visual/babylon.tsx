@@ -2,6 +2,7 @@
 // Fizik ya da oyun benzeri ağır sahneler için (PLAN §3); sıradan sahnelerde three.tsx tercih edilir.
 // Babylon kamera girdisini çizim döngüsünde işlediği için döngü yalnızca kullanıcı sahneyi
 // etkinleştirince ve sahne ekrandayken döner; geri kalan zamanda sahne sabit bir karedir.
+// Ada `client:activate` ile yazılır: Babylon yalnızca kullanıcı sahneye tıklayınca yüklenir.
 // İçe aktarmalar derin yoldan yapılır (`@babylonjs/core/...`): kök paket bütün motoru getirir.
 import { useEffect, useRef } from 'preact/hooks';
 import { Engine } from '@babylonjs/core/Engines/engine';
@@ -14,6 +15,7 @@ import { registerBuiltInLoaders } from '@babylonjs/loaders/dynamic';
 import { MeshoptCompression } from '@babylonjs/core/Meshes/Compression/meshoptCompression';
 import { meshoptDecoderUrl } from './meshopt';
 import {
+  isActive,
   markError,
   markReady,
   onActiveChange,
@@ -64,6 +66,7 @@ export function defineBabylonScene(setup: BabylonSetup) {
     useEffect(() => {
       const canvas = ref.current!;
       const root = viewerOf(canvas)!;
+      root.removeAttribute('data-deferred');
       let disposed = false;
       const cleanups: Array<() => void> = [];
 
@@ -114,7 +117,7 @@ export function defineBabylonScene(setup: BabylonSetup) {
         for (const fn of animations) fn(dt);
       });
 
-      let active = false;
+      let active = isActive(root); // client:activate ile ada, etkinleşince çalışır
       let visible = false;
       const updateLoop = () => {
         const run = active && visible;

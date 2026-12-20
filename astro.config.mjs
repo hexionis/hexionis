@@ -71,12 +71,28 @@ function localized404() {
   };
 }
 
+/**
+ * `client:activate`: ada, görüntüleyicisi tıklanınca yüklenir (Babylon.js sahneleri).
+ * @returns {import('astro').AstroIntegration}
+ */
+function activateDirective() {
+  return {
+    name: 'hexionis:client-activate',
+    hooks: {
+      'astro:config:setup': ({ addClientDirective }) => {
+        addClientDirective({ name: 'activate', entrypoint: './src/directives/activate.ts' });
+      },
+    },
+  };
+}
+
 export default defineConfig({
   // Mutlak adresler (RSS, ileride site haritası ve paylaşım kartları) bu alan adıyla üretilir.
   site: 'https://hexionis.romlab.dev',
   integrations: [
     mdx(),
     preact(),
+    activateDirective(),
     // Site haritası: iki dil birbirine bağlı (hreflang). Test, arama ve 404 sayfaları dışarıda.
     sitemap({
       i18n: { defaultLocale: 'tr', locales: { tr: 'tr-TR', en: 'en-US' } },

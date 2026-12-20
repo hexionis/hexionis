@@ -1,8 +1,8 @@
 ---
 // Babylon.js sahnesinin çerçevesi. Sahnenin kendisi defineBabylonScene (babylon.tsx) ile yazılmış bir Preact adası:
 //   import Rig from './scenes/rig';
-//   <BabylonScene label="…" caption="…"><Rig client:visible={{ rootMargin: '200px' }} /></BabylonScene>
-// Ada ve Babylon.js yalnızca sahne ekrana yaklaşınca yüklenir. Three.js ile aynı sayfada kullanılmaz.
+//   <BabylonScene label="…" caption="…"><Rig client:activate /></BabylonScene>
+// Ada ve Babylon.js yalnızca kullanıcı sahneye tıklayınca yüklenir (ilk ekranda bile sayfayı yavaşlatmaz). Three.js ile aynı sayfada kullanılmaz.
 import Viewer from './Viewer.astro';
 
 interface Props {
@@ -12,6 +12,6 @@ interface Props {
 
 const { label, caption } = Astro.props;
 ---
-<Viewer label={label} caption={caption} engine="babylon">
+<Viewer label={label} caption={caption} engine="babylon" deferred>
   <slot />
 </Viewer>

@@ -13,7 +13,7 @@ Babylon.js, Three.js ile aynı sayfada kullanılmaz; bu yüzden [bileşen testin
 
 <BabylonScene
   label="Örnek LED kartı, Babylon.js sahnesinde. Etkinken yavaşça döner."
-  caption="Babylon.js sahnesi (Preact adası, client:visible)"
+  caption="Babylon.js sahnesi (Preact adası, client:activate: tıklayınca yüklenir)"
 >
-  <Board client:visible={{ rootMargin: '200px' }} />
+  <Board client:activate />
 </BabylonScene>
