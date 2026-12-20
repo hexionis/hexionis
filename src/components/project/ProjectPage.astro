@@ -72,7 +72,7 @@ const sections = [
 const noOf = (id: string) => sections.find((sec) => sec.id === id)?.no;
 const untranslated = locale === 'en' && project.lang === 'tr';
 ---
-<Base title={`${project.title} · Hexionis`} width="wide" searchable>
+<Base title={`${project.title} · Hexionis`} width="wide" searchable description={project.summary} image={`projects/${project.entry.id}`}>
   <header class="project-head">
     <a class="back-link" data-pagefind-ignore href={getRelativeLocaleUrl(locale, 'projects/')}>← {t('projects.all')}</a>
     <h1 class="project-head__title" lang={project.lang} transition:name={names.title}>{project.title}</h1>

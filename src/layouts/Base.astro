@@ -14,6 +14,7 @@ import monoLatinExt400 from '@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin
 import monoLatin500 from '@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2?url';
 import monoLatinExt500 from '@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-ext-500-normal.woff2?url';
 import { ClientRouter } from 'astro:transitions';
+import { getAbsoluteLocaleUrl } from 'astro:i18n';
 import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
 import { feedPath } from '../lib/feed';
@@ -27,8 +28,14 @@ interface Props {
   translated?: boolean;
   // Arama dizinine girer mi? (Pagefind; proje, not ve parça sayfaları)
   searchable?: boolean;
+  // Arama motorları ve paylaşım kartları için kısa açıklama (verilmezse sitenin açıklaması)
+  description?: string;
+  // Paylaşım görseli: /og/ altındaki yol, dil öneki olmadan (ör. "projects/x"); verilmezse sitenin görseli
+  image?: string;
+  // Arama motorları dizinlemez (test sayfaları, 404)
+  noindex?: boolean;
   // MDX sayfaları `layout` ile kullanıldığında değerler frontmatter'dan gelir
-  frontmatter?: { title?: string; width?: 'prose' | 'wide'; translated?: boolean };
+  frontmatter?: { title?: string; width?: 'prose' | 'wide'; translated?: boolean; noindex?: boolean };
 }
 
 const fm = Astro.props.frontmatter;
@@ -37,9 +44,24 @@ const {
   width = fm?.width ?? 'prose',
   translated = fm?.translated ?? true,
   searchable = false,
+  noindex = fm?.noindex ?? false,
 } = Astro.props;
 const locale = toLocale(Astro.currentLocale);
 const t = useTranslations(locale);
+const description = Astro.props.description ?? t('site.description');
+
+// Adresler: kanonik adres, öbür dildeki karşılık (hreflang) ve paylaşım görseli mutlak olmalı.
+// Dil önekini atılmış yol: "/en/projects/" → "projects/"
+const path = Astro.url.pathname.replace(/^\/en(\/|$)/, '/').replace(/^\//, '');
+const canonical = getAbsoluteLocaleUrl(locale, path);
+const alternates = translated && !noindex
+  ? [
+      { lang: 'tr', href: getAbsoluteLocaleUrl('tr', path) },
+      { lang: 'en', href: getAbsoluteLocaleUrl('en', path) },
+      { lang: 'x-default', href: getAbsoluteLocaleUrl('tr', path) },
+    ]
+  : [];
+const ogImage = new URL(`/og/${locale === 'en' ? 'en/' : ''}${Astro.props.image ?? 'site'}.png`, Astro.site).href;
 const fonts = [sansLatin, sansLatinExt, monoLatin400, monoLatinExt400, monoLatin500, monoLatinExt500];
 
 // Tek hareket dili (PLAN 2.3.5): süre ve eğri tokens.css'ten gelir.
@@ -56,6 +78,21 @@ const pageMotion = {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    {!noindex && <link rel="canonical" href={canonical} />}
+    {alternates.map((a) => <link rel="alternate" hreflang={a.lang} href={a.href} />)}
+    <meta property="og:site_name" content="Hexionis" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={locale === 'en' ? 'en_US' : 'tr_TR'} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="application/rss+xml" title={t('rss.title')} href={feedPath(locale)} />

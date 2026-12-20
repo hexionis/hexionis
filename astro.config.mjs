@@ -2,7 +2,8 @@
 import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import preact from '@astrojs/preact';
-import { readFile, readdir, stat } from 'node:fs/promises';
+import sitemap from '@astrojs/sitemap';
+import { readFile, readdir, rename, rm, stat } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
 /**
@@ -52,10 +53,39 @@ function fileSizeLimit() {
   };
 }
 
+/**
+ * EN 404 sayfası: Astro onu en/404/index.html olarak yazar; Cloudflare ise
+ * olmayan /en/... adresleri için en yakın 404.html'i arar. Dosya en/404.html'e taşınır.
+ * @returns {import('astro').AstroIntegration}
+ */
+function localized404() {
+  return {
+    name: 'hexionis:localized-404',
+    hooks: {
+      'astro:build:done': async ({ dir }) => {
+        const from = new URL('en/404/index.html', dir);
+        await rename(from, new URL('en/404.html', dir));
+        await rm(new URL('en/404/', dir), { recursive: true });
+      },
+    },
+  };
+}
+
 export default defineConfig({
   // Mutlak adresler (RSS, ileride site haritası ve paylaşım kartları) bu alan adıyla üretilir.
   site: 'https://hexionis.romlab.dev',
-  integrations: [mdx(), preact(), oneEnginePerPage(), fileSizeLimit()],
+  integrations: [
+    mdx(),
+    preact(),
+    // Site haritası: iki dil birbirine bağlı (hreflang). Test, arama ve 404 sayfaları dışarıda.
+    sitemap({
+      i18n: { defaultLocale: 'tr', locales: { tr: 'tr-TR', en: 'en-US' } },
+      filter: (page) => !/\/(en\/)?(test|search|404)(\/|$)/.test(new URL(page).pathname),
+    }),
+    oneEnginePerPage(),
+    fileSizeLimit(),
+    localized404(),
+  ],
   // <YouTube> kapak görseli build sırasında buradan indirilir ve siteden sunulur.
   image: { domains: ['i.ytimg.com'] },
   i18n: {

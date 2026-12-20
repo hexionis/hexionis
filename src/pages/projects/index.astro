@@ -8,7 +8,7 @@ const locale = toLocale(Astro.currentLocale);
 const t = useTranslations(locale);
 const projects = (await getProjects(locale)).map((p) => toSummary(locale, p));
 ---
-<Base title={`${t('projects.title')} · Hexionis`} width="wide">
+<Base title={`${t('projects.title')} · Hexionis`} width="wide" description={t('projects.intro')}>
   <header class="page-head">
     <h1>{t('projects.title')}</h1>
     <p>{t('projects.intro')}</p>

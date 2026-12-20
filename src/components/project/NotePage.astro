@@ -5,6 +5,7 @@ import Base from '../../layouts/Base.astro';
 import Prose from '../Prose.astro';
 import Untranslated from '../Untranslated.astro';
 import Comments from '../comments/Comments.astro';
+import { excerpt } from '../../lib/feed';
 import { toLocale } from '../../i18n';
 import type { LocalizedNote } from '../../lib/notes';
 import { projectUrl, type LocalizedProject } from '../../lib/projects';
@@ -20,7 +21,7 @@ const locale = toLocale(Astro.currentLocale);
 const { Content } = await render(note.translation ?? note.entry);
 const date = note.entry.data.date.toISOString().slice(0, 10);
 ---
-<Base title={`${note.title} · ${project.title} · Hexionis`} width="wide" searchable>
+<Base title={`${note.title} · ${project.title} · Hexionis`} width="wide" searchable description={excerpt((note.translation ?? note.entry).body, 160) || project.summary} image={`projects/${note.projectId}/notes/${note.slug}`}>
   <header class="note-head">
     <a class="back-link" data-pagefind-ignore href={projectUrl(locale, project.entry.id)} lang={project.lang}>← {project.title}</a>
     <h1 class="note-head__title" lang={note.lang}>{note.title}</h1>

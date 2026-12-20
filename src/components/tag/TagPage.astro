@@ -15,7 +15,7 @@ const { tag, projects } = Astro.props;
 const locale = toLocale(Astro.currentLocale);
 const t = useTranslations(locale);
 ---
-<Base title={`${tag} · ${t('tag.label')} · Hexionis`} width="wide">
+<Base title={`${tag} · ${t('tag.label')} · Hexionis`} width="wide" description={`${tag}: ${t('tag.intro')}`}>
   <header class="page-head">
     <a class="back-link" href={getRelativeLocaleUrl(locale, 'projects/')}>← {t('projects.all')}</a>
     <p class="eyebrow">{t('tag.label')}</p>

@@ -19,7 +19,7 @@ const t = useTranslations(locale);
 // Bağlantı metni: adresin alan adı ve yolu, protokolsüz
 const shortUrl = (url: string) => url.replace(/^https?:\/\//, '').replace(/\/$/, '');
 ---
-<Base title={`${data.name} · ${t('parts.title')} · Hexionis`} width="wide" searchable>
+<Base title={`${data.name} · ${t('parts.title')} · Hexionis`} width="wide" searchable description={`${data.name} (${data.type}): ${t('part.description')}`}>
   <header class="part-head">
     <a class="back-link" data-pagefind-ignore href={getRelativeLocaleUrl(locale, 'parts/')}>← {t('parts.all')}</a>
     <h1>{data.name}</h1>

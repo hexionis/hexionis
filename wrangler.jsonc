@@ -4,7 +4,9 @@
   "compatibility_date": "2026-12-19",
   // Yalnızca statik dosyalar: Worker script (main) yok.
   "assets": {
-    "directory": "./dist"
+    "directory": "./dist",
+    // Olmayan adres en yakın 404.html'i 404 koduyla döner (/en/... için /en/404.html).
+    "not_found_handling": "404-page"
   },
   // Canlı site yalnızca özel alan adında.
   "routes": [

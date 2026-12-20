@@ -90,5 +90,14 @@
   "ideas.empty": "No ideas waiting right now.",
   "comments.title": "Comments",
   "comments.note": "Comments are kept in GitHub Discussions; writing one needs a GitHub account. The Turkish and English pages show the same comments.",
-  "comments.noscript": "Comments load with JavaScript. The discussions are also open on GitHub:"
+  "comments.noscript": "Comments load with JavaScript. The discussions are also open on GitHub:",
+  "site.description": "Software and hardware projects with their schematics, notes, parts lists and measurements, one project at a time.",
+  "og.site": "Project notebook",
+  "og.project": "Project",
+  "og.note": "Note",
+  "notFound.title": "Page not found",
+  "notFound.text": "The page you are looking for is not here: it may have moved or never existed.",
+  "notFound.home": "Back to the home page",
+  "notFound.search": "Search the site",
+  "part.description": "details and the projects that use this part."
 }

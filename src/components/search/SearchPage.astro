@@ -8,7 +8,7 @@ import { toLocale, useTranslations } from '../../i18n';
 
 const t = useTranslations(toLocale(Astro.currentLocale));
 ---
-<Base title={`${t('search.title')} · Hexionis`}>
+<Base title={`${t('search.title')} · Hexionis`} description={t('search.intro')}>
   <header class="page-head">
     <h1>{t('search.title')}</h1>
     <p>{t('search.intro')}</p>

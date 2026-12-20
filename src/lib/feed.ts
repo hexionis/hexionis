@@ -5,7 +5,7 @@ import { getNotes, noteUrl } from './notes';
 import { getProjects } from './projects';
 
 /** MDX gövdesinden düz metin özet: içe aktarmalar, bileşenler ve Markdown işaretleri atılır. */
-function excerpt(body: string | undefined, max = 280): string {
+export function excerpt(body: string | undefined, max = 280): string {
   if (!body) return '';
   const text = body
     .split(/\n\s*\n/)

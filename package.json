@@ -17,6 +17,7 @@
     "@astrojs/mdx": "8.2.0",
     "@astrojs/preact": "6.1.7",
     "@astrojs/rss": "4.0.20",
+    "@astrojs/sitemap": "3.7.8",
     "@babylonjs/core": "9.40.0",
     "@babylonjs/loaders": "9.40.0",
     "@fontsource-variable/ibm-plex-sans": "5.3.1",
@@ -32,12 +33,14 @@
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
+    "@fontsource/ibm-plex-sans": "5.3.1",
     "@gltf-transform/core": "4.5.1",
     "@gltf-transform/extensions": "4.5.1",
     "@gltf-transform/functions": "4.5.1",
     "@types/three": "0.183.1",
     "draco3dgltf": "1.5.9",
     "pagefind": "1.6.0",
+    "satori": "0.67.1",
     "sharp": "0.35.6",
     "typescript": "6.0.3",
     "wrangler": "4.176.0"

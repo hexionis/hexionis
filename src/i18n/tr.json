@@ -90,5 +90,14 @@
   "ideas.empty": "Şu an bekleyen fikir yok.",
   "comments.title": "Yorumlar",
   "comments.note": "Yorumlar GitHub Discussions'ta tutulur; yazmak için GitHub hesabıyla giriş gerekir. Türkçe ve İngilizce sayfalar aynı yorumları gösterir.",
-  "comments.noscript": "Yorumlar JavaScript ile yüklenir. Tartışmalar GitHub'da da açık:"
+  "comments.noscript": "Yorumlar JavaScript ile yüklenir. Tartışmalar GitHub'da da açık:",
+  "site.description": "Yazılım ve donanım projeleri; şemaları, notları, parça listeleri ve ölçümleriyle, proje proje.",
+  "og.site": "Proje defteri",
+  "og.project": "Proje",
+  "og.note": "Not",
+  "notFound.title": "Sayfa bulunamadı",
+  "notFound.text": "Aradığın sayfa burada yok: taşınmış ya da hiç olmamış olabilir.",
+  "notFound.home": "Ana sayfaya dön",
+  "notFound.search": "Sitede ara",
+  "part.description": "kayıt bilgileri ve bu parçanın kullanıldığı projeler."
 }

@@ -1,0 +1,38 @@
+---
+// 404 sayfası (iki dil): kısa açıklama, ana sayfa ve arama bağlantısı.
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import Base from '../layouts/Base.astro';
+import { toLocale, useTranslations } from '../i18n';
+
+const locale = toLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+---
+<Base title={`${t('notFound.title')} · Hexionis`} description={t('notFound.text')} translated={false} noindex>
+  <header class="page-head">
+    <p class="code">404</p>
+    <h1>{t('notFound.title')}</h1>
+    <p>{t('notFound.text')}</p>
+  </header>
+  <ul class="links">
+    <li><a href={getRelativeLocaleUrl(locale, '')}>{t('notFound.home')}</a></li>
+    <li><a href={getRelativeLocaleUrl(locale, 'search/')}>{t('notFound.search')}</a></li>
+  </ul>
+</Base>
+
+<style>
+  .code {
+    margin: 0 0 var(--space-2);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    letter-spacing: 0.08em;
+    color: var(--color-muted);
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+</style>
